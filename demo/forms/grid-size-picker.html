@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — GridSizePicker demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>GridSizePicker</h1>
+            <p>
+                A compact ARIA grid for rows and columns with one roving tab
+                stop, descriptive labels, native form values, and keyboard
+                selection. A size is always present; empty and busy states do
+                not apply.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <form id="layout-form" class="demo-scope-card">
+                <h2>Four by four layout</h2>
+                <p>
+                    Use arrow keys to move, Home or End to jump within a row,
+                    Ctrl+Home or Ctrl+End for the grid edges, and Enter or Space
+                    to select.
+                </p>
+                <div id="normal-grid-host"></div>
+                <div class="demo-actions">
+                    <button class="fw-button fw-light" type="submit">
+                        Read form values
+                    </button>
+                    <button
+                        id="reset-grid"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Reset size
+                    </button>
+                </div>
+            </form>
+
+            <section class="demo-scope-card" aria-labelledby="compact-heading">
+                <h2 id="compact-heading">Compact two by three grid</h2>
+                <div id="compact-grid-host"></div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="disabled-heading">
+                <h2 id="disabled-heading">Disabled grid</h2>
+                <div id="disabled-grid-host"></div>
+            </section>
+
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready. Selected size: 2 rows by 3 columns.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {initDemoSettings} from "../demo-settings.js"
+            import {GridSizePicker} from "../dist/grid_size_picker.js"
+
+            const scoped = initDemoSettings()
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const components = []
+            const describe = value =>
+                value.rows === 1 && value.columns === 1
+                    ? "1 row by 1 column"
+                    : value.rows === 1
+                      ? `1 row by ${value.columns} columns`
+                      : value.columns === 1
+                        ? `${value.rows} rows by 1 column`
+                        : `${value.rows} rows by ${value.columns} columns`
+
+            const normal = new GridSizePicker({
+                dom: document.getElementById("normal-grid-host"),
+                label: "Document layout",
+                value: {rows: 2, columns: 3},
+                maxRows: 4,
+                maxColumns: 4,
+                name: "layout",
+                onChange: value => {
+                    normal.setValue(value)
+                    status.textContent = `Selected size: ${describe(value)}.`
+                }
+            })
+            components.push(normal)
+
+            const compact = new GridSizePicker({
+                dom: document.getElementById("compact-grid-host"),
+                label: "Sidebar layout",
+                value: {rows: 1, columns: 2},
+                maxRows: 2,
+                maxColumns: 3,
+                onChange: value => {
+                    status.textContent = `Compact size: ${describe(value)}.`
+                }
+            })
+            components.push(compact)
+
+            const disabled = new GridSizePicker({
+                dom: document.getElementById("disabled-grid-host"),
+                label: "Disabled layout",
+                value: {rows: 2, columns: 2},
+                maxRows: 3,
+                maxColumns: 3,
+                disabled: true
+            })
+            components.push(disabled)
+
+            document
+                .getElementById("layout-form")
+                .addEventListener("submit", event => {
+                    event.preventDefault()
+                    const data = new FormData(event.currentTarget)
+                    status.textContent = `Form values: rows=${data.get("layout[rows]")}, columns=${data.get("layout[columns]")}.`
+                })
+            document
+                .getElementById("reset-grid")
+                .addEventListener("click", () => {
+                    normal.setValue({rows: 2, columns: 3})
+                    status.textContent = "Size reset to 2 rows by 3 columns."
+                })
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.initComponentChecks(checks)
+            window.addEventListener(
+                "pagehide",
+                () => components.forEach(component => component.destroy()),
+                {once: true}
+            )
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

@@ -298,7 +298,7 @@ export const initTooltips = (): void => {
     document.addEventListener("focusin", onFocusIn)
     document.addEventListener("focusout", onFocusOut)
     document.addEventListener("pointermove", onPointerMove)
-    // Scroll events do not bubble, so use the capture phase to reposition
+    // Scroll events do not bubble, so listen during capture to reposition
     // tooltips while their triggers scroll inside dialog contents.
     document.addEventListener("scroll", repositionActiveTooltip, true)
     window.addEventListener("resize", repositionActiveTooltip)

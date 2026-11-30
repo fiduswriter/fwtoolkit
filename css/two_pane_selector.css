@@ -1,11 +1,9 @@
-/* The container is the single scroll owner. The inner list flexes to fill
-   the remaining space instead of being a second, nested scroll container
-   (which drew scrollbars even when the content fits). */
 .fw-ar-container {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    width: 338px;
+    width: min(338px, 100%);
+    min-width: 0;
     height: 360px;
     background-color: var(--fw-surface);
     border: solid 1px var(--fw-border-subtle);
@@ -35,9 +33,16 @@
     cursor: pointer;
 }
 
+.fw-ar-button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
 .fw-two-pane-selector {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
+    gap: var(--fw-space-2);
 }
 
 .fw-two-pane-list {
@@ -46,28 +51,88 @@
     overflow: visible;
 }
 
-.fw-two-pane-item {
-    cursor: pointer;
+.fw-two-pane-row {
     display: flex;
     align-items: center;
+    gap: var(--fw-space-1);
+    border-radius: var(--fw-radius-md);
+}
+
+.fw-two-pane-item {
+    appearance: none;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    min-width: 0;
     min-height: var(--fw-hit-area);
     padding: 0 var(--fw-space-3);
+    border: 0;
     border-radius: var(--fw-radius-md);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
     transition: background-color var(--fw-motion-fast) var(--fw-motion-ease);
 }
 
-.fw-two-pane-item:hover {
+.fw-two-pane-item:hover:not(:disabled) {
     background-color: var(--fw-surface-2);
 }
 
 .fw-two-pane-item.fw-selected {
     background-color: var(--fw-brand-tint-3);
-    color: var(--fw-text-on-brand);
+    color: var(--fw-text-primary);
     font-weight: var(--fw-font-weight-medium);
 }
 
-.fw-two-pane-item:focus-visible {
+.fw-two-pane-item:focus-visible,
+.fw-two-pane-order:focus-visible {
     outline: 2px solid var(--fw-focus);
+    outline-offset: -2px;
+}
+
+.fw-two-pane-item:disabled {
+    cursor: default;
+}
+
+.fw-two-pane-order-actions {
+    display: inline-flex;
+    flex: 0 0 auto;
+    gap: 2px;
+}
+
+.fw-two-pane-order {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--fw-hit-area);
+    height: var(--fw-hit-area);
+    padding: 0;
+    border: 0;
+    border-radius: var(--fw-radius-sm);
+    background: transparent;
+    color: var(--fw-text-secondary);
+    cursor: pointer;
+}
+
+.fw-two-pane-order:hover:not(:disabled) {
+    background-color: var(--fw-surface-2);
+    color: var(--fw-text-primary);
+}
+
+.fw-two-pane-order:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.fw-two-pane-row.fw-dragging {
+    opacity: 0.5;
+}
+
+.fw-two-pane-row.fw-drop-target {
+    outline: 2px dashed var(--fw-focus);
     outline-offset: -2px;
 }
 
@@ -78,4 +143,44 @@
 .fw-two-pane-controls .fw-ar-button {
     display: block;
     margin: 8px auto;
+}
+
+.fw-two-pane-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 720px) {
+    .fw-two-pane-selector {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fw-two-pane-controls {
+        display: flex;
+        justify-content: center;
+    }
+
+    .fw-two-pane-controls .fw-ar-button {
+        display: inline-block;
+        margin: 0 var(--fw-space-2);
+    }
+
+    .fw-ar-container {
+        width: 100%;
+        height: auto;
+        max-height: 320px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fw-two-pane-item {
+        transition: none;
+    }
 }

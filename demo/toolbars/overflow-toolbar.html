@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — OverflowActionBar</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <style>
+            .demo-width-control {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 5rem;
+                gap: 12px;
+                align-items: center;
+                margin-block: 16px;
+            }
+
+            .demo-width-control input {
+                box-sizing: border-box;
+                width: 100%;
+                min-width: 0;
+            }
+
+            .demo-width-control output {
+                text-align: right;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .demo-overflow-frame {
+                box-sizing: border-box;
+                min-width: 180px;
+                max-width: 100%;
+                padding: 16px;
+                overflow: auto;
+                resize: horizontal;
+                border: 1px solid var(--fw-border);
+                border-radius: var(--fw-radius-lg);
+                background: var(--fw-surface);
+            }
+
+            .demo-placement {
+                display: grid;
+                gap: 8px;
+                margin-top: 16px;
+                padding: 16px;
+                border: 1px solid var(--fw-border-subtle);
+                border-radius: var(--fw-radius-md);
+                background: var(--fw-surface-2);
+                overflow-wrap: anywhere;
+            }
+
+            .demo-placement[hidden] {
+                display: none;
+            }
+
+            @media (prefers-reduced-motion: no-preference) {
+                .demo-width-control input {
+                    accent-color: var(--fw-brand);
+                }
+            }
+        </style>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>OverflowActionBar</h1>
+            <p>
+                Adaptive placement measures the rendered toolbar and trigger.
+                Actions that do not fit move into the shared ContentMenu-based
+                overflow menu; their stable IDs and logical focus are preserved.
+            </p>
+
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="example-heading">
+                <h2 id="example-heading">Resizable measured toolbar</h2>
+                <p id="keyboard-help">
+                    Drag the lower-right resize handle or adjust the width
+                    slider. Use Arrow Left/Arrow Right, Home or End inside the
+                    toolbar. Tab to “More actions”, press Enter or Space, then
+                    use the menu arrows and Enter/Space. Escape returns focus.
+                </p>
+                <div class="demo-width-control">
+                    <label for="width-control">Container width</label>
+                    <input
+                        id="width-control"
+                        type="range"
+                        min="180"
+                        max="680"
+                        step="10"
+                        value="600"
+                    />
+                    <output id="width-output" for="width-control"
+                        >600 px</output
+                    >
+                </div>
+                <div class="demo-actions" aria-label="Width presets">
+                    <button
+                        id="width-narrow"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        320 px
+                    </button>
+                    <button
+                        id="width-medium"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        500 px
+                    </button>
+                    <button
+                        id="width-wide"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Fit all
+                    </button>
+                </div>
+                <div
+                    id="overflow-frame"
+                    class="demo-overflow-frame"
+                    style="width: 600px"
+                >
+                    <div id="overflow-mount"></div>
+                </div>
+                <div id="placement" class="demo-placement">
+                    <strong>Measured placement</strong>
+                    <span id="placement-summary"
+                        >Waiting for the first measurement.</span
+                    >
+                    <span id="placement-metrics"></span>
+                    <span id="placement-visible"></span>
+                    <span id="placement-hidden"></span>
+                </div>
+                <div class="demo-actions" aria-label="Overflow examples">
+                    <button
+                        id="toggle-busy"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Enable busy export
+                    </button>
+                    <button
+                        id="toggle-empty"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Show empty bar
+                    </button>
+                    <button
+                        id="destroy"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Destroy bar
+                    </button>
+                </div>
+            </section>
+
+            <h2>Demo status</h2>
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready for keyboard testing.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+            <noscript>This demo requires JavaScript.</noscript>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {OverflowActionBar} from "../dist/overflow_action_bar.js"
+            import {initDemoSettings} from "../demo-settings.js"
+
+            const scoped = initDemoSettings()
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const frame = document.getElementById("overflow-frame")
+            const mount = document.getElementById("overflow-mount")
+            const placement = document.getElementById("placement")
+            const placementSummary =
+                document.getElementById("placement-summary")
+            const placementMetrics =
+                document.getElementById("placement-metrics")
+            const placementVisible =
+                document.getElementById("placement-visible")
+            const placementHidden = document.getElementById("placement-hidden")
+            const widthControl = document.getElementById("width-control")
+            const widthOutput = document.getElementById("width-output")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const busyButton = document.getElementById("toggle-busy")
+            const emptyButton = document.getElementById("toggle-empty")
+            const destroyButton = document.getElementById("destroy")
+            let bar = null
+            let frameObserver = null
+            let busy = true
+            let empty = false
+
+            const announce = message => {
+                status.textContent = message
+            }
+
+            const makeActions = () => {
+                if (empty) return []
+                const definitions = [
+                    ["bold", "Bold", "bold"],
+                    ["italic", "Italic", "italic"],
+                    ["underline", "Underline", "underline"],
+                    ["strike", "Strikethrough", "strikethrough"],
+                    ["left", "Align left", "align-left"],
+                    ["center", "Align center", "align-center"],
+                    ["right", "Align right", "align-right"],
+                    ["link", "Insert link", "link"],
+                    ["image", "Insert image", "image"],
+                    ["quote", "Block quote", "quote-left"],
+                    ["code", "Inline code", "code"],
+                    ["export", busy ? "Export (busy)" : "Export", "file-export"]
+                ]
+                return definitions.map(([id, label, icon]) => ({
+                    id,
+                    label,
+                    icon,
+                    iconOnly: true,
+                    disabled: id === "export" && busy,
+                    tooltip:
+                        id === "export" && busy
+                            ? "Please wait for the current export"
+                            : label,
+                    group:
+                        id === "link" || id === "image"
+                            ? "Insert"
+                            : "Formatting",
+                    onActivate: () => announce(`${label} activated.`)
+                }))
+            }
+
+            const reportPlacement = () => {
+                if (!bar) return
+                const visible = bar.getVisibleActions().map(item => item.id)
+                const hidden = bar.getHiddenActionIds()
+                const rootWidth = bar.element.clientWidth
+                const toolbarWidth = bar.toolbar.element.scrollWidth
+                const triggerWidth = bar.trigger.getBoundingClientRect().width
+                placementSummary.textContent = `${visible.length} visible, ${hidden.length} hidden.`
+                placementMetrics.textContent = `Available ${rootWidth}px; rendered toolbar ${toolbarWidth}px; trigger ${triggerWidth}px.`
+                placementVisible.textContent = `Visible IDs: ${visible.join(", ") || "none"}`
+                placementHidden.textContent = `Hidden IDs: ${hidden.join(", ") || "none"}`
+            }
+
+            const scheduleReport = () => requestAnimationFrame(reportPlacement)
+
+            const setWidth = value => {
+                const width = Math.min(680, Math.max(180, Number(value)))
+                frame.style.width = `${width}px`
+                widthControl.value = String(width)
+                widthOutput.textContent = `${width} px`
+                bar?.refresh()
+                scheduleReport()
+            }
+
+            const render = () => {
+                bar?.destroy()
+                frameObserver?.disconnect()
+                bar = new OverflowActionBar({
+                    label: "Document formatting",
+                    actions: makeActions()
+                })
+                mount.replaceChildren(bar.element)
+                bar.trigger.addEventListener("click", scheduleReport)
+                frameObserver = new ResizeObserver(() => {
+                    const width = Math.round(
+                        frame.getBoundingClientRect().width
+                    )
+                    widthControl.value = String(
+                        Math.min(680, Math.max(180, width))
+                    )
+                    widthOutput.textContent = `${width} px`
+                    bar?.refresh()
+                    scheduleReport()
+                })
+                frameObserver.observe(frame)
+                placement.hidden = false
+                destroyButton.textContent = "Destroy bar"
+                bar.refresh()
+                scheduleReport()
+                announce(
+                    "Resize the frame to measure a new overflow placement."
+                )
+            }
+
+            widthControl.addEventListener("input", event =>
+                setWidth(event.target.value)
+            )
+            document
+                .getElementById("width-narrow")
+                .addEventListener("click", () => setWidth(320))
+            document
+                .getElementById("width-medium")
+                .addEventListener("click", () => setWidth(500))
+            document
+                .getElementById("width-wide")
+                .addEventListener("click", () => setWidth(680))
+
+            busyButton.addEventListener("click", () => {
+                busy = !busy
+                if (bar && !empty) {
+                    bar.update("export", {
+                        disabled: busy,
+                        label: busy ? "Export (busy)" : "Export",
+                        tooltip: busy
+                            ? "Please wait for the current export"
+                            : "Export"
+                    })
+                }
+                busyButton.textContent = busy
+                    ? "Enable busy export"
+                    : "Disable busy export"
+                announce(
+                    busy ? "Export is busy and disabled." : "Export is enabled."
+                )
+                scheduleReport()
+            })
+
+            emptyButton.addEventListener("click", () => {
+                empty = !empty
+                bar?.setActions(makeActions())
+                emptyButton.textContent = empty
+                    ? "Restore actions"
+                    : "Show empty bar"
+                announce(
+                    empty
+                        ? "Overflow bar is empty."
+                        : "Overflow actions restored."
+                )
+                scheduleReport()
+            })
+
+            destroyButton.addEventListener("click", () => {
+                if (!bar) {
+                    render()
+                    return
+                }
+                bar.destroy()
+                bar = null
+                frameObserver?.disconnect()
+                frameObserver = null
+                mount.replaceChildren()
+                placement.hidden = true
+                destroyButton.textContent = "Recreate bar"
+                announce("Bar, observer and any open overflow menu destroyed.")
+            })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                announce(`${dark ? "Dark" : "Light"} theme enabled.`)
+            })
+
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                announce(`${narrow ? "Narrow" : "Wide"} layout enabled.`)
+                scheduleReport()
+            })
+
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            render()
+            window.initComponentChecks(checks)
+            window.addEventListener(
+                "pagehide",
+                () => {
+                    bar?.destroy()
+                    frameObserver?.disconnect()
+                },
+                {once: true}
+            )
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

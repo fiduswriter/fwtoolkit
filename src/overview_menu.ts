@@ -7,6 +7,7 @@ import {gettext} from "./settings.js"
 export interface OverviewMenuDropdownOption {
     title: string
     action?: (overview: unknown) => void
+    disabled?: boolean
     [key: string]: unknown
 }
 
@@ -61,6 +62,27 @@ export type OverviewMenuItem =
 
 export interface OverviewMenuModel {
     content: OverviewMenuItem[]
+}
+
+const nextEnabledDropdownIndex = (
+    content: OverviewMenuDropdownOption[],
+    current: number,
+    direction: -1 | 1
+): number => {
+    let index = current
+    for (let step = 0; step < content.length; step++) {
+        index += direction
+        if (direction === 1 && index >= content.length) {
+            index = 0
+        }
+        if (index < 0) {
+            return -1
+        }
+        if (!content[index].disabled) {
+            return index
+        }
+    }
+    return -1
 }
 
 export class OverviewMenuView {
@@ -176,10 +198,21 @@ export class OverviewMenuView {
                         }
                         ;(menuItem as OverviewMenuDropdownItem).open = true
                         this.openedMenu = this.model.content.indexOf(menuItem)
+                        const dropdownItem =
+                            menuItem as OverviewMenuDropdownItem
+                        if (
+                            dropdownItem.selectedIndex === undefined ||
+                            dropdownItem.content[dropdownItem.selectedIndex]
+                                ?.disabled
+                        ) {
+                            dropdownItem.selectedIndex =
+                                dropdownItem.content.findIndex(
+                                    option => !option.disabled
+                                )
+                        }
                         this.update()
-                        const firstDropdownItem = this.menuEl!.querySelector(
-                            `.fw-pulldown-item.selected`
-                        )
+                        const firstDropdownItem =
+                            this.menuEl!.querySelector(`.fw-selected`)
                         if (firstDropdownItem) {
                             ;(firstDropdownItem as HTMLElement).focus()
                         }
@@ -242,12 +275,13 @@ export class OverviewMenuView {
                     }
                     ;(menuItem as OverviewMenuDropdownItem).open = true
                     this.openedMenu = this.model.content.indexOf(menuItem)
-                    ;(menuItem as OverviewMenuDropdownItem).selectedIndex = 0
+                    ;(menuItem as OverviewMenuDropdownItem).selectedIndex = (
+                        menuItem as OverviewMenuDropdownItem
+                    ).content.findIndex(option => !option.disabled)
                     this.update()
 
-                    const firstDropdownItem = this.menuEl!.querySelector(
-                        `.fw-pulldown-item.selected`
-                    )
+                    const firstDropdownItem =
+                        this.menuEl!.querySelector(`.fw-selected`)
                     if (firstDropdownItem) {
                         ;(firstDropdownItem as HTMLElement).focus()
                     }
@@ -265,40 +299,30 @@ export class OverviewMenuView {
                     event.preventDefault()
                     event.stopPropagation()
 
-                    // Find currently selected item
-                    let selectedIndex = -1
-                    if (dropdownItem.selectedIndex !== undefined) {
-                        selectedIndex = dropdownItem.selectedIndex
-                    }
-
-                    // Calculate new index
-                    if (name === "ArrowDown") {
-                        selectedIndex =
-                            selectedIndex < dropdownItem.content.length - 1
-                                ? selectedIndex + 1
-                                : 0
-                    } else {
-                        selectedIndex -= 1
-                        if (selectedIndex < 0) {
-                            // Close menu
-                            dropdownItem.open = false
-                            this.openedMenu = false
-                            delete dropdownItem.selectedIndex
-                            this.update()
-                            const dropdownButton = this.menuEl!.querySelector(
-                                `#${menuItem.id}-button`
-                            )
-                            if (dropdownButton) {
-                                ;(dropdownButton as HTMLElement).focus()
-                            }
+                    const currentIndex = dropdownItem.selectedIndex ?? -1
+                    const selectedIndex = nextEnabledDropdownIndex(
+                        dropdownItem.content,
+                        currentIndex,
+                        name === "ArrowDown" ? 1 : -1
+                    )
+                    if (selectedIndex < 0) {
+                        dropdownItem.open = false
+                        this.openedMenu = false
+                        delete dropdownItem.selectedIndex
+                        this.update()
+                        const dropdownButton = this.menuEl!.querySelector(
+                            `#${menuItem.id}-button`
+                        )
+                        if (dropdownButton) {
+                            ;(dropdownButton as HTMLElement).focus()
                         }
+                        return
                     }
 
                     dropdownItem.selectedIndex = selectedIndex
                     this.update()
-                    const selectedEl = this.menuEl!.querySelector(
-                        `.fw-pulldown-item.selected`
-                    )
+                    const selectedEl =
+                        this.menuEl!.querySelector(`.fw-selected`)
                     if (selectedEl) {
                         ;(selectedEl as HTMLElement).focus()
                     }
@@ -312,7 +336,7 @@ export class OverviewMenuView {
                     ) {
                         const selectedItem =
                             dropdownItem.content[dropdownItem.selectedIndex]
-                        if (selectedItem.action) {
+                        if (selectedItem.action && !selectedItem.disabled) {
                             selectedItem.action(this.overview)
                             dropdownItem.open = false
                             this.openedMenu = false
@@ -432,11 +456,11 @@ export class OverviewMenuView {
             }
             const menuItem = this.model.content[menuNumber]
             if (menuItem.type === "dropdown") {
-                menuItem.content[itemNumber].action!(this.overview)
-                menuItem.open = false
-
-                if (menuItem.type === "dropdown") {
-                    menuItem.title = menuItem.content[itemNumber].title
+                const option = menuItem.content[itemNumber]
+                if (!option?.disabled && option?.action) {
+                    option.action(this.overview)
+                    menuItem.open = false
+                    menuItem.title = option.title
                     this.openedMenu = false
                     this.update()
                 }
@@ -544,6 +568,7 @@ export class OverviewMenuView {
         }
         const diff = this.dd.diff(this.menuEl, this.getMenuHTML())
         this.dd.apply(this.menuEl, diff)
+        this.menuEl = document.getElementById("fw-overview-menu")
     }
 
     getMenuHTML(): string {
@@ -665,8 +690,8 @@ export class OverviewMenuView {
         const isSelected = menuItem.selectedIndex === index
         return `
       <li role="none">
-          <span class="fw-pulldown-item${isSelected ? " fw-selected" : ""}"
-                role="menuitem" tabindex="0">
+          <span class="fw-pulldown-item${isSelected ? " fw-selected" : ""}${menuOption.disabled ? " fw-disabled" : ""}"
+                role="menuitem" tabindex="${menuOption.disabled ? "-1" : "0"}"${menuOption.disabled ? ' aria-disabled="true"' : ""}>
               ${escapeText(menuOption.title)}
           </span>
       </li>

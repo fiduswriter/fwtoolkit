@@ -1,0 +1,221 @@
+.fw-media-card-grid {
+    box-sizing: border-box;
+    min-width: 0;
+    color: var(--fw-text-primary);
+    font-family: var(--fw-font-sans);
+}
+.fw-media-card-grid:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: 4px;
+}
+.fw-media-card-grid .fw-media-card-list {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+    gap: var(--fw-space-4);
+    min-width: 0;
+}
+.fw-media-card-grid .fw-media-card {
+    box-sizing: border-box;
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--fw-border-subtle);
+    border-radius: var(--fw-radius-md);
+    background-color: var(--fw-surface);
+    box-shadow: var(--fw-shadow-1);
+}
+.fw-media-card-grid .fw-media-card.fw-selected {
+    border-color: var(--fw-accent);
+    background-color: var(--fw-accent-tint);
+    box-shadow: var(--fw-focus-ring-inset);
+}
+.fw-media-card-grid .fw-media-card-select {
+    box-sizing: border-box;
+    display: block;
+    min-width: 0;
+    color: inherit;
+    cursor: pointer;
+}
+.fw-media-card-grid .fw-media-card-select:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: -3px;
+}
+.fw-media-card-grid .fw-media-card.fw-disabled .fw-media-card-select {
+    cursor: default;
+}
+.fw-media-card-grid .fw-media-card-image {
+    box-sizing: border-box;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--fw-surface-2);
+    color: var(--fw-text-secondary);
+}
+.fw-media-card-grid .fw-media-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.fw-media-card-grid .fw-media-card-image-fallback {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: var(--fw-space-2);
+    width: 100%;
+    height: 100%;
+    padding: var(--fw-space-4);
+    text-align: center;
+}
+.fw-media-card-grid .fw-media-card-image-fallback[hidden] {
+    display: none;
+}
+.fw-media-card-grid .fw-media-card-image-initial {
+    display: grid;
+    place-items: center;
+    width: var(--fw-space-7);
+    height: var(--fw-space-7);
+    border-radius: var(--fw-radius-circle);
+    background-color: var(--fw-surface-3);
+    color: var(--fw-text-primary);
+    font-size: var(--fw-font-size-2xl);
+    font-weight: var(--fw-font-weight-semibold);
+}
+.fw-media-card-grid .fw-media-card-image-fallback-label {
+    font-size: var(--fw-font-size-sm);
+}
+.fw-media-card-grid .fw-media-card-#app-root {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--fw-space-4);
+}
+.fw-media-card-grid .fw-media-card-title {
+    margin: 0;
+    color: var(--fw-text-primary);
+    font-size: var(--fw-font-size-lg);
+    font-weight: var(--fw-font-weight-semibold);
+    line-height: var(--fw-line-height-tight);
+    overflow-wrap: anywhere;
+}
+.fw-media-card-grid .fw-media-card-metadata {
+    display: grid;
+    gap: var(--fw-space-1);
+    margin: var(--fw-space-3) 0 0;
+}
+.fw-media-card-grid .fw-media-card-metadata > div {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    gap: var(--fw-space-2);
+    min-width: 0;
+}
+.fw-media-card-grid .fw-media-card-metadata dt {
+    color: var(--fw-text-secondary);
+    font-size: var(--fw-font-size-sm);
+    overflow-wrap: anywhere;
+}
+.fw-media-card-grid .fw-media-card-metadata dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--fw-text-primary);
+    font-size: var(--fw-font-size-sm);
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+.fw-media-card-grid .fw-media-card-state {
+    display: block;
+    margin-block-start: var(--fw-space-3);
+    color: var(--fw-text-secondary);
+    font-size: var(--fw-font-size-sm);
+}
+.fw-media-card-grid .fw-media-card-error {
+    color: var(--fw-danger-text);
+}
+.fw-media-card-grid .fw-media-card-action {
+    appearance: none;
+    position: absolute;
+    inset-block-start: var(--fw-space-2);
+    inset-inline-end: var(--fw-space-2);
+    z-index: 1;
+    min-height: var(--fw-control-height-sm);
+    padding: var(--fw-space-2) var(--fw-space-3);
+    border: 1px solid var(--fw-border-control);
+    border-radius: var(--fw-radius-pill);
+    background-color: var(--fw-surface);
+    color: var(--fw-text-primary);
+    font: inherit;
+    font-size: var(--fw-font-size-sm);
+    cursor: pointer;
+}
+.fw-media-card-grid .fw-media-card-action:hover:not(:disabled) {
+    background-color: var(--fw-surface-2);
+}
+.fw-media-card-grid .fw-media-card-action:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: 2px;
+}
+.fw-media-card-grid .fw-media-card-action:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.fw-media-card-grid .fw-media-card-status {
+    box-sizing: border-box;
+    margin-block-end: var(--fw-space-4);
+    padding: var(--fw-space-4);
+    border: 1px solid var(--fw-border-subtle);
+    border-radius: var(--fw-radius-md);
+    background-color: var(--fw-surface-1);
+    color: var(--fw-text-secondary);
+}
+.fw-media-card-grid .fw-media-card-status:empty {
+    display: none;
+}
+.fw-media-card-grid .fw-media-card-status[data-state="loading"] {
+    border-color: var(--fw-accent);
+    background-color: var(--fw-accent-tint);
+    color: var(--fw-text-primary);
+}
+.fw-media-card-grid .fw-media-card-status[data-state="error"] {
+    border-color: var(--fw-danger-text);
+    color: var(--fw-danger-text);
+}
+.fw-media-card-grid .fw-media-card-skeleton {
+    min-height: 18rem;
+    border: 1px solid var(--fw-border-subtle);
+    border-radius: var(--fw-radius-md);
+    background: linear-gradient(
+        90deg,
+        var(--fw-surface-2) 25%,
+        var(--fw-surface-3) 50%,
+        var(--fw-surface-2) 75%
+    );
+    background-size: 200% 100%;
+    animation: fw-media-card-shimmer 1.4s var(--fw-motion-ease) infinite;
+}
+
+@keyframes fw-media-card-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .fw-media-card-grid .fw-media-card-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fw-media-card-grid .fw-media-card-skeleton {
+        animation: none;
+    }
+}

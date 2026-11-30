@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — Asynchronous utilities</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>File, clipboard and asynchronous utilities</h1>
+            <p>
+                Save files with the native picker or an anchor fallback, copy
+                plain or rich text, wait with timeout/abort cleanup, and run
+                cancellable work with the existing ProgressTask UI.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="save-heading">
+                <h2 id="save-heading">Save files</h2>
+                <p>
+                    Both examples preserve the exact filename and MIME type.
+                    Cancelling the native picker returns normally.
+                </p>
+                <div class="demo-actions">
+                    <button
+                        id="save-file"
+                        class="fw-button fw-dark"
+                        type="button"
+                    >
+                        Save a File
+                    </button>
+                    <button
+                        id="save-blob"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Save a Blob
+                    </button>
+                </div>
+            </section>
+
+            <section
+                class="demo-scope-card"
+                aria-labelledby="clipboard-heading"
+            >
+                <h2 id="clipboard-heading">Clipboard</h2>
+                <p>
+                    Rich copying reports whether HTML was included. If the
+                    Clipboard API is unavailable, the DOM fallback is used.
+                </p>
+                <div class="demo-actions">
+                    <button
+                        id="copy-text"
+                        class="fw-button fw-dark"
+                        type="button"
+                    >
+                        Copy plain text
+                    </button>
+                    <button
+                        id="copy-html"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Copy text and HTML
+                    </button>
+                </div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="wait-heading">
+                <h2 id="wait-heading">waitForElement</h2>
+                <p>
+                    Observe a delayed element, exercise a bounded timeout, or
+                    abort a pending wait. Observers, timers and abort listeners
+                    are cleaned up when each wait settles.
+                </p>
+                <div id="delayed-element-host"></div>
+                <div class="demo-actions">
+                    <button
+                        id="wait-success"
+                        class="fw-button fw-dark"
+                        type="button"
+                    >
+                        Wait for an element
+                    </button>
+                    <button
+                        id="wait-timeout"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Demonstrate timeout
+                    </button>
+                    <button
+                        id="wait-abort"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Abort pending wait
+                    </button>
+                    <button class="fw-button fw-light" type="button" disabled>
+                        Disabled action
+                    </button>
+                </div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="progress-heading">
+                <h2 id="progress-heading">runWithProgress</h2>
+                <p>
+                    Start the task and use its Cancel button. UI cancellation
+                    aborts the work signal and rejects without waiting for work
+                    that ignores cancellation.
+                </p>
+                <button
+                    id="run-progress"
+                    class="fw-button fw-dark"
+                    type="button"
+                >
+                    Run progress task
+                </button>
+            </section>
+
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready. No file, clipboard, wait, or progress operation has run.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {ensureCSS} from "../dist/network.js"
+            import {staticUrl} from "../dist/settings.js"
+            import {initDemoSettings} from "../demo-settings.js"
+            import {
+                ProgressCancelledError,
+                runWithProgress,
+                waitForElement,
+                WaitForElementAbortError,
+                WaitForElementTimeoutError
+            } from "../dist/async_utils.js"
+            import {ClipboardHelper} from "../dist/clipboard.js"
+            import {saveBlob, saveFile} from "../dist/file/save.js"
+
+            const scoped = initDemoSettings()
+            ensureCSS(staticUrl("css/fwtoolkit/progress_task.css"))
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const waitSuccess = document.getElementById("wait-success")
+            const waitTimeout = document.getElementById("wait-timeout")
+            const waitAbort = document.getElementById("wait-abort")
+            const runProgress = document.getElementById("run-progress")
+            const delayedHost = document.getElementById("delayed-element-host")
+            let waitController
+            let delayedTimer
+
+            const reportSave = result => {
+                status.textContent =
+                    result.status === "saved"
+                        ? `Saved ${result.fileName} using ${result.method}.`
+                        : result.status === "cancelled"
+                          ? "Save cancelled; no error was raised."
+                          : "The file could not be saved."
+                checks.dataset.state = result.status === "error" ? "error" : ""
+            }
+
+            document
+                .getElementById("save-file")
+                .addEventListener("click", async () => {
+                    const file = new File(
+                        ["File example"],
+                        "example-file.txt",
+                        {
+                            type: "text/plain"
+                        }
+                    )
+                    reportSave(await saveFile(file, {mimeType: "text/plain"}))
+                })
+            document
+                .getElementById("save-blob")
+                .addEventListener("click", async () => {
+                    const blob = new Blob(["Blob example"], {
+                        type: "text/plain"
+                    })
+                    reportSave(
+                        await saveBlob(blob, {
+                            fileName: "example-blob.txt",
+                            mimeType: "text/plain"
+                        })
+                    )
+                })
+
+            const clipboard = new ClipboardHelper({
+                onSuccess: result => {
+                    status.textContent =
+                        result.method === "clipboard-api"
+                            ? `Copied with the Clipboard API; HTML copied: ${result.htmlCopied}.`
+                            : `Copied with the DOM fallback; HTML copied: ${result.htmlCopied}.`
+                },
+                onError: () => {
+                    status.textContent = "The clipboard copy failed."
+                }
+            })
+            document
+                .getElementById("copy-text")
+                .addEventListener("click", () => {
+                    void clipboard.copy("Fidus Writer plain-text example")
+                })
+            document
+                .getElementById("copy-html")
+                .addEventListener("click", () => {
+                    void clipboard.copy(
+                        "Fidus Writer rich-text example",
+                        "<p><strong>Fidus Writer</strong> rich-text example</p>"
+                    )
+                })
+
+            const resetWaitState = () => {
+                waitController?.abort()
+                waitController = undefined
+                window.clearTimeout(delayedTimer)
+                delayedTimer = undefined
+                delayedHost.replaceChildren()
+                waitSuccess.disabled = false
+                waitTimeout.disabled = false
+                waitSuccess.textContent = "Wait for an element"
+                waitTimeout.textContent = "Demonstrate timeout"
+            }
+
+            const beginWait = () => {
+                resetWaitState()
+                waitController = new AbortController()
+                return waitController
+            }
+
+            const reportWaitError = (error, controller) => {
+                if (error instanceof WaitForElementTimeoutError) {
+                    status.textContent =
+                        "The wait timed out; its observer was removed."
+                } else if (error instanceof WaitForElementAbortError) {
+                    status.textContent =
+                        "The wait was cancelled; its observer and listener were removed."
+                } else {
+                    status.textContent = "The element wait failed."
+                }
+                if (controller === waitController) {
+                    resetWaitState()
+                }
+            }
+
+            waitSuccess.addEventListener("click", async () => {
+                const controller = beginWait()
+                waitSuccess.disabled = true
+                waitTimeout.disabled = true
+                waitSuccess.textContent = "Waiting…"
+                status.textContent = "Waiting for the delayed element."
+                delayedTimer = window.setTimeout(() => {
+                    const result = document.createElement("button")
+                    result.type = "button"
+                    result.id = "delayed-result"
+                    result.className = "fw-button fw-light"
+                    result.textContent = "Delayed element found"
+                    delayedHost.replaceChildren(result)
+                }, 350)
+                try {
+                    const element = await waitForElement("#delayed-result", {
+                        root: delayedHost,
+                        timeout: 1500,
+                        signal: controller.signal
+                    })
+                    status.textContent = `Found ${element.tagName.toLowerCase()} and cleaned up the wait.`
+                } catch (error) {
+                    reportWaitError(error, controller)
+                } finally {
+                    if (controller === waitController) {
+                        resetWaitState()
+                    }
+                }
+            })
+
+            waitTimeout.addEventListener("click", async () => {
+                const controller = beginWait()
+                waitSuccess.disabled = true
+                waitTimeout.disabled = true
+                waitTimeout.textContent = "Waiting for timeout…"
+                status.textContent =
+                    "Waiting for an element that will not be added."
+                try {
+                    await waitForElement("#never-added", {
+                        root: delayedHost,
+                        timeout: 350,
+                        signal: controller.signal
+                    })
+                } catch (error) {
+                    reportWaitError(error, controller)
+                } finally {
+                    if (controller === waitController) {
+                        resetWaitState()
+                    }
+                }
+            })
+
+            waitAbort.addEventListener("click", () => {
+                if (!waitController) {
+                    status.textContent = "There is no pending wait to abort."
+                    return
+                }
+                waitController.abort("Cancelled by the demo button")
+                status.textContent = "Abort requested for the pending wait."
+            })
+
+            const delay = (milliseconds, signal) =>
+                new Promise((resolve, reject) => {
+                    if (signal.aborted) {
+                        reject(signal.reason)
+                        return
+                    }
+                    const timer = window.setTimeout(() => {
+                        signal.removeEventListener("abort", abort)
+                        resolve()
+                    }, milliseconds)
+                    const abort = () => {
+                        window.clearTimeout(timer)
+                        reject(signal.reason)
+                    }
+                    signal.addEventListener("abort", abort, {once: true})
+                })
+
+            runProgress.addEventListener("click", async () => {
+                runProgress.disabled = true
+                status.textContent = "Progress task started."
+                try {
+                    const result = await runWithProgress(
+                        async ({report, signal}) => {
+                            for (const percentage of [10, 25, 50, 75, 100]) {
+                                report(percentage, `Step ${percentage}%`)
+                                if (percentage < 100) {
+                                    await delay(180, signal)
+                                }
+                            }
+                            return "complete"
+                        },
+                        {
+                            title: "Preparing example export",
+                            message: "Running the asynchronous utility demo.",
+                            percentage: 0,
+                            cancelable: true,
+                            autoClose: 1000,
+                            onCancel: () => {
+                                status.textContent = "Cancellation requested."
+                            }
+                        }
+                    )
+                    status.textContent = `Progress task finished: ${result}.`
+                } catch (error) {
+                    status.textContent =
+                        error instanceof ProgressCancelledError
+                            ? "Progress task cancelled; the work signal was aborted."
+                            : "The progress task failed."
+                } finally {
+                    runProgress.disabled = false
+                }
+            })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                status.textContent = `${dark ? "Dark" : "Light"} theme enabled.`
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                status.textContent = `${narrow ? "Narrow" : "Wide"} layout enabled.`
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.utilitiesDemo = {
+                clipboard,
+                saveBlob,
+                saveFile,
+                runWithProgress,
+                waitForElement
+            }
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

@@ -1,0 +1,171 @@
+body {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+body[data-theme="dark"] {
+    color-scheme: dark;
+    --fw-text-primary: #f5f5f5;
+    --fw-text-secondary: #c8c8c8;
+    --fw-text-muted: #bdbdbd;
+    --fw-text-inverse: #292929;
+    --fw-surface: #242424;
+    --fw-surface-1: #292929;
+    --fw-surface-2: #333333;
+    --fw-surface-3: #3a3a3a;
+    --fw-border: #555555;
+    --fw-border-strong: #8c8c8c;
+    --fw-border-subtle: #404040;
+    --fw-accent-tint: #26345a;
+    --fw-brand-tint: #24402a;
+    --fw-brand-tint-2: #315c3a;
+    --fw-focus: #8cabff;
+}
+
+.demo-component {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.demo-component-toolbar,
+.demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.demo-component-status {
+    min-height: 44px;
+    padding: 12px 16px;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--fw-border);
+    border-radius: var(--fw-radius-md);
+    background: var(--fw-surface);
+}
+
+.demo-component-status[data-state="error"] {
+    border-color: var(--fw-danger-text);
+    color: var(--fw-danger-text);
+}
+
+.demo-scope-card {
+    padding: 24px;
+    border: 1px solid var(--fw-border);
+    border-radius: var(--fw-radius-lg);
+    background: var(--fw-surface);
+}
+
+.demo-scope-card[hidden] {
+    display: none;
+}
+
+.demo-grid {
+    display: grid;
+    gap: 24px;
+    margin: 24px 0;
+}
+
+.demo-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.demo-key-values dt {
+    margin-top: 12px;
+    color: var(--fw-text-secondary);
+    font-weight: 600;
+}
+
+.demo-key-values dd {
+    margin: 4px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.demo-prosemirror-editor {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid var(--fw-border);
+    border-radius: var(--fw-radius-md);
+    background: var(--fw-surface-1);
+}
+
+.demo-prosemirror-editor .ProseMirror {
+    min-height: 120px;
+    padding: 8px;
+    outline: none;
+}
+
+.demo-prosemirror-editor .ProseMirror:focus {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: 2px;
+}
+
+.demo-prosemirror-editor hr {
+    border: 0;
+    border-top: 2px solid var(--fw-border-strong);
+}
+
+.demo-overlay-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.demo-overlay-layer .fw-overlay {
+    z-index: 0;
+}
+
+.demo-scope-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(480px, 100%);
+    min-width: 0;
+    box-sizing: border-box;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+}
+
+body.demo-narrow .demo-component {
+    max-width: 420px;
+}
+
+body.demo-narrow .demo-component-toolbar,
+body.demo-narrow .demo-actions {
+    align-items: stretch;
+    flex-direction: column;
+}
+
+body.demo-narrow .demo-component-toolbar > *,
+body.demo-narrow .demo-actions > * {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+body.demo-narrow .demo-grid-two {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+
+    .demo-scope-card {
+        padding: 16px;
+    }
+
+    .demo-grid-two {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .demo-component-toolbar button,
+    .demo-actions button {
+        transition: background-color var(--fw-motion-fast) var(--fw-motion-ease);
+    }
+}

@@ -1,19 +1,372 @@
-const FOCUSABLE_SELECTOR =
-    "a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex], [contenteditable]"
+const FOCUSABLE_SELECTOR = [
+    "a[href]",
+    "area[href]",
+    "input:not([disabled])",
+    "select:not([disabled])",
+    "textarea:not([disabled])",
+    "button:not([disabled])",
+    "iframe",
+    "object",
+    "embed",
+    "[tabindex]",
+    "[contenteditable='true']"
+].join(",")
+
+const isVisible = (element: HTMLElement): boolean => {
+    if (element.closest("[hidden], [inert]")) {
+        return false
+    }
+    const style = window.getComputedStyle(element)
+    return style.display !== "none" && style.visibility !== "hidden"
+}
+
+export const getFocusableElements = (container: HTMLElement): HTMLElement[] =>
+    Array.from(
+        container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+    ).filter(
+        element =>
+            element.tabIndex >= 0 &&
+            !element.matches(":disabled") &&
+            isVisible(element)
+    )
+
+const focusElement = (element: HTMLElement): void => {
+    element.focus({preventScroll: true})
+}
 
 // Get the index number of currently focused element. This is to set the focus close by after doing some dom changes.
-
 export const getFocusIndex = (): number => {
-    return Array.from(document.querySelectorAll(FOCUSABLE_SELECTOR)).findIndex(
+    return getFocusableElements(document.body).findIndex(
         el => el === document.activeElement
     )
 }
 
 export const setFocusIndex = (index: number): void => {
-    const focusableElements = Array.from(
-        document.querySelectorAll(FOCUSABLE_SELECTOR)
-    )
+    const focusableElements = getFocusableElements(document.body)
     if (index >= 0 && index < focusableElements.length) {
-        ;(focusableElements[index] as HTMLElement).focus()
+        focusElement(focusableElements[index])
+    }
+}
+
+export type FocusTarget = Element | string | null
+
+export interface FocusScopeOptions {
+    element: HTMLElement
+    modal?: boolean
+    initialFocus?: FocusTarget
+    restoreFocus?: Element | false
+    getPortals?: () => HTMLElement[]
+    onStackChange?: () => void
+}
+
+interface BackgroundState {
+    inert: boolean
+    ariaHidden: string | null
+}
+
+const resolveTarget = (
+    target: FocusTarget,
+    container: HTMLElement
+): HTMLElement | null => {
+    const element =
+        typeof target === "string"
+            ? container.querySelector<HTMLElement>(target)
+            : target
+    if (
+        !element ||
+        !(element instanceof HTMLElement) ||
+        !element.isConnected ||
+        element.matches(":disabled") ||
+        !isVisible(element)
+    ) {
+        return null
+    }
+    return element
+}
+
+export class FocusScope {
+    readonly element: HTMLElement
+    readonly modal: boolean
+
+    private static scopes: FocusScope[] = []
+    private static background = new Map<HTMLElement, BackgroundState>()
+    private static observer: MutationObserver | null = null
+
+    private readonly initialFocus: FocusTarget
+    private readonly restoreFocus: Element | false | undefined
+    private readonly getPortals: (() => HTMLElement[]) | undefined
+    private readonly onStackChange: (() => void) | undefined
+    private originalTabIndex: string | null = null
+    private restoreTabIndex = false
+    private previousActiveElement: Element | null = null
+    private lastFocusedElement: HTMLElement | null = null
+    private active = false
+
+    constructor(options: FocusScopeOptions) {
+        this.element = options.element
+        this.modal = options.modal ?? false
+        this.initialFocus = options.initialFocus ?? null
+        this.restoreFocus = options.restoreFocus
+        this.getPortals = options.getPortals
+        this.onStackChange = options.onStackChange
+    }
+
+    get isTop(): boolean {
+        return FocusScope.scopes[FocusScope.scopes.length - 1] === this
+    }
+
+    activate(initialFocus?: FocusTarget): void {
+        if (this.active) {
+            return
+        }
+        this.active = true
+        this.previousActiveElement =
+            this.restoreFocus === false
+                ? null
+                : (this.restoreFocus ?? document.activeElement)
+        FocusScope.scopes.push(this)
+        FocusScope.startListening()
+        FocusScope.updateModalBackground()
+        FocusScope.notifyStackChange()
+
+        const target =
+            resolveTarget(
+                initialFocus === undefined ? this.initialFocus : initialFocus,
+                this.element
+            ) ?? this.focusInitialElement()
+        if (target) {
+            focusElement(target)
+            this.lastFocusedElement = target
+        }
+    }
+
+    deactivate(): void {
+        if (!this.active) {
+            return
+        }
+        const wasTop = this.isTop
+        this.active = false
+        FocusScope.scopes = FocusScope.scopes.filter(scope => scope !== this)
+        this.restoreRootTabIndex()
+
+        if (wasTop) {
+            FocusScope.restoreBackground()
+            this.restorePreviousFocus()
+            FocusScope.updateModalBackground()
+        } else {
+            FocusScope.updateModalBackground()
+        }
+        if (FocusScope.scopes.length === 0) {
+            FocusScope.stopListening()
+        }
+        FocusScope.notifyStackChange()
+        this.lastFocusedElement = null
+    }
+
+    destroy(): void {
+        this.deactivate()
+    }
+
+    getFocusableElements(): HTMLElement[] {
+        return getFocusableElements(this.element)
+    }
+
+    private focusInitialElement(): HTMLElement | null {
+        const first = this.getFocusableElements()[0]
+        if (first) {
+            return first
+        }
+        if (!this.restoreTabIndex) {
+            this.originalTabIndex = this.element.getAttribute("tabindex")
+            this.restoreTabIndex = true
+        }
+        this.element.tabIndex = -1
+        return this.element
+    }
+
+    private restoreRootTabIndex(): void {
+        if (!this.restoreTabIndex) {
+            return
+        }
+        if (this.originalTabIndex === null) {
+            this.element.removeAttribute("tabindex")
+        } else {
+            this.element.setAttribute("tabindex", this.originalTabIndex)
+        }
+        this.restoreTabIndex = false
+        this.originalTabIndex = null
+    }
+
+    private restorePreviousFocus(): void {
+        const previous = this.previousActiveElement
+        this.previousActiveElement = null
+        if (
+            previous instanceof HTMLElement &&
+            previous.isConnected &&
+            !previous.matches(":disabled") &&
+            isVisible(previous)
+        ) {
+            focusElement(previous)
+        }
+    }
+
+    private static startListening(): void {
+        if (FocusScope.scopes.length === 1) {
+            document.addEventListener("focusin", FocusScope.onFocusIn, true)
+            document.addEventListener("keydown", FocusScope.onKeydown)
+        }
+        if (!FocusScope.observer) {
+            FocusScope.observer = new MutationObserver(() => {
+                if (FocusScope.scopes.some(scope => scope.modal)) {
+                    FocusScope.updateModalBackground()
+                }
+            })
+            FocusScope.observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            })
+        }
+    }
+
+    private static stopListening(): void {
+        document.removeEventListener("focusin", FocusScope.onFocusIn, true)
+        document.removeEventListener("keydown", FocusScope.onKeydown)
+        FocusScope.observer?.disconnect()
+        FocusScope.observer = null
+        FocusScope.background.clear()
+    }
+
+    private static onFocusIn(event: FocusEvent): void {
+        const scope = FocusScope.scopes[FocusScope.scopes.length - 1]
+        if (!scope?.modal || !(event.target instanceof Node)) {
+            return
+        }
+        if (scope.element.contains(event.target)) {
+            if (event.target instanceof HTMLElement) {
+                scope.lastFocusedElement = event.target
+            }
+            return
+        }
+        const fallback =
+            (scope.lastFocusedElement &&
+            scope.element.contains(scope.lastFocusedElement) &&
+            isVisible(scope.lastFocusedElement)
+                ? scope.lastFocusedElement
+                : null) ??
+            scope.getFocusableElements()[0] ??
+            scope.element
+        if (fallback !== event.target) {
+            event.preventDefault()
+            focusElement(fallback)
+        }
+    }
+
+    private static onKeydown(event: KeyboardEvent): void {
+        const scope = FocusScope.scopes[FocusScope.scopes.length - 1]
+        if (
+            !scope?.modal ||
+            event.key !== "Tab" ||
+            event.defaultPrevented ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey
+        ) {
+            return
+        }
+        const elements = scope.getFocusableElements()
+        if (elements.length === 0) {
+            event.preventDefault()
+            focusElement(scope.element)
+            return
+        }
+        const currentIndex = elements.indexOf(
+            document.activeElement as HTMLElement
+        )
+        if (event.shiftKey) {
+            if (currentIndex <= 0) {
+                event.preventDefault()
+                focusElement(elements[elements.length - 1])
+            }
+        } else if (
+            currentIndex === -1 ||
+            currentIndex === elements.length - 1
+        ) {
+            event.preventDefault()
+            focusElement(elements[0])
+        }
+    }
+
+    private static notifyStackChange(): void {
+        FocusScope.scopes.forEach(scope => scope.onStackChange?.())
+    }
+
+    private static updateModalBackground(): void {
+        FocusScope.restoreBackground()
+        let modalIndex = -1
+        for (let index = FocusScope.scopes.length - 1; index >= 0; index--) {
+            if (FocusScope.scopes[index].modal) {
+                modalIndex = index
+                break
+            }
+        }
+        if (modalIndex === -1) {
+            return
+        }
+        const protectedElements = new Set<HTMLElement>()
+        FocusScope.scopes.slice(modalIndex).forEach(scope => {
+            protectedElements.add(scope.element)
+        })
+        FocusScope.scopes.forEach(scope => {
+            scope
+                .getPortals?.()
+                .forEach(portal => protectedElements.add(portal))
+        })
+
+        const hideOutside = (parent: HTMLElement): void => {
+            Array.from(parent.children).forEach(child => {
+                if (!(child instanceof HTMLElement)) {
+                    return
+                }
+                const isProtected = Array.from(protectedElements).some(
+                    element => element === child || child.contains(element)
+                )
+                if (isProtected) {
+                    const containsProtectedDescendant = Array.from(
+                        protectedElements
+                    ).some(
+                        element => element !== child && child.contains(element)
+                    )
+                    if (containsProtectedDescendant) {
+                        hideOutside(child)
+                    }
+                    return
+                }
+                if (!FocusScope.background.has(child)) {
+                    FocusScope.background.set(child, {
+                        inert: child.hasAttribute("inert"),
+                        ariaHidden: child.getAttribute("aria-hidden")
+                    })
+                }
+                child.setAttribute("inert", "")
+                child.setAttribute("aria-hidden", "true")
+            })
+        }
+        hideOutside(document.body)
+    }
+
+    private static restoreBackground(): void {
+        FocusScope.background.forEach((state, element) => {
+            if (state.inert) {
+                element.setAttribute("inert", "")
+            } else {
+                element.removeAttribute("inert")
+            }
+            if (state.ariaHidden === null) {
+                element.removeAttribute("aria-hidden")
+            } else {
+                element.setAttribute("aria-hidden", state.ariaHidden)
+            }
+        })
+        FocusScope.background.clear()
     }
 }

@@ -12,17 +12,7 @@ echo "Preparing pages build..."
 BUILD_DIR="$ROOT/.pages-build"
 rm -rf "$BUILD_DIR"
 mkdir "$BUILD_DIR"
-
-cp -r "$ROOT/demo/"* "$BUILD_DIR/"
-cp -r "$ROOT/dist" "$BUILD_DIR/"
-cp -r "$ROOT/css" "$BUILD_DIR/"
-mkdir -p "$BUILD_DIR/css/fwtoolkit"
-cp "$ROOT/css/"*.css "$BUILD_DIR/css/fwtoolkit/"
-
-# Copy Font Awesome assets locally so the demo does not rely on external CDNs.
-mkdir -p "$BUILD_DIR/fontawesome"
-cp -r "$ROOT/node_modules/@fortawesome/fontawesome-free/css" "$BUILD_DIR/fontawesome/"
-cp -r "$ROOT/node_modules/@fortawesome/fontawesome-free/webfonts" "$BUILD_DIR/fontawesome/"
+node scripts/stage-pages.js "$BUILD_DIR"
 
 cd "$BUILD_DIR"
 git init

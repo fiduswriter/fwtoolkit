@@ -34,16 +34,16 @@ export default tseslint.config(
         }
     },
     {
-        files: ["demo/demo-worker.js"],
+        files: ["demo/**/*.js"],
         languageOptions: {
             ecmaVersion: 2020,
             sourceType: "module",
             globals: {
-                self: "readonly"
+                ...globals.browser
             }
         }
     },
     {
-        ignores: ["dist/", "node_modules/", ".pages-build/"]
+        ignores: ["dist/", "node_modules/", ".pages-build/", ".venv/"]
     }
 )

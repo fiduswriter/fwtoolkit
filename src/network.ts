@@ -168,10 +168,10 @@ export const ensureCSS = (cssUrl: string | string[]): boolean | void => {
     const link = document.createElement("link")
     link.rel = "stylesheet"
     link.href = cssUrl
-    const styleSheet = Array.from(document.styleSheets).find(
-        styleSheet => styleSheet.href === link.href
-    )
-    if (!styleSheet) {
+    const existing = Array.from(
+        document.querySelectorAll<HTMLLinkElement>('link[rel~="stylesheet"]')
+    ).some(styleLink => styleLink.href === link.href)
+    if (!existing) {
         document.head.appendChild(link)
         return true
     }

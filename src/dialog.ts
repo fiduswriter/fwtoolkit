@@ -1,6 +1,7 @@
 import {keyName} from "w3c-keyname"
 
 import {findTarget} from "./basic.js"
+import {FocusScope} from "./focus.js"
 import {gettext} from "./settings.js"
 import {initTooltips} from "./tooltip.js"
 
@@ -47,6 +48,8 @@ interface NoteSpec {
     text?: string
     display?: boolean
 }
+
+let nextDialogId = 0
 
 const dialogTemplate = ({
     id,
@@ -185,11 +188,14 @@ export class Dialog {
     listeners: Record<string, (event: Event) => void>
     fullScreen: boolean | false
     initialFocus: string | null
+    focusScope: FocusScope | null
 
     previousActiveElement: Element | null
     firstFocusableEl: Element | null
     lastFocusableEl: Element | null
     focusableEls: Element[] | null
+
+    private isOpen = false
 
     constructor(options: DialogOptions) {
         this.id = options.id || false
@@ -228,6 +234,7 @@ export class Dialog {
         this.firstFocusableEl = null
         this.lastFocusableEl = null
         this.focusableEls = null
+        this.focusScope = null
     }
 
     setButtons(buttons: DialogButtonSpec[]): void {
@@ -253,9 +260,10 @@ export class Dialog {
     }
 
     open(): void {
-        if (this.dialogEl) {
+        if (this.isOpen) {
             return
         }
+        this.isOpen = true
 
         // Store currently focused element to restore later
         this.previousActiveElement = this.restoreActiveElement
@@ -313,28 +321,30 @@ export class Dialog {
         this.dialogEl.setAttribute("role", "dialog")
         this.dialogEl.setAttribute("aria-modal", "true")
         if (this.title) {
-            this.dialogEl.setAttribute("aria-labelledby", "dialog-title")
+            this.dialogEl.setAttribute(
+                "aria-labelledby",
+                `dialog-title-${++nextDialogId}`
+            )
             const titleEl = this.dialogEl.querySelector(
                 ".fw-dialog-title"
             ) as HTMLElement
-            titleEl.id = "dialog-title"
+            titleEl.id = `dialog-title-${nextDialogId}`
         }
 
-        // Get all focusable elements
-        this.focusableEls = this.getFocusableElements()
-        this.firstFocusableEl = this.focusableEls[0] || null
-        this.lastFocusableEl =
-            this.focusableEls[this.focusableEls.length - 1] || null
-
-        // Set initial focus to the most appropriate element
+        this.focusScope = new FocusScope({
+            element: this.dialogEl,
+            modal: true,
+            restoreFocus: this.restoreActiveElement ? undefined : false,
+            getPortals: () =>
+                Array.from(
+                    document.querySelectorAll<HTMLElement>(
+                        ".fw-info-tooltip, .fw-wtooltip"
+                    )
+                )
+        })
+        this.refreshFocusableElements()
         const initialFocusElement = this.getInitialFocusElement()
-        if (initialFocusElement) {
-            setTimeout(() => (initialFocusElement as HTMLElement).focus(), 0)
-        } else if (this.firstFocusableEl) {
-            ;(this.firstFocusableEl as HTMLElement).focus()
-        } else {
-            this.dialogEl.focus()
-        }
+        this.focusScope.activate(initialFocusElement ?? null)
 
         this.bind()
         // Make sure tooltips inside the dialog are portal-rendered so they are
@@ -345,6 +355,7 @@ export class Dialog {
     refreshButtons(): void {
         const buttonSet = this.dialogEl.querySelector(".fw-dialog-buttonset")!
         buttonSet.innerHTML = buttonsTemplate({buttons: this.buttons})
+        this.refreshFocusableElements()
     }
 
     refreshNote(): void {
@@ -416,20 +427,10 @@ export class Dialog {
         if (event.shiftKey) {
             name = "Shift-" + name
         }
-        if (name === "Escape" && this.canEscape) {
+        if (name === "Escape" && this.canEscape && this.focusScope?.isTop) {
             event.preventDefault()
             this.close()
             return
-        } else if (name === "Tab") {
-            if (document.activeElement === this.lastFocusableEl) {
-                event.preventDefault()
-                ;(this.firstFocusableEl as HTMLElement).focus()
-            }
-        } else if (name === "Shift-Tab") {
-            if (document.activeElement === this.firstFocusableEl) {
-                event.preventDefault()
-                ;(this.lastFocusableEl as HTMLElement).focus()
-            }
         }
     }
 
@@ -542,25 +543,14 @@ export class Dialog {
     }
 
     getFocusableElements(): Element[] {
-        // Get all focusable elements
-        const focusableSelectors = [
-            "button:not([disabled])",
-            "[href]",
-            "input:not([disabled])",
-            "select:not([disabled])",
-            "textarea:not([disabled])",
-            '[tabindex]:not([tabindex="-1"])'
-        ].join(",")
+        return this.focusScope?.getFocusableElements() ?? []
+    }
 
-        const elements = Array.from(
-            this.dialogEl.querySelectorAll(focusableSelectors)
-        )
-
-        // Filter out hidden elements
-        return elements.filter(el => {
-            const style = window.getComputedStyle(el)
-            return style.display !== "none" && style.visibility !== "hidden"
-        })
+    private refreshFocusableElements(): void {
+        this.focusableEls = this.getFocusableElements()
+        this.firstFocusableEl = this.focusableEls[0] || null
+        this.lastFocusableEl =
+            this.focusableEls[this.focusableEls.length - 1] || null
     }
 
     getInitialFocusElement(): Element | undefined {
@@ -601,9 +591,10 @@ export class Dialog {
     }
 
     close(): void {
-        if (!this.dialogEl) {
+        if (!this.isOpen) {
             return
         }
+        this.isOpen = false
         if (!this.fullScreen) {
             window.removeEventListener("scroll", this.listeners.onScroll, false)
         }
@@ -611,19 +602,17 @@ export class Dialog {
         if (this.beforeClose) {
             this.beforeClose()
         }
+        this.focusScope?.deactivate()
+        this.focusScope = null
         this.dialogEl.parentElement!.removeChild(this.dialogEl)
         this.backdropEl.parentElement!.removeChild(this.backdropEl)
-
-        // Restore focus to previous element
-        if (
-            this.previousActiveElement &&
-            (this.previousActiveElement as HTMLElement).focus
-        ) {
-            ;(this.previousActiveElement as HTMLElement).focus()
-        }
 
         if (this.onClose) {
             this.onClose()
         }
+        this.previousActiveElement = null
+        this.firstFocusableEl = null
+        this.lastFocusableEl = null
+        this.focusableEls = null
     }
 }

@@ -382,10 +382,12 @@ export class FocusScope {
                 // A modal layer owned by the host page — appended to `<body>`
                 // on top of our modal and not part of any `FocusScope` stack —
                 // manages its own focus and must stay interactive (e.g. the
-                // Nextcloud file picker). Leave it and its subtree alone.
+                // Nextcloud file picker, which nests its `role="dialog"` inside
+                // a plain wrapper element). Leave it and its subtree alone.
                 if (
-                    child.matches(MODAL_LAYER_SELECTOR) &&
-                    !FocusScope.isScopeElement(child)
+                    !FocusScope.isScopeElement(child) &&
+                    (child.matches(MODAL_LAYER_SELECTOR) ||
+                        child.querySelector(MODAL_LAYER_SELECTOR))
                 ) {
                     return
                 }

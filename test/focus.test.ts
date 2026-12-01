@@ -272,6 +272,29 @@ describe("FocusScope", () => {
         expect(hostButton.closest("[inert]")).toBeNull()
     })
 
+    test("leaves a wrapper element that contains a foreign modal interactive", async () => {
+        // Nextcloud's file picker appends a bare <div> wrapper to <body> and
+        // nests the role="dialog" modal inside it, so the *wrapper* is what the
+        // sweep sees; exempting it keeps the picker clickable.
+        const root = document.createElement("div")
+        createButton(root, "Inside")
+        document.body.appendChild(root)
+        const scope = createScope(root, {modal: true})
+        scope.activate()
+
+        const wrapper = document.createElement("div")
+        const hostModal = document.createElement("div")
+        hostModal.setAttribute("role", "dialog")
+        hostModal.setAttribute("aria-modal", "true")
+        const hostButton = createButton(hostModal, "Pick")
+        wrapper.appendChild(hostModal)
+        document.body.appendChild(wrapper)
+        await flushAsync()
+
+        expect(wrapper.hasAttribute("inert")).toBe(false)
+        expect(hostButton.closest("[inert]")).toBeNull()
+    })
+
     test("protect/unprotect keep an unregistered layer interactive", async () => {
         const background = document.createElement("main")
         document.body.appendChild(background)

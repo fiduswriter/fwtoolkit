@@ -489,6 +489,7 @@ export class FileSelector {
                 return
             }
             entry.selected = true
+            this.selected.push(entry)
         } else {
             this.selected.forEach(selected => (selected.selected = false))
             this.selected = []

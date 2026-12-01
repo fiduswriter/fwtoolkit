@@ -67,6 +67,32 @@ describe("FileSelector column browser", () => {
         expect(selectedFiles).toEqual(["/folder1/a.txt"])
     })
 
+    test("multiSelect keeps every picked file in selector.selected", () => {
+        // Regression: the multiSelect branch marked the entry selected but
+        // never pushed it into `this.selected`, so consumers reading
+        // `fileSelector.selected` (e.g. adding book chapters) always saw an
+        // empty selection.
+        const {dom, selector} = makeSelector({
+            showFiles: true,
+            multiSelect: true
+        })
+        rowFor(dom, "/folder1/").click()
+        rowFor(dom, "/folder1/a.txt").click()
+        rowFor(dom, "/c.txt").click()
+        const pickedFiles = () =>
+            selector.selected
+                .filter(entry => entry.type === "file")
+                .map(entry => entry.path)
+                .sort()
+        expect(pickedFiles()).toEqual(["/c.txt", "/folder1/a.txt"])
+        expect(
+            rowFor(dom, "/folder1/a.txt").getAttribute("aria-selected")
+        ).toBe("true")
+        // Clicking a selected file again deselects it.
+        rowFor(dom, "/folder1/a.txt").click()
+        expect(pickedFiles()).toEqual(["/c.txt"])
+    })
+
     test("selecting a folder reports selectDir and keeps it selected", () => {
         const {dom, selector, selectedDirs} = makeSelector({showFiles: true})
         rowFor(dom, "/folder1/").click()

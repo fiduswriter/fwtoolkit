@@ -1,4 +1,6 @@
 import {ContentMenu} from "../src/content_menu.js"
+import {FocusScope} from "../src/focus.js"
+import {flushAsync} from "./helpers.js"
 
 describe("ContentMenu z-index", () => {
     beforeEach(() => {
@@ -33,5 +35,39 @@ describe("ContentMenu z-index", () => {
         menu.close()
         style.remove()
         dialog.remove()
+    })
+})
+
+describe("ContentMenu over a modal FocusScope", () => {
+    beforeEach(() => {
+        document.body.innerHTML = ""
+    })
+
+    it("keeps the menu and backdrop interactive above an open modal", async () => {
+        // Regression (desktop export menu, and the same class of bug as the
+        // Nextcloud image picker): a modal FocusScope marks every unprotected
+        // <body> child inert, and the ContentMenu is appended straight to
+        // <body> — so it was getting inert too and its items were unclickable.
+        const modalRoot = document.createElement("div")
+        const modalButton = document.createElement("button")
+        modalRoot.appendChild(modalButton)
+        document.body.appendChild(modalRoot)
+        const scope = new FocusScope({element: modalRoot, modal: true})
+        scope.activate()
+
+        const menu = new ContentMenu({
+            menu: {
+                content: [{type: "action", title: "Export", action: () => {}}]
+            }
+        })
+        menu.open()
+        await flushAsync()
+
+        expect(menu.dialogEl.hasAttribute("inert")).toBe(false)
+        expect(menu.backdropEl.hasAttribute("inert")).toBe(false)
+        expect(menu.dialogEl.closest("[inert]")).toBeNull()
+
+        menu.close()
+        scope.destroy()
     })
 })

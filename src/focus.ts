@@ -12,6 +12,14 @@ const FOCUSABLE_SELECTOR = [
     "[contenteditable='true']"
 ].join(",")
 
+// A layer that is itself a modal the user must be able to interact with even
+// while a (different) modal `FocusScope` is active. The modal-background sweep
+// must not mark these inert: they manage their own focus and sit on top of the
+// modal that triggered them. Host pages (Nextcloud's file picker, WordPress's
+// media library) append such a layer directly to `<body>`, and fwtoolkit's own
+// ephemeral layers (see `FocusScope.protect`) rely on the same escape hatch.
+const MODAL_LAYER_SELECTOR = '[role="dialog"], [aria-modal="true"]'
+
 const isVisible = (element: HTMLElement): boolean => {
     if (element.closest("[hidden], [inert]")) {
         return false
@@ -91,6 +99,29 @@ export class FocusScope {
     private static scopes: FocusScope[] = []
     private static background = new Map<HTMLElement, BackgroundState>()
     private static observer: MutationObserver | null = null
+    private static extraProtected = new Set<HTMLElement>()
+
+    /**
+     * Keep `element` out of the modal-background sweep for as long as any modal
+     * scope is active. Used by ephemeral layers that are not part of any
+     * `FocusScope` stack (e.g. `ContentMenu`) but must stay interactive above an
+     * open modal. Call {@link unprotect} when the element goes away.
+     */
+    static protect(element: HTMLElement): void {
+        FocusScope.extraProtected.add(element)
+        if (FocusScope.scopes.some(scope => scope.modal)) {
+            FocusScope.updateModalBackground()
+        }
+    }
+
+    static unprotect(element: HTMLElement): void {
+        if (
+            FocusScope.extraProtected.delete(element) &&
+            FocusScope.scopes.some(scope => scope.modal)
+        ) {
+            FocusScope.updateModalBackground()
+        }
+    }
 
     private readonly initialFocus: FocusTarget
     private readonly restoreFocus: Element | false | undefined
@@ -300,6 +331,10 @@ export class FocusScope {
         FocusScope.scopes.forEach(scope => scope.onStackChange?.())
     }
 
+    private static isScopeElement(element: HTMLElement): boolean {
+        return FocusScope.scopes.some(scope => scope.element === element)
+    }
+
     private static updateModalBackground(): void {
         FocusScope.restoreBackground()
         let modalIndex = -1
@@ -321,6 +356,9 @@ export class FocusScope {
                 .getPortals?.()
                 .forEach(portal => protectedElements.add(portal))
         })
+        FocusScope.extraProtected.forEach(element =>
+            protectedElements.add(element)
+        )
 
         const hideOutside = (parent: HTMLElement): void => {
             Array.from(parent.children).forEach(child => {
@@ -339,6 +377,16 @@ export class FocusScope {
                     if (containsProtectedDescendant) {
                         hideOutside(child)
                     }
+                    return
+                }
+                // A modal layer owned by the host page — appended to `<body>`
+                // on top of our modal and not part of any `FocusScope` stack —
+                // manages its own focus and must stay interactive (e.g. the
+                // Nextcloud file picker). Leave it and its subtree alone.
+                if (
+                    child.matches(MODAL_LAYER_SELECTOR) &&
+                    !FocusScope.isScopeElement(child)
+                ) {
                     return
                 }
                 if (!FocusScope.background.has(child)) {

@@ -1,3 +1,5 @@
+import {FocusScope} from "./focus.js"
+
 export type ContentMenuItemTitle = string | ((page: unknown) => string)
 
 export interface ContentMenuBaseItem {
@@ -182,6 +184,11 @@ export class ContentMenu {
         )
         this.backdropEl = document.body.lastElementChild as HTMLElement
         this.dialogEl = this.backdropEl.previousElementSibling as HTMLElement
+        // The menu and its backdrop are plain `<body>` children, not part of any
+        // FocusScope, so a modal opened from which this menu pops would otherwise
+        // have the modal-background sweep mark them inert (and unclickable).
+        FocusScope.protect(this.dialogEl)
+        FocusScope.protect(this.backdropEl)
         if (this.menuPos && this.menuPos.X && this.menuPos.Y) {
             this.positionDialog()
         } else {
@@ -402,6 +409,8 @@ export class ContentMenu {
         if (!this.dialogEl || !this.dialogEl.parentElement) {
             return
         }
+        FocusScope.unprotect(this.dialogEl)
+        FocusScope.unprotect(this.backdropEl)
         this.dialogEl.parentElement.removeChild(this.dialogEl)
         this.backdropEl.parentElement!.removeChild(this.backdropEl)
 

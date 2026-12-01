@@ -247,6 +247,52 @@ describe("FocusScope", () => {
         expect(portal.hasAttribute("inert")).toBe(false)
     })
 
+    test("leaves a host-owned modal layer interactive over a modal scope", async () => {
+        // The Nextcloud file picker / WordPress media library append a modal
+        // straight to <body>. They are not part of any FocusScope, so the
+        // modal-background sweep used to mark them inert and no row inside
+        // them could be clicked.
+        const background = document.createElement("main")
+        document.body.appendChild(background)
+        const root = document.createElement("div")
+        createButton(root, "Inside")
+        document.body.appendChild(root)
+        const scope = createScope(root, {modal: true})
+        scope.activate()
+
+        const hostModal = document.createElement("div")
+        hostModal.setAttribute("role", "dialog")
+        hostModal.setAttribute("aria-modal", "true")
+        const hostButton = createButton(hostModal, "Pick")
+        document.body.appendChild(hostModal)
+        await flushAsync()
+
+        expect(background.hasAttribute("inert")).toBe(true)
+        expect(hostModal.hasAttribute("inert")).toBe(false)
+        expect(hostButton.closest("[inert]")).toBeNull()
+    })
+
+    test("protect/unprotect keep an unregistered layer interactive", async () => {
+        const background = document.createElement("main")
+        document.body.appendChild(background)
+        const root = document.createElement("div")
+        createButton(root, "Inside")
+        document.body.appendChild(root)
+        const scope = createScope(root, {modal: true})
+        scope.activate()
+
+        const layer = document.createElement("div")
+        document.body.appendChild(layer)
+        await flushAsync()
+        expect(layer.hasAttribute("inert")).toBe(true)
+
+        FocusScope.protect(layer)
+        expect(layer.hasAttribute("inert")).toBe(false)
+
+        FocusScope.unprotect(layer)
+        expect(layer.hasAttribute("inert")).toBe(true)
+    })
+
     test("supports keyboard activation and repeated lifecycle calls", () => {
         const invoker = createButton(document.body, "Open")
         const root = document.createElement("div")

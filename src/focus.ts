@@ -278,6 +278,11 @@ export class FocusScope {
             }
             return
         }
+        // Focus moved into a host page's own modal (e.g. the Nextcloud file
+        // picker): it owns its focus, so do not trap it back into our scope.
+        if (FocusScope.isForeignModalLayer(event.target as Element)) {
+            return
+        }
         const fallback =
             (scope.lastFocusedElement &&
             scope.element.contains(scope.lastFocusedElement) &&
@@ -302,6 +307,11 @@ export class FocusScope {
             event.ctrlKey ||
             event.metaKey
         ) {
+            return
+        }
+        // Tab is being pressed inside a host page's own modal — let that modal
+        // handle its own focus order rather than trapping it into our scope.
+        if (FocusScope.isForeignModalLayer(document.activeElement)) {
             return
         }
         const elements = scope.getFocusableElements()
@@ -333,6 +343,24 @@ export class FocusScope {
 
     private static isScopeElement(element: HTMLElement): boolean {
         return FocusScope.scopes.some(scope => scope.element === element)
+    }
+
+    /**
+     * True when `element` sits inside a modal layer that is not part of our
+     * `FocusScope` stack (a host page's own modal). Such layers manage their
+     * own focus, so the trap must not pull focus back into our scope.
+     */
+    private static isForeignModalLayer(element: Element | null): boolean {
+        if (!(element instanceof Element)) {
+            return false
+        }
+        const modal = element.closest(MODAL_LAYER_SELECTOR)
+        if (!modal) {
+            return false
+        }
+        return !FocusScope.scopes.some(
+            scope => scope.element === modal || scope.element.contains(modal)
+        )
     }
 
     private static updateModalBackground(): void {

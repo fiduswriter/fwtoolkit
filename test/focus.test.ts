@@ -295,6 +295,26 @@ describe("FocusScope", () => {
         expect(hostButton.closest("[inert]")).toBeNull()
     })
 
+    test("does not steal focus that moves into a foreign modal layer", () => {
+        // The Nextcloud file picker is a modal outside our FocusScope. Once it
+        // is no longer inert the user clicks into it; the trap in onFocusIn must
+        // not yank focus back to our dialog, or the host picker cannot work.
+        const root = document.createElement("div")
+        createButton(root, "Inside")
+        document.body.appendChild(root)
+        const scope = createScope(root, {modal: true})
+        scope.activate()
+
+        const hostModal = document.createElement("div")
+        hostModal.setAttribute("role", "dialog")
+        hostModal.setAttribute("aria-modal", "true")
+        const hostButton = createButton(hostModal, "Pick")
+        document.body.appendChild(hostModal)
+
+        focus(hostButton)
+        expect(document.activeElement).toBe(hostButton)
+    })
+
     test("protect/unprotect keep an unregistered layer interactive", async () => {
         const background = document.createElement("main")
         document.body.appendChild(background)

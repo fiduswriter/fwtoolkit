@@ -5320,28 +5320,25 @@ tr.fw-checkable.fw-checked > td:last-child::after {
 }
 
 /* === inline_tools.css === */
-/* Inline formatting toolbar shown under a focused inline input. */
+/* Inline formatting toolbar shown under a focused inline input. It sits in
+   the normal flow so it pushes following content down instead of floating
+   over the next form row and intercepting its clicks. */
 .inline-tools {
-    position: absolute;
-    left: auto;
-    top: auto;
     margin-top: 4px;
     display: none;
     align-items: center;
     gap: 2px;
     padding: 4px;
-    /* Its own surface: it floats over the page, so it must not blend into
-       the background (the page and --fw-surface-2 are both #f0f0f0). */
+    /* Its own surface: it must not blend into the background (the page and
+       --fw-surface-2 are both #f0f0f0). */
     background-color: var(--fw-surface);
     border: 1px solid var(--fw-border-subtle);
     border-radius: var(--fw-radius-pill);
     box-shadow: var(--fw-shadow-2);
-    z-index: 10;
 }
 
 .ProseMirror-focused + .inline-tools {
     display: inline-flex;
-    z-index: 10;
 }
 
 .inline-tools .menuicon {

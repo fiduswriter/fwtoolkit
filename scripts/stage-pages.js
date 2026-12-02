@@ -72,7 +72,9 @@ export const stagePages = (target = join(root, ".pages-build")) => {
         }
     }
     const prosemirrorPackages = [
+        "prosemirror-commands",
         "prosemirror-gapcursor",
+        "prosemirror-history",
         "prosemirror-keymap",
         "prosemirror-model",
         "prosemirror-state",
@@ -117,6 +119,26 @@ export const stagePages = (target = join(root, ".pages-build")) => {
     cpSync(
         join(dirname(diffDomEntry), "module.js"),
         join(output, "vendor", "diff-dom", "module.js")
+    )
+    const historyPackageDir = dirname(
+        dirname(resolveEntry("prosemirror-history"))
+    )
+    const requireFromHistory = createRequire(
+        join(historyPackageDir, "package.json")
+    )
+    const ropeSequenceEntry = requireFromHistory.resolve("rope-sequence")
+    mkdirSync(join(output, "vendor", "rope-sequence"), {recursive: true})
+    cpSync(
+        join(dirname(ropeSequenceEntry), "index.js"),
+        join(output, "vendor", "rope-sequence", "index.js")
+    )
+    const dataTablesEntry = requireFromRoot.resolve("simple-datatables")
+    mkdirSync(join(output, "vendor", "simple-datatables"), {
+        recursive: true
+    })
+    cpSync(
+        join(dirname(dataTablesEntry), "module.js"),
+        join(output, "vendor", "simple-datatables", "module.js")
     )
     return output
 }

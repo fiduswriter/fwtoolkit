@@ -106,6 +106,41 @@ describe("demo staging", () => {
         ).toBe(true)
     })
 
+    test("stages every dependency of the full fwtoolkit module graph", () => {
+        ;[
+            "prosemirror-commands",
+            "prosemirror-gapcursor",
+            "prosemirror-history",
+            "prosemirror-keymap",
+            "prosemirror-model",
+            "prosemirror-state",
+            "prosemirror-transform",
+            "prosemirror-view"
+        ].forEach(name => {
+            expect(
+                existsSync(join(output, "vendor", name, "dist", "index.js"))
+            ).toBe(true)
+        })
+        expect(
+            existsSync(join(output, "vendor", "orderedmap", "index.js"))
+        ).toBe(true)
+        expect(
+            existsSync(join(output, "vendor", "rope-sequence", "index.js"))
+        ).toBe(true)
+        expect(
+            existsSync(join(output, "vendor", "simple-datatables", "module.js"))
+        ).toBe(true)
+    })
+
+    test("no demo page depends on a CDN", () => {
+        listHtmlFiles().forEach(name => {
+            const html = readFileSync(join(root, "demo", name), "utf8")
+            expect(html).not.toContain("https://esm.sh/")
+            expect(html).not.toContain("https://cdn.")
+            expect(html).not.toContain("https://unpkg.com/")
+        })
+    })
+
     test("component demos resolve browser dependencies locally", () => {
         const demoFiles = listHtmlFiles().filter(name =>
             readFileSync(join(root, "demo", name), "utf8").includes(

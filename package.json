@@ -37,6 +37,7 @@
         "build:css": "node scripts/build-css.js && node scripts/build-scoped-css.js",
         "check:scoped": "node scripts/build-scoped-css.js --check",
         "stage:pages": "node scripts/stage-pages.js",
+        "demo": "node scripts/serve-demo.js",
         "preversion": "npm run build && git diff --exit-code -- css css-scoped",
         "deploy-pages": "./scripts/deploy-pages.sh",
         "typecheck": "tsc --noEmit",

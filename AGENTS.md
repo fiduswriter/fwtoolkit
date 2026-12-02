@@ -53,6 +53,7 @@ in `dist/`, and component CSS in `css/`.
 ├── scripts/          # Build / deploy helpers
 │   ├── build-css.js  # Concatenates css/ into css/fwtoolkit.css
 │   ├── build-scoped-css.js # Generates css-scoped/ (--check verifies it)
+│   ├── serve-demo.js # Builds, stages and serves the demo locally
 │   └── deploy-pages.sh # Deploys demo/ to git-pages
 ├── package.json      # Scripts, dependencies and package exports
 ├── tsconfig.json     # TypeScript compiler options
@@ -73,6 +74,10 @@ npm run build:css
 
 # Run the Jest test suite
 npm test
+
+# Build, stage and serve the demo site locally at http://localhost:8080
+# (options: -- --port <port>, -- --no-build to reuse the existing build)
+npm run demo
 
 # Run linting and formatting checks
 npm run lint

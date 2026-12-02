@@ -1,7 +1,5 @@
 .fw-overview-menu-wrapper {
     position: relative;
-    background-color: var(--fw-surface-2);
-    padding: 11px 8px;
 }
 
 #fw-overview-menu,
@@ -11,28 +9,19 @@
     margin: 0;
 }
 
+/* Design 5: the overview menu lives in the page header as a centered row of
+   action pills. */
 #fw-overview-menu {
     position: relative;
-    margin: 0 213px;
-}
-
-#fw-overview-menu::after {
-    content: "";
-    display: table;
-    clear: both;
-}
-
-@media (width <= 1429px) {
-    #fw-overview-menu {
-        margin: 0 auto;
-        max-width: 1004px;
-    }
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
 }
 
 .fw-overview-menu-item {
     position: relative;
-    float: left;
-    margin-right: 14px;
 }
 
 .fw-search-field-container {
@@ -74,8 +63,57 @@
 }
 
 .fw-overview-menu-item.fw-search {
-    float: right;
     margin-right: 0;
+}
+
+/* Design 5: the search field sits below the header, right-aligned above the
+   table, as a fully rounded 60px pill. */
+.fw-overview-search-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 213px;
+    padding: 40px 8px 0;
+}
+
+.fw-overview-search-wrapper:not(:has(li)) {
+    display: none;
+}
+
+.fw-contents-outer:has(.fw-overview-search-wrapper li) .fw-contents {
+    padding-top: 12px;
+}
+
+@media (width <= 1429px) {
+    .fw-overview-search-wrapper {
+        margin: 0 auto;
+        max-width: 1004px;
+    }
+}
+
+#fw-overview-search,
+#fw-overview-search ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#fw-overview-search {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.fw-overview-search-wrapper .fw-search-field-container {
+    height: var(--fw-control-height);
+    padding: 0 24px;
+    border: 0;
+    border-radius: var(--fw-radius-pill);
+    background-color: var(--fw-surface);
+    box-shadow: var(--fw-shadow-1);
+}
+
+.fw-overview-search-wrapper .fw-search-field-container:focus-within {
+    box-shadow: var(--fw-focus-ring);
 }
 
 .fw-overview-menu-item.fw-search div.fw-button.fw-disabled {
@@ -120,13 +158,16 @@
     border-color: var(--fw-focus);
 }
 
+/* Design 5: overview menu actions are green pills in the header; text on
+   brand fills uses --fw-text-on-brand (the raw brand green never carries
+   white text). */
 .fw-text-menu {
-    height: 44px;
-    color: var(--fw-text-primary);
-    padding: 0 12px;
+    height: var(--fw-control-height);
+    color: var(--fw-text-on-brand);
+    padding: 0 24px;
     border: 0 none;
     border-radius: var(--fw-radius-pill);
-    background-color: transparent;
+    background-color: var(--fw-brand);
     font-family: var(--fw-font-sans);
     font-size: var(--fw-font-size-base);
     cursor: pointer;
@@ -143,24 +184,28 @@
 }
 
 .fw-text-menu:hover {
-    color: var(--fw-text-primary);
-    background-color: var(--fw-surface);
+    color: var(--fw-text-on-brand);
+    background-color: var(--fw-brand-hover);
 }
 
+/* Dropdowns (e.g. "New document") are white pills. */
 .fw-dropdown-menu {
     display: inline-flex;
     align-items: center;
-    padding: 0 12px;
+    padding: 0 24px;
     font-family: var(--fw-font-sans);
     font-size: var(--fw-font-size-base);
     color: var(--fw-text-primary);
+    background-color: var(--fw-surface);
+    border-radius: var(--fw-radius-pill);
     cursor: pointer;
-    height: 44px;
+    height: var(--fw-control-height);
     box-sizing: border-box;
 }
 
 .fw-dropdown-menu:hover {
     color: var(--fw-text-primary);
+    background-color: var(--fw-surface-1);
 }
 
 .fw-dropdown-menu label {
@@ -199,4 +244,10 @@ span.select-action-dropdown {
 
 .fw-pulldown-item.fw-selected {
     background-color: var(--fw-brand-tint-3);
+}
+
+/* Header pills use the design's 60px control height. */
+#fw-overview-menu .fw-button.fw-large {
+    height: var(--fw-control-height);
+    min-height: var(--fw-control-height);
 }

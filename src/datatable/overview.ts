@@ -1,7 +1,7 @@
 import {keyName} from "w3c-keyname"
 import {DataTable} from "simple-datatables"
 
-import {whenReady} from "../basic.js"
+import {escapeText, whenReady} from "../basic.js"
 import {gettext} from "../settings.js"
 import {ContentMenuInit} from "../content_menu.js"
 import {DatatableBulk} from "../datatable_bulk.js"
@@ -76,6 +76,7 @@ export class OverviewDataTable {
     dtBulk: DatatableBulk | undefined
     lastSort: {column: number; dir: "asc" | "desc"}
     id: string
+    sortSelect: HTMLSelectElement | undefined
 
     constructor(options: OverviewDataTableOptions) {
         this.options = options
@@ -160,6 +161,7 @@ export class OverviewDataTable {
 
         this.table.on("datatable.sort", (column, dir) => {
             this.lastSort = {column, dir}
+            this.syncSortControl(column, dir)
         })
 
         this.table.on("datatable.selectrow", (rowIndex, event) => {
@@ -229,6 +231,86 @@ export class OverviewDataTable {
         whenReady().then(() => {
             this.applyLastSort()
         })
+
+        this.initSortControl()
+    }
+
+    /**
+     * Design 5: on narrow viewports the column headers don't fit, so sorting
+     * is offered through a "Sorting" select listing every sortable column in
+     * both directions. The control is hidden on wide viewports via CSS.
+     */
+    initSortControl(): void {
+        if (!this.table) {
+            return
+        }
+        const headings = this.getHeadings()
+        const sortableColumns = (this.options.columns || [])
+            .map((col, position) => ({col, position}))
+            .filter(
+                ({col}) =>
+                    typeof col.select === "number" &&
+                    col.sortable !== false &&
+                    !col.hidden
+            )
+        if (!sortableColumns.length) {
+            return
+        }
+        const wrapper = this.dom.querySelector(".datatable-wrapper")
+        if (!wrapper) {
+            return
+        }
+        const container = document.createElement("div")
+        container.className = "fw-dt-sort"
+        const selectId = `${this.id}-sort`
+        const options = sortableColumns
+            .map(({col, position}) => {
+                const select = col.select as number
+                const title = String(
+                    col.title || col.name || headings[position] || ""
+                )
+                return `<option value="${select}:asc">${escapeText(`${title} ${gettext("ascending")}`)}</option>
+                <option value="${select}:desc">${escapeText(`${title} ${gettext("descending")}`)}</option>`
+            })
+            .join("")
+        container.innerHTML = `<label for="${selectId}">${escapeText(gettext("Sorting"))}</label>
+            <select id="${selectId}" class="fw-dt-sort-select">${options}</select>`
+        const top = wrapper.querySelector(`.datatable-top`)
+        if (top) {
+            top.appendChild(container)
+        } else {
+            wrapper.insertBefore(container, wrapper.firstChild)
+        }
+        this.sortSelect = container.querySelector("select") as HTMLSelectElement
+        this.sortSelect.addEventListener("change", () => {
+            if (!this.table || !this.sortSelect) {
+                return
+            }
+            const [column, dir] = this.sortSelect.value.split(":") as [
+                string,
+                "asc" | "desc"
+            ]
+            this.lastSort = {
+                column: parseInt(column),
+                dir: dir as "asc" | "desc"
+            }
+            this.table.columns.sort(parseInt(column), dir)
+        })
+        this.syncSortControl(this.lastSort.column, this.lastSort.dir)
+    }
+
+    syncSortControl(column: number, dir: string): void {
+        if (!this.sortSelect) {
+            return
+        }
+        const value = `${column}:${dir}`
+        if (
+            Array.from(this.sortSelect.options).some(
+                option => option.value === value
+            )
+        ) {
+            this.sortSelect.value = value
+        }
     }
 
     insertBulkHeader(): void {
@@ -560,6 +642,8 @@ export class OverviewDataTable {
     }
 
     destroy(): void {
+        this.sortSelect?.closest(".fw-dt-sort")?.remove()
+        this.sortSelect = undefined
         if (this.dtBulk) {
             this.dtBulk.destroy()
             this.dtBulk = undefined

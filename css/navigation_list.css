@@ -1,0 +1,36 @@
+/* Design 5: uppercase navigation list used inside the site-navigation
+   drawer. The active entry is marked with aria-current="page" and gets the
+   brand tint background. */
+.fw-navigation-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fw-navigation-list a {
+    display: block;
+    padding: 18px 24px;
+    color: var(--fw-text-primary);
+    font-size: var(--fw-font-size-2xl);
+    font-weight: var(--fw-font-weight-normal);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.fw-navigation-list a:hover {
+    background-color: var(--fw-surface-2);
+}
+
+.fw-navigation-list a[aria-current="page"] {
+    background-color: var(--fw-brand-tint);
+}
+
+.fw-navigation-list a:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: -2px;
+}
+
+.fw-navigation-list .fw-access-key {
+    text-decoration: underline;
+}

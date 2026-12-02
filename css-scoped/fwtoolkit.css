@@ -1765,6 +1765,41 @@ table.fw-data-table tbody tr {
     width: auto;
 }
 
+/* Design 5: on narrow viewports sorting happens through a "Sorting" select
+   instead of the column headers. Hidden on wide viewports. */
+.fw-dt-sort {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    color: var(--fw-text-primary);
+    font-size: var(--fw-font-size-base);
+}
+.fw-dt-sort-select {
+    min-height: var(--fw-control-height, 40px);
+    padding: 0 12px;
+    border: 1px solid var(--fw-border-control);
+    border-radius: var(--fw-radius-pill);
+    background-color: var(--fw-surface);
+    color: var(--fw-text-primary);
+    font-family: inherit;
+    font-size: inherit;
+}
+.fw-dt-sort-select:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: 2px;
+}
+
+@media (width <= 700px) {
+    .fw-dt-sort {
+        display: inline-flex;
+    }
+    .datatable-top {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
 /* Design 5: the search field is a 258x60 white pill in the top-right corner,
    not a full-width box. */
 .datatable-top {
@@ -1844,39 +1879,49 @@ table.datatable-table thead {
     outline: 2px solid var(--fw-focus);
     outline-offset: 2px;
 }
+
+/* Design 5: sort indicators are arrows next to the header label — an
+   up/down arrow pair when unsorted, and the green "sort amount" arrows
+   (Font Awesome arrow-up-short-wide / arrow-up-wide-short) on the active
+   column. The active green uses --fw-brand-active because the raw brand
+   green only reaches 2.1:1 on white, below the 3:1 minimum for
+   non-text indicators. */
 .datatable-sorter,
 .datatable-filter {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     height: 100%;
-    position: relative;
     width: 100%;
 }
-.datatable-sorter::before,
-.datatable-sorter::after {
+.datatable-sorter::after,
+.datatable-filter::after {
     content: "";
-    height: 0;
-    width: 0;
-    position: absolute;
-    right: 4px;
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    opacity: 0.35;
-}
-.datatable-sorter::before {
-    border-top: 4px solid currentColor;
-    bottom: 0;
-}
-.datatable-sorter::after {
-    border-bottom: 4px solid currentColor;
-    border-top: 4px solid transparent;
-    top: 0;
+    flex: none;
+    width: 9px;
+    height: 16px;
+    background-color: var(--fw-text-secondary);
+    -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 512'><path d='M150.6-22.6c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 77.3 96 434.7 54.6 393.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c6 6 14.1 9.4 22.6 9.4s16.6-3.4 22.6-9.4l96-96c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-41.4 41.4 0-357.5 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96z'/></svg>")
+        center / contain no-repeat;
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 512'><path d='M150.6-22.6c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 77.3 96 434.7 54.6 393.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c6 6 14.1 9.4 22.6 9.4s16.6-3.4 22.6-9.4l96-96c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-41.4 41.4 0-357.5 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96z'/></svg>")
+        center / contain no-repeat;
 }
 .datatable-ascending .datatable-sorter::after,
-.datatable-descending .datatable-sorter::before,
 .datatable-ascending .datatable-filter::after,
-.datatable-descending .datatable-filter::before {
-    opacity: 1;
-    color: var(--fw-accent);
+.datatable-descending .datatable-sorter::after,
+.datatable-descending .datatable-filter::after {
+    width: 18px;
+    background-color: var(--fw-brand-active);
+}
+.datatable-ascending .datatable-sorter::after,
+.datatable-ascending .datatable-filter::after {
+    -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path d='M320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-32 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-224 0zM150.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 141.3 96 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96z'/></svg>");
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path d='M320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-32 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-224 0zM150.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 141.3 96 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96z'/></svg>");
+}
+.datatable-descending .datatable-sorter::after,
+.datatable-descending .datatable-filter::after {
+    -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path d='M150.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 141.3 96 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96zM320 480l32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-32 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm0-128l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm0-128l160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm0-128l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32z'/></svg>");
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path d='M150.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 141.3 96 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96zM320 480l32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-32 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm0-128l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm0-128l160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm0-128l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32z'/></svg>");
 }
 table.datatable-table thead th a {
     color: var(--fw-text-primary);
@@ -5312,6 +5357,39 @@ tr.fw-checkable.fw-checked > td:last-child::after {
     }
 }
 
+/* === navigation_list.css === */
+/* Design 5: uppercase navigation list used inside the site-navigation
+   drawer. The active entry is marked with aria-current="page" and gets the
+   brand tint background. */
+.fw-navigation-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.fw-navigation-list a {
+    display: block;
+    padding: 18px 24px;
+    color: var(--fw-text-primary);
+    font-size: var(--fw-font-size-2xl);
+    font-weight: var(--fw-font-weight-normal);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.fw-navigation-list a:hover {
+    background-color: var(--fw-surface-2);
+}
+.fw-navigation-list a[aria-current="page"] {
+    background-color: var(--fw-brand-tint);
+}
+.fw-navigation-list a:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: -2px;
+}
+.fw-navigation-list .fw-access-key {
+    text-decoration: underline;
+}
+
 /* === one_time_code_field.css === */
 .fw-one-time-code-field {
     display: grid;
@@ -5461,8 +5539,6 @@ tr.fw-checkable.fw-checked > td:last-child::after {
 /* === overview_menu.css === */
 .fw-overview-menu-wrapper {
     position: relative;
-    background-color: var(--fw-surface-2);
-    padding: 11px 8px;
 }
 #fw-overview-menu,
 #fw-overview-menu ul {
@@ -5470,26 +5546,19 @@ tr.fw-checkable.fw-checked > td:last-child::after {
     padding: 0;
     margin: 0;
 }
+
+/* Design 5: the overview menu lives in the page header as a centered row of
+   action pills. */
 #fw-overview-menu {
     position: relative;
-    margin: 0 213px;
-}
-#fw-overview-menu::after {
-    content: "";
-    display: table;
-    clear: both;
-}
-
-@media (width <= 1429px) {
-    #fw-overview-menu {
-        margin: 0 auto;
-        max-width: 1004px;
-    }
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
 }
 .fw-overview-menu-item {
     position: relative;
-    float: left;
-    margin-right: 14px;
 }
 .fw-search-field-container {
     position: relative;
@@ -5525,8 +5594,51 @@ tr.fw-checkable.fw-checked > td:last-child::after {
     margin-left: 8px;
 }
 .fw-overview-menu-item.fw-search {
-    float: right;
     margin-right: 0;
+}
+
+/* Design 5: the search field sits below the header, right-aligned above the
+   table, as a fully rounded 60px pill. */
+.fw-overview-search-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 213px;
+    padding: 40px 8px 0;
+}
+.fw-overview-search-wrapper:not(:has(li)) {
+    display: none;
+}
+.fw-contents-outer:has(.fw-overview-search-wrapper li) .fw-contents {
+    padding-top: 12px;
+}
+
+@media (width <= 1429px) {
+    .fw-overview-search-wrapper {
+        margin: 0 auto;
+        max-width: 1004px;
+    }
+}
+#fw-overview-search,
+#fw-overview-search ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+#fw-overview-search {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.fw-overview-search-wrapper .fw-search-field-container {
+    height: var(--fw-control-height);
+    padding: 0 24px;
+    border: 0;
+    border-radius: var(--fw-radius-pill);
+    background-color: var(--fw-surface);
+    box-shadow: var(--fw-shadow-1);
+}
+.fw-overview-search-wrapper .fw-search-field-container:focus-within {
+    box-shadow: var(--fw-focus-ring);
 }
 .fw-overview-menu-item.fw-search div.fw-button.fw-disabled {
     background-color: var(--input-background-color);
@@ -5565,13 +5677,17 @@ tr.fw-checkable.fw-checked > td:last-child::after {
 .fw-button input[type="text"]:focus {
     border-color: var(--fw-focus);
 }
+
+/* Design 5: overview menu actions are green pills in the header; text on
+   brand fills uses --fw-text-on-brand (the raw brand green never carries
+   white text). */
 .fw-text-menu {
-    height: 44px;
-    color: var(--fw-text-primary);
-    padding: 0 12px;
+    height: var(--fw-control-height);
+    color: var(--fw-text-on-brand);
+    padding: 0 24px;
     border: 0 none;
     border-radius: var(--fw-radius-pill);
-    background-color: transparent;
+    background-color: var(--fw-brand);
     font-family: var(--fw-font-sans);
     font-size: var(--fw-font-size-base);
     cursor: pointer;
@@ -5585,22 +5701,27 @@ tr.fw-checkable.fw-checked > td:last-child::after {
     outline-offset: 2px;
 }
 .fw-text-menu:hover {
-    color: var(--fw-text-primary);
-    background-color: var(--fw-surface);
+    color: var(--fw-text-on-brand);
+    background-color: var(--fw-brand-hover);
 }
+
+/* Dropdowns (e.g. "New document") are white pills. */
 .fw-dropdown-menu {
     display: inline-flex;
     align-items: center;
-    padding: 0 12px;
+    padding: 0 24px;
     font-family: var(--fw-font-sans);
     font-size: var(--fw-font-size-base);
     color: var(--fw-text-primary);
+    background-color: var(--fw-surface);
+    border-radius: var(--fw-radius-pill);
     cursor: pointer;
-    height: 44px;
+    height: var(--fw-control-height);
     box-sizing: border-box;
 }
 .fw-dropdown-menu:hover {
     color: var(--fw-text-primary);
+    background-color: var(--fw-surface-1);
 }
 .fw-dropdown-menu label {
     cursor: pointer;
@@ -5631,6 +5752,12 @@ span.select-action-dropdown {
 }
 .fw-pulldown-item.fw-selected {
     background-color: var(--fw-brand-tint-3);
+}
+
+/* Header pills use the design's 60px control height. */
+#fw-overview-menu .fw-button.fw-large {
+    height: var(--fw-control-height);
+    min-height: var(--fw-control-height);
 }
 
 /* === permission_badge.css === */
@@ -6638,13 +6765,6 @@ a:focus-visible,
 .fw-header-text {
     color: var(--fw-text-primary);
     font-size: var(--fw-font-size-base);
-}
-.fw-header-navigation-text {
-    color: var(--fw-text-primary);
-    font-weight: var(--fw-font-weight-medium);
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    font-size: var(--fw-font-size-lg);
 }
 .fw-green-title {
     font-size: var(--fw-font-size-base);

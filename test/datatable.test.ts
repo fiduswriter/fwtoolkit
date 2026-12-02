@@ -151,3 +151,65 @@ describe("OverviewDataTable select-all placement", () => {
         expect(dom.querySelectorAll(".dt-bulk").length).toBe(1)
     })
 })
+
+describe("OverviewDataTable mobile sort control", () => {
+    beforeEach(() => {
+        document.body.innerHTML = ""
+    })
+
+    const makeTable = () => {
+        const dom = document.createElement("div")
+        document.body.appendChild(dom)
+        const dt = new OverviewDataTable({
+            dom,
+            columns: [
+                {select: 0, hidden: true},
+                {select: 1, sortable: false},
+                {select: 2, title: "Name"},
+                {select: 3, title: "Date"}
+            ],
+            data: [
+                {cells: [1, false, "Alice", "2024-01-15"]},
+                {cells: [2, false, "Bob", "2024-02-20"]}
+            ]
+        })
+        dt.init()
+        return dt
+    }
+
+    test("renders one option per sortable column and direction", () => {
+        makeTable()
+        const select = document.querySelector(
+            ".fw-dt-sort select"
+        ) as HTMLSelectElement
+        expect(select).not.toBeNull()
+        const values = Array.from(select.options).map(option => option.value)
+        expect(values).toEqual(["2:asc", "2:desc", "3:asc", "3:desc"])
+    })
+
+    test("sorts the table when a direction is chosen", () => {
+        const dt = makeTable()
+        const select = document.querySelector(
+            ".fw-dt-sort select"
+        ) as HTMLSelectElement
+        select.value = "2:desc"
+        select.dispatchEvent(new Event("change"))
+        expect(dt.lastSort).toEqual({column: 2, dir: "desc"})
+        expect(dt.table?.data.data[0].cells[2].text).toBe("Bob")
+    })
+
+    test("follows header sorting", () => {
+        const dt = makeTable()
+        dt.table?.columns.sort(3, "asc")
+        const select = document.querySelector(
+            ".fw-dt-sort select"
+        ) as HTMLSelectElement
+        expect(select.value).toBe("3:asc")
+    })
+
+    test("is removed on destroy", () => {
+        const dt = makeTable()
+        dt.destroy()
+        expect(document.querySelector(".fw-dt-sort")).toBeNull()
+    })
+})

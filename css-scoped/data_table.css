@@ -42,6 +42,41 @@ table.fw-data-table tbody tr {
     width: auto;
 }
 
+/* Design 5: on narrow viewports sorting happens through a "Sorting" select
+   instead of the column headers. Hidden on wide viewports. */
+.fw-dt-sort {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    color: var(--fw-text-primary);
+    font-size: var(--fw-font-size-base);
+}
+.fw-dt-sort-select {
+    min-height: var(--fw-control-height, 40px);
+    padding: 0 12px;
+    border: 1px solid var(--fw-border-control);
+    border-radius: var(--fw-radius-pill);
+    background-color: var(--fw-surface);
+    color: var(--fw-text-primary);
+    font-family: inherit;
+    font-size: inherit;
+}
+.fw-dt-sort-select:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: 2px;
+}
+
+@media (width <= 700px) {
+    .fw-dt-sort {
+        display: inline-flex;
+    }
+    .datatable-top {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
 /* Design 5: the search field is a 258x60 white pill in the top-right corner,
    not a full-width box. */
 .datatable-top {
@@ -121,39 +156,49 @@ table.datatable-table thead {
     outline: 2px solid var(--fw-focus);
     outline-offset: 2px;
 }
+
+/* Design 5: sort indicators are arrows next to the header label — an
+   up/down arrow pair when unsorted, and the green "sort amount" arrows
+   (Font Awesome arrow-up-short-wide / arrow-up-wide-short) on the active
+   column. The active green uses --fw-brand-active because the raw brand
+   green only reaches 2.1:1 on white, below the 3:1 minimum for
+   non-text indicators. */
 .datatable-sorter,
 .datatable-filter {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     height: 100%;
-    position: relative;
     width: 100%;
 }
-.datatable-sorter::before,
-.datatable-sorter::after {
+.datatable-sorter::after,
+.datatable-filter::after {
     content: "";
-    height: 0;
-    width: 0;
-    position: absolute;
-    right: 4px;
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    opacity: 0.35;
-}
-.datatable-sorter::before {
-    border-top: 4px solid currentColor;
-    bottom: 0;
-}
-.datatable-sorter::after {
-    border-bottom: 4px solid currentColor;
-    border-top: 4px solid transparent;
-    top: 0;
+    flex: none;
+    width: 9px;
+    height: 16px;
+    background-color: var(--fw-text-secondary);
+    -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 512'><path d='M150.6-22.6c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 77.3 96 434.7 54.6 393.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c6 6 14.1 9.4 22.6 9.4s16.6-3.4 22.6-9.4l96-96c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-41.4 41.4 0-357.5 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96z'/></svg>")
+        center / contain no-repeat;
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 512'><path d='M150.6-22.6c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 77.3 96 434.7 54.6 393.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c6 6 14.1 9.4 22.6 9.4s16.6-3.4 22.6-9.4l96-96c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-41.4 41.4 0-357.5 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96z'/></svg>")
+        center / contain no-repeat;
 }
 .datatable-ascending .datatable-sorter::after,
-.datatable-descending .datatable-sorter::before,
 .datatable-ascending .datatable-filter::after,
-.datatable-descending .datatable-filter::before {
-    opacity: 1;
-    color: var(--fw-accent);
+.datatable-descending .datatable-sorter::after,
+.datatable-descending .datatable-filter::after {
+    width: 18px;
+    background-color: var(--fw-brand-active);
+}
+.datatable-ascending .datatable-sorter::after,
+.datatable-ascending .datatable-filter::after {
+    -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path d='M320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-32 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-224 0zM150.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 141.3 96 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96z'/></svg>");
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path d='M320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-32 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-224 0zM150.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 141.3 96 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96z'/></svg>");
+}
+.datatable-descending .datatable-sorter::after,
+.datatable-descending .datatable-filter::after {
+    -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path d='M150.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 141.3 96 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96zM320 480l32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-32 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm0-128l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm0-128l160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm0-128l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32z'/></svg>");
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path d='M150.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 141.3 96 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96zM320 480l32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-32 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm0-128l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm0-128l160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm0-128l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32z'/></svg>");
 }
 table.datatable-table thead th a {
     color: var(--fw-text-primary);

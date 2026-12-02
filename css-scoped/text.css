@@ -28,13 +28,6 @@ a:focus-visible,
     color: var(--fw-text-primary);
     font-size: var(--fw-font-size-base);
 }
-.fw-header-navigation-text {
-    color: var(--fw-text-primary);
-    font-weight: var(--fw-font-weight-medium);
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    font-size: var(--fw-font-size-lg);
-}
 .fw-green-title {
     font-size: var(--fw-font-size-base);
     font-weight: var(--fw-font-weight-semibold);

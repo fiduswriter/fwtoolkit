@@ -93,6 +93,7 @@ export class OverviewMenuView {
     listeners: Record<string, (event: Event) => void>
     keyboardShortcuts: Map<string, OverviewMenuItem>
     menuEl: HTMLElement | null
+    searchEl: HTMLElement | null
 
     constructor(overview: unknown, model: () => OverviewMenuModel) {
         this.overview = overview
@@ -104,6 +105,7 @@ export class OverviewMenuView {
         this.listeners = {}
         this.keyboardShortcuts = new Map()
         this.menuEl = null
+        this.searchEl = null
     }
 
     init(): void {
@@ -138,6 +140,10 @@ export class OverviewMenuView {
 
     bindEvents(): void {
         this.menuEl = document.getElementById("fw-overview-menu")
+        // Design 5: search items live in their own container below the
+        // header, above the table. When the host page has no such
+        // container, they stay inside the menu as before.
+        this.searchEl = document.getElementById("fw-overview-search")
         this.listeners.onclick = event => this.onclick(event as MouseEvent)
         document.body.addEventListener("click", this.listeners.onclick)
         this.listeners.oninput = event => this.oninput(event as InputEvent)
@@ -148,6 +154,22 @@ export class OverviewMenuView {
         this.listeners.onFocus = event => this.onFocus(event as FocusEvent)
         document.body.addEventListener("focus", this.listeners.onFocus, true)
         this.update()
+    }
+
+    /** The items rendered inside the menu itself (everything but search). */
+    mainItems(): OverviewMenuItem[] {
+        if (!this.searchEl) {
+            return this.model.content
+        }
+        return this.model.content.filter(item => item.type !== "search")
+    }
+
+    /** The search items, rendered above the table when possible. */
+    searchItems(): OverviewMenuItem[] {
+        if (!this.searchEl) {
+            return []
+        }
+        return this.model.content.filter(item => item.type === "search")
     }
 
     setupKeyboardShortcuts(): void {
@@ -405,7 +427,7 @@ export class OverviewMenuView {
             menuNumber++
             seekItem = seekItem.previousElementSibling
         }
-        return this.model.content[menuNumber]
+        return this.mainItems()[menuNumber]
     }
 
     focusMenuItem(menuItem: OverviewMenuItem): void {
@@ -417,16 +439,23 @@ export class OverviewMenuView {
 
     oninput(event: InputEvent): void {
         const target = event.target as Element
-        if (target.matches("#fw-overview-menu > li > .fw-button > input")) {
+        const inSearchList = target.matches(
+            "#fw-overview-search > li > .fw-button > input"
+        )
+        const inMenu =
+            !inSearchList &&
+            target.matches("#fw-overview-menu > li > .fw-button > input")
+        if (inSearchList || inMenu) {
             // A text was entered in a top entry. we find which one.
+            const items = inSearchList ? this.searchItems() : this.mainItems()
             let menuNumber = 0
             let seekItem: Element | null = target.closest("li")
             while (seekItem?.previousElementSibling) {
                 menuNumber++
                 seekItem = seekItem.previousElementSibling
             }
-            const menuItem = this.model.content[menuNumber]
-            if (menuItem.type === "search" && menuItem.input) {
+            const menuItem = items[menuNumber]
+            if (menuItem?.type === "search" && menuItem.input) {
                 menuItem.input(
                     this.overview,
                     (target as HTMLInputElement).value
@@ -454,7 +483,7 @@ export class OverviewMenuView {
                 menuNumber++
                 seekItem = seekItem.previousElementSibling
             }
-            const menuItem = this.model.content[menuNumber]
+            const menuItem = this.mainItems()[menuNumber]
             if (menuItem.type === "dropdown") {
                 const option = menuItem.content[itemNumber]
                 if (!option?.disabled && option?.action) {
@@ -482,7 +511,7 @@ export class OverviewMenuView {
                 menuNumber++
                 seekItem = seekItem.previousElementSibling
             }
-            const menuItem = this.model.content[
+            const menuItem = this.mainItems()[
                 menuNumber
             ] as OverviewMenuSelectActionDropdownItem
 
@@ -509,7 +538,7 @@ export class OverviewMenuView {
                 menuNumber++
                 seekItem = seekItem.previousElementSibling
             }
-            const menuItem = this.model.content[menuNumber]
+            const menuItem = this.mainItems()[menuNumber]
             // if it is a dropdown menu, open it. Otherwise execute an
             // associated action.
             if (
@@ -569,10 +598,29 @@ export class OverviewMenuView {
         const diff = this.dd.diff(this.menuEl, this.getMenuHTML())
         this.dd.apply(this.menuEl, diff)
         this.menuEl = document.getElementById("fw-overview-menu")
+        if (this.searchEl) {
+            const searchDiff = this.dd.diff(
+                this.searchEl,
+                this.getSearchListHTML()
+            )
+            this.dd.apply(this.searchEl, searchDiff)
+            this.searchEl = document.getElementById("fw-overview-search")
+        }
     }
 
     getMenuHTML(): string {
-        return `<ul id="fw-overview-menu">${this.model.content
+        return `<ul id="fw-overview-menu">${this.mainItems()
+            .map(
+                menuItem =>
+                    `<li class="fw-overview-menu-item${menuItem.id ? ` ${menuItem.id}` : ""} fw-${menuItem.type}">${this.getMenuItemHTML(
+                        menuItem
+                    )}</li>`
+            )
+            .join("")}</ul>`
+    }
+
+    getSearchListHTML(): string {
+        return `<ul id="fw-overview-search">${this.searchItems()
             .map(
                 menuItem =>
                     `<li class="fw-overview-menu-item${menuItem.id ? ` ${menuItem.id}` : ""} fw-${menuItem.type}">${this.getMenuItemHTML(
@@ -757,6 +805,7 @@ export class OverviewMenuView {
         this.listeners = {}
         this.keyboardShortcuts.clear()
         this.menuEl = null
+        this.searchEl = null
         this.openedMenu = false
     }
 }

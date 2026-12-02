@@ -162,19 +162,20 @@ table.datatable-table thead {
    (Font Awesome arrow-up-short-wide / arrow-up-wide-short) on the active
    column. The active green uses --fw-brand-active because the raw brand
    green only reaches 2.1:1 on white, below the 3:1 minimum for
-   non-text indicators. */
+   non-text indicators. The button stays inline-block: with a flex
+   container, innerText reports each header label on its own line. */
 .datatable-sorter,
 .datatable-filter {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    display: inline-block;
     height: 100%;
     width: 100%;
 }
 .datatable-sorter::after,
 .datatable-filter::after {
     content: "";
-    flex: none;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 6px;
     width: 9px;
     height: 16px;
     background-color: var(--fw-text-secondary);

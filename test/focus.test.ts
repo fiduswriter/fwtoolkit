@@ -371,3 +371,79 @@ describe("FocusScope", () => {
         expect(document.activeElement).toBe(inside)
     })
 })
+
+describe("FocusScope modal sweep with in-modal portal triggers", () => {
+    let scopes: FocusScope[]
+
+    const createScope = (
+        element: HTMLElement,
+        options: Omit<
+            ConstructorParameters<typeof FocusScope>[0],
+            "element"
+        > = {}
+    ): FocusScope => {
+        const scope = new FocusScope({element, ...options})
+        scopes.push(scope)
+        return scope
+    }
+
+    beforeEach(() => {
+        document.body.innerHTML = ""
+        scopes = []
+    })
+
+    afterEach(() => {
+        scopes.reverse().forEach(scope => scope.destroy())
+        document.body.innerHTML = ""
+    })
+
+    test("does not inert modal content around a portal trigger inside the root", async () => {
+        // Dialogs with InfoRow tooltips carry `.fw-wtooltip` triggers inside
+        // the modal. The sweep must not recurse into the modal root just
+        // because a protected portal trigger lives there.
+        const root = document.createElement("div")
+        root.innerHTML = `<table><tbody>
+            <tr id="row-with-tooltip"><td><h4 class="fw-wtooltip">Label<span class="fw-tooltip" role="tooltip">Help</span></h4></td></tr>
+            <tr id="plain-row"><td>Field</td></tr>
+        </tbody></table>`
+        document.body.appendChild(root)
+        const trigger = root.querySelector(".fw-wtooltip") as HTMLElement
+        const scope = createScope(root, {
+            modal: true,
+            getPortals: () => [trigger]
+        })
+        scope.activate()
+
+        // A late mutation (a form adding rows after open) re-triggers the
+        // sweep via the shared MutationObserver.
+        const tbody = root.querySelector("tbody")!
+        const lateRow = document.createElement("tr")
+        lateRow.id = "late-row"
+        lateRow.innerHTML = "<td>Late field</td>"
+        tbody.appendChild(lateRow)
+        await flushAsync()
+
+        expect(
+            document.getElementById("plain-row")!.hasAttribute("inert")
+        ).toBe(false)
+        expect(lateRow.hasAttribute("inert")).toBe(false)
+        expect(root.hasAttribute("inert")).toBe(false)
+    })
+
+    test("protects a tooltip text portaled to document.body", async () => {
+        const root = document.createElement("div")
+        createButton(root, "Inside")
+        document.body.appendChild(root)
+        const tooltip = document.createElement("span")
+        tooltip.className = "fw-tooltip"
+        document.body.appendChild(tooltip)
+        const scope = createScope(root, {
+            modal: true,
+            getPortals: () => [tooltip]
+        })
+        scope.activate()
+        await flushAsync()
+
+        expect(tooltip.hasAttribute("inert")).toBe(false)
+    })
+})

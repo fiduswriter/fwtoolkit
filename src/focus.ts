@@ -397,11 +397,18 @@ export class FocusScope {
                     element => element === child || child.contains(element)
                 )
                 if (isProtected) {
-                    const containsProtectedDescendant = Array.from(
-                        protectedElements
-                    ).some(
-                        element => element !== child && child.contains(element)
-                    )
+                    // Never sweep inside a protected scope root: its subtree
+                    // is the modal itself and must stay fully interactive.
+                    // (Portal triggers such as `.fw-wtooltip` live inside the
+                    // modal; recursing here would inert everything around
+                    // them.)
+                    const isProtectedRoot = protectedElements.has(child)
+                    const containsProtectedDescendant =
+                        !isProtectedRoot &&
+                        Array.from(protectedElements).some(
+                            element =>
+                                element !== child && child.contains(element)
+                        )
                     if (containsProtectedDescendant) {
                         hideOutside(child)
                     }

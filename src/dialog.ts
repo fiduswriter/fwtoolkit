@@ -336,9 +336,13 @@ export class Dialog {
             modal: true,
             restoreFocus: this.restoreActiveElement ? undefined : false,
             getPortals: () =>
+                // The tooltip *text* elements are moved to <body> while shown
+                // (see tooltip.ts); protect those so the modal sweep keeps a
+                // visible tooltip interactive. The triggers stay inside the
+                // dialog and must not be treated as portals.
                 Array.from(
                     document.querySelectorAll<HTMLElement>(
-                        ".fw-info-tooltip, .fw-wtooltip"
+                        "body > .fw-tooltip, body > .fw-info-tooltip-text"
                     )
                 )
         })

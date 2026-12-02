@@ -6215,23 +6215,31 @@ tr.fw-checkable.fw-checked > td:last-child::after {
     align-items: center;
 }
 
-.fw-search-field-container .fw-search-label {
+.fw-search-field-container label.fw-search-label {
     position: absolute;
-    left: 20px;
+    left: 24px;
     top: 0;
     width: 100%;
     height: 100%;
     display: flex;
     align-items: center;
+    color: var(--fw-text-secondary);
     pointer-events: none; /* Makes the label non-interactive */
     user-select: none;
     z-index: 1;
 }
 
+/* The container is the visible pill; the input inside it must not render a
+   second box (overrides the generic forms.css input styling). */
 .fw-search-field-container input.fw-search-field[type="search"] {
     position: relative;
     z-index: 2;
-    background: transparent; /* Makes input background transparent to show label */
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 .fw-search-field-container:has(
@@ -6309,16 +6317,10 @@ tr.fw-checkable.fw-checked > td:last-child::after {
     background-color: var(--input-focus-background-color);
 }
 
-.fw-button .fw-search-label {
-    margin-right: 8px;
-    display: inline-block;
-    color: var(--fw-text-secondary);
-}
-
 /* Hide label visually while keeping it accessible for screen readers
    when the search box is narrow */
 @media (width <= 600px) {
-    .fw-button .fw-search-label {
+    .fw-search-field-container label.fw-search-label {
         position: absolute;
         width: 1px;
         height: 1px;

@@ -33,6 +33,27 @@ table.fw-data-table tbody tr {
     transition: background-color var(--fw-motion-fast) var(--fw-motion-ease);
 }
 
+table.fw-data-table tbody tr,
+table.fw-data-table thead tr {
+    position: relative;
+}
+
+/* Partial border between body rows, inset 12px from left and right */
+table.fw-data-table tbody tr::after,
+div.datatable-headercontainer table.fw-data-table thead tr::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: var(--fw-radius-card);
+    right: var(--fw-radius-card);
+    height: 1px;
+    background-color: var(--fw-border);
+}
+
+div.datatable-headercontainer table.fw-data-table thead tr::after {
+    bottom: -18px;
+}
+
 /* Prevent the search/top bar from overflowing a padded parent */
 .datatable-top,
 .datatable-container,
@@ -152,6 +173,10 @@ table.datatable-table thead {
     color: var(--fw-text-primary);
 }
 
+div.datatable-headercontainer table.fw-data-table {
+    margin-bottom: 18px;
+}
+
 /* simple-datatables wraps header text in a <button> - reset it to plain text */
 .datatable-table th button,
 .datatable-pagination-list button {
@@ -242,7 +267,6 @@ table.fw-data-table th,
 table.datatable-table th {
     padding: 12px;
     vertical-align: middle;
-    border-bottom: solid 2px var(--fw-border-strong);
     text-align: left;
     white-space: nowrap;
 }

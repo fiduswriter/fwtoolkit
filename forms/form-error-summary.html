@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — FormErrorSummary</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>Form error summary</h1>
+            <p>
+                An InlineStatus announcement composed with safe links to invalid
+                controls. Submitting focuses the first invalid control; editing
+                a field updates its error without unexpectedly moving focus.
+            </p>
+
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="form-heading">
+                <h2 id="form-heading">Profile form</h2>
+                <p>
+                    Submit with empty fields to see linked validation. Use Tab
+                    to reach and activate each summary link. A successful
+                    submission demonstrates the underlying status component in
+                    success mode.
+                </p>
+                <form id="profile-form" novalidate>
+                    <div id="summary-mount"></div>
+                    <div class="demo-field-grid">
+                        <div class="fw-floating-field">
+                            <label for="profile-name">Display name</label>
+                            <input
+                                id="profile-name"
+                                name="name"
+                                type="text"
+                                aria-describedby="profile-name-hint"
+                                autocomplete="name"
+                                placeholder=" "
+                            />
+                            <small id="profile-name-hint"
+                                >At least two characters.</small
+                            >
+                        </div>
+                        <div class="fw-floating-field">
+                            <label for="profile-email">Email address</label>
+                            <input
+                                id="profile-email"
+                                name="email"
+                                type="email"
+                                aria-describedby="profile-email-hint"
+                                autocomplete="email"
+                                placeholder=" "
+                            />
+                            <small id="profile-email-hint"
+                                >Use a name@example.org address.</small
+                            >
+                        </div>
+                    </div>
+                    <div class="demo-actions">
+                        <button
+                            id="save-profile"
+                            class="fw-button fw-dark"
+                            type="submit"
+                        >
+                            Save profile
+                        </button>
+                        <button
+                            id="general-error"
+                            class="fw-button fw-light"
+                            type="button"
+                        >
+                            Show general error
+                        </button>
+                        <button
+                            id="clear-errors"
+                            class="fw-button fw-light"
+                            type="button"
+                        >
+                            Clear errors
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <h2>Demo status</h2>
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready for keyboard testing.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {FormErrorSummary} from "../dist/form_error_summary.js"
+            import {ensureCSS} from "../dist/network.js"
+            import {staticUrl} from "../dist/settings.js"
+            import {initDemoSettings} from "../demo-settings.js"
+
+            const scoped = initDemoSettings()
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const form = document.getElementById("profile-form")
+            const nameInput = document.getElementById("profile-name")
+            const emailInput = document.getElementById("profile-email")
+            const announce = message => {
+                status.textContent = message
+            }
+
+            ensureCSS(staticUrl("css/fwtoolkit/inline_status.css"))
+            ensureCSS(staticUrl("css/fwtoolkit/form_error_summary.css"))
+
+            const summary = new FormErrorSummary({
+                title: "Please correct the following errors:",
+                live: "polite",
+                focusFirstInvalid: true
+            })
+            document.getElementById("summary-mount").append(summary.element)
+            let currentErrors = []
+
+            const updateErrors = errors => {
+                currentErrors = errors
+                summary.setErrors(currentErrors, false)
+            }
+
+            form.addEventListener("submit", event => {
+                event.preventDefault()
+                const errors = []
+                const name = nameInput.value.trim()
+                const email = emailInput.value.trim()
+                if (name.length < 2) {
+                    errors.push({
+                        fieldId: nameInput.id,
+                        message:
+                            "Enter a display name with at least two characters."
+                    })
+                }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    errors.push({
+                        fieldId: emailInput.id,
+                        message: "Enter a valid email address."
+                    })
+                }
+                if (errors.length) {
+                    currentErrors = errors
+                    summary.setErrors(currentErrors, true)
+                    announce(
+                        "Validation failed. Focus moved to the first invalid field."
+                    )
+                    return
+                }
+                updateErrors([])
+                summary.setMessage("Profile saved successfully.")
+                summary.status.setVariant("success")
+                announce(
+                    "Form submitted successfully without a validation error."
+                )
+            })
+
+            for (const input of [nameInput, emailInput]) {
+                input.addEventListener("input", () => {
+                    const remaining = currentErrors.filter(
+                        error => error.fieldId !== input.id
+                    )
+                    updateErrors(remaining)
+                    if (!summary.element.hidden) {
+                        announce(
+                            "Field error updated; keyboard focus was not moved."
+                        )
+                    }
+                })
+            }
+
+            document
+                .getElementById("general-error")
+                .addEventListener("click", () => {
+                    updateErrors([])
+                    summary.setMessage(
+                        "The demo service is unavailable. <strong>Try again</strong>."
+                    )
+                    announce("A general error was displayed as safe text.")
+                })
+
+            document
+                .getElementById("clear-errors")
+                .addEventListener("click", () => {
+                    updateErrors([])
+                    summary.clear()
+                    announce("Errors cleared and field attributes restored.")
+                })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                announce(`${dark ? "Dark" : "Light"} theme enabled.`)
+            })
+
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                announce(`${narrow ? "Narrow" : "Wide"} layout enabled.`)
+            })
+
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

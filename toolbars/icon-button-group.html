@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — IconButtonGroup</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <style>
+            .demo-button-groups {
+                display: grid;
+                gap: 20px;
+            }
+
+            .demo-button-groups[hidden] {
+                display: none;
+            }
+        </style>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>IconButtonGroup</h1>
+            <p>
+                Named native buttons support single or multiple pressed state.
+                Decorative icons never replace the text-based accessible name.
+            </p>
+
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="example-heading">
+                <h2 id="example-heading">Alignment and formatting</h2>
+                <p id="keyboard-help">
+                    Tab into a group. With roving focus enabled, use Arrow
+                    Left/Arrow Right, Home or End to move, then Enter or Space
+                    to activate. Only one button in each group is a Tab stop.
+                </p>
+                <div
+                    id="groups-mount"
+                    class="demo-button-groups"
+                    aria-label="Button group examples"
+                ></div>
+                <div class="demo-actions" aria-label="Group examples">
+                    <button
+                        id="toggle-roving"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Disable roving focus
+                    </button>
+                    <button
+                        id="toggle-empty"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Show empty groups
+                    </button>
+                    <button
+                        id="destroy"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Destroy groups
+                    </button>
+                </div>
+            </section>
+
+            <h2>Demo status</h2>
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready for keyboard testing.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+            <noscript>This demo requires JavaScript.</noscript>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {IconButtonGroup} from "../dist/icon_button_group.js"
+            import {initDemoSettings} from "../demo-settings.js"
+
+            const scoped = initDemoSettings()
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const mount = document.getElementById("groups-mount")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const rovingButton = document.getElementById("toggle-roving")
+            const emptyButton = document.getElementById("toggle-empty")
+            const destroyButton = document.getElementById("destroy")
+            let alignment = null
+            let formatting = null
+            let roving = true
+            let empty = false
+
+            const announce = message => {
+                status.textContent = message
+            }
+
+            const selectedState = () =>
+                alignment && formatting
+                    ? `Alignment: ${alignment.getSelectedIds().join(", ") || "none"}. Formatting: ${formatting.getSelectedIds().join(", ") || "none"}.`
+                    : "Groups are not mounted."
+
+            const item = (id, label, icon, extra = {}) => ({
+                id,
+                label,
+                icon,
+                tooltip: label,
+                onActivate: () =>
+                    announce(`${label} activated. ${selectedState()}`),
+                ...extra
+            })
+
+            const render = () => {
+                alignment?.destroy()
+                formatting?.destroy()
+                if (!empty) {
+                    alignment = new IconButtonGroup({
+                        label: "Text alignment",
+                        selection: "single",
+                        rovingFocus: roving,
+                        items: [
+                            item("left", "Align left", "align-left", {
+                                selected: true
+                            }),
+                            item("center", "Align center", "align-center"),
+                            item("right", "Align right", "align-right")
+                        ]
+                    })
+                    formatting = new IconButtonGroup({
+                        label: "Text formatting",
+                        selection: "multiple",
+                        rovingFocus: roving,
+                        items: [
+                            item("bold", "Bold", "bold", {selected: true}),
+                            item("italic", "Italic", "italic"),
+                            item("underline", "Underline", "underline", {
+                                disabled: true
+                            })
+                        ]
+                    })
+                    mount.replaceChildren(alignment.element, formatting.element)
+                } else {
+                    alignment = null
+                    formatting = null
+                    mount.replaceChildren()
+                }
+                destroyButton.textContent = "Destroy groups"
+                announce(
+                    empty
+                        ? "Both groups are empty."
+                        : `${selectedState()} Roving focus: ${roving ? "on" : "off"}.`
+                )
+            }
+
+            rovingButton.addEventListener("click", () => {
+                roving = !roving
+                render()
+                rovingButton.textContent = roving
+                    ? "Disable roving focus"
+                    : "Enable roving focus"
+            })
+
+            emptyButton.addEventListener("click", () => {
+                empty = !empty
+                render()
+                emptyButton.textContent = empty
+                    ? "Restore groups"
+                    : "Show empty groups"
+            })
+
+            destroyButton.addEventListener("click", () => {
+                if (!alignment && !formatting) {
+                    render()
+                    return
+                }
+                alignment?.destroy()
+                formatting?.destroy()
+                alignment = null
+                formatting = null
+                mount.replaceChildren()
+                destroyButton.textContent = "Recreate groups"
+                announce(
+                    "Groups destroyed; their controls and listeners were removed."
+                )
+            })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                announce(`${dark ? "Dark" : "Light"} theme enabled.`)
+            })
+
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                announce(`${narrow ? "Narrow" : "Wide"} layout enabled.`)
+            })
+
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            render()
+            window.initComponentChecks(checks)
+            window.addEventListener(
+                "pagehide",
+                () => {
+                    alignment?.destroy()
+                    formatting?.destroy()
+                },
+                {once: true}
+            )
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

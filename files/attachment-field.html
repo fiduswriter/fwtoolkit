@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — AttachmentField demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>AttachmentField</h1>
+            <p>
+                Adds files through a labelled picker and shares a removable,
+                host-readable attachment list. Uploading and persistence stay in
+                the host's <code>onFileAdded</code> callback.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <button
+                    id="disabled-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Disabled
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="field-heading">
+                <h2 id="field-heading">Attachments</h2>
+                <div id="attachment-host"></div>
+            </section>
+            <output id="attachment-value" class="demo-value">[]</output>
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {initDemoSettings} from "../demo-settings.js"
+            import {AttachmentField} from "../dist/attachment_field.js"
+
+            const scoped = initDemoSettings()
+            const status = document.getElementById("demo-status")
+            const value = document.getElementById("attachment-value")
+            const field = new AttachmentField({
+                dom: document.getElementById("attachment-host"),
+                multiple: true,
+                description: "Text files up to 20 KB for this demo.",
+                accept: ".txt,.md,text/plain,text/markdown",
+                items: [
+                    {
+                        id: "example",
+                        name: "welcome.txt",
+                        size: 1024,
+                        type: "text/plain"
+                    }
+                ],
+                validate: files =>
+                    files.every(file => file.size <= 20 * 1024) ||
+                    "Each file must be 20 KB or smaller.",
+                onChange: items => {
+                    value.textContent = JSON.stringify(items)
+                    status.textContent = `${items.length} attachment(s).`
+                },
+                onFileAdded: (_file, item) => {
+                    status.textContent = `Added ${item.name}. Upload is host-owned.`
+                },
+                onRemove: item => {
+                    status.textContent = `Removed ${item.name}.`
+                }
+            })
+            value.textContent = JSON.stringify(field.getValue())
+            status.textContent = `${field.getValue().length} attachment(s).`
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const disabledToggle = document.getElementById("disabled-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+            })
+            disabledToggle.addEventListener("click", () => {
+                const disabled =
+                    disabledToggle.getAttribute("aria-pressed") !== "true"
+                field.setDisabled(disabled)
+                disabledToggle.setAttribute("aria-pressed", String(disabled))
+                disabledToggle.textContent = disabled
+                    ? "Enable field"
+                    : "Disabled"
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+            window.initComponentChecks(document.getElementById("demo-checks"))
+            window.attachmentDemoField = field
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

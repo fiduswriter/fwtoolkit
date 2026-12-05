@@ -1,0 +1,67 @@
+.fw-settings-form {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.fw-settings-field {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.fw-settings-field[hidden] {
+    display: none;
+}
+
+.fw-settings-field-label {
+    color: var(--text-color, #222);
+    font-weight: 600;
+}
+
+.fw-settings-field-description,
+.fw-settings-field-error {
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.fw-settings-field-description {
+    color: var(--muted-text-color, #666);
+}
+
+.fw-settings-field-error {
+    color: var(--error-color, #b42318);
+}
+
+.fw-settings-field.fw-invalid .fw-text,
+.fw-settings-field.fw-invalid input[type="checkbox"] {
+    outline: 2px solid var(--error-color, #b42318);
+    outline-offset: 2px;
+}
+
+.fw-settings-field input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.fw-settings-form-summary {
+    min-width: 0;
+}
+
+.fw-settings-form-submit {
+    justify-self: start;
+}
+
+.fw-settings-form.fw-disabled {
+    opacity: 0.7;
+}
+
+@media (max-width: 540px) {
+    .fw-settings-form {
+        gap: 0.85rem;
+    }
+
+    .fw-settings-form-submit {
+        width: 100%;
+    }
+}

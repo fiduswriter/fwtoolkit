@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — ImagePreviewField demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>ImagePreviewField</h1>
+            <p>
+                Host-selected image preview with editable alternative text,
+                dimensions, removal, empty, loading and error states.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="image-heading">
+                <h2 id="image-heading">Image resource</h2>
+                <div id="image-host"></div>
+                <div class="demo-actions">
+                    <button
+                        id="broken-mode"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Choose an unsafe URL
+                    </button>
+                    <button
+                        id="disable-field"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Disable field
+                    </button>
+                </div>
+            </section>
+
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {initDemoSettings} from "../demo-settings.js"
+            import {ImagePreviewField} from "../dist/image_preview_field.js"
+
+            const scoped = initDemoSettings()
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const unsafeModeButton = document.getElementById("broken-mode")
+            const disableField = document.getElementById("disable-field")
+            let unsafe = false
+            let disabled = false
+            const field = new ImagePreviewField({
+                dom: document.getElementById("image-host"),
+                label: "Preview image",
+                value: {
+                    id: "initial",
+                    url: "../favicon.png",
+                    title: "Local example",
+                    alt: "Fidus Writer demo icon",
+                    width: 256,
+                    height: 256
+                },
+                onChoose: () =>
+                    new Promise(resolve => {
+                        window.setTimeout(() => {
+                            resolve({
+                                id: `image-${Date.now()}`,
+                                url: unsafe
+                                    ? "javascript:alert(1)"
+                                    : "../favicon.png",
+                                title: unsafe
+                                    ? "Unsafe URL example"
+                                    : "Local example",
+                                alt: unsafe
+                                    ? "Unsafe image URL"
+                                    : "Fidus Writer demo icon",
+                                width: 256,
+                                height: 256
+                            })
+                        }, 400)
+                    }),
+                onChange: value => {
+                    status.textContent = value
+                        ? `Alternative text: ${value.alt}`
+                        : "Image cleared."
+                },
+                onPreviewError: () => {
+                    status.textContent =
+                        "The selected image could not be previewed."
+                }
+            })
+
+            unsafeModeButton.addEventListener("click", () => {
+                unsafe = !unsafe
+                unsafeModeButton.setAttribute("aria-pressed", String(unsafe))
+                unsafeModeButton.textContent = unsafe
+                    ? "Choose a working image"
+                    : "Choose an unsafe URL"
+            })
+            disableField.addEventListener("click", () => {
+                disabled = !disabled
+                field.setDisabled(disabled)
+                disableField.setAttribute("aria-pressed", String(disabled))
+                disableField.textContent = disabled
+                    ? "Enable field"
+                    : "Disable field"
+            })
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

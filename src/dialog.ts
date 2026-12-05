@@ -12,6 +12,8 @@ export interface DialogButtonSpec {
     click?: (event?: Event) => unknown
     icon?: string
     dropdown?: boolean
+    disabled?: boolean
+    id?: string
 }
 
 export interface DialogOptions {
@@ -34,6 +36,9 @@ export interface DialogOptions {
     canEscape?: boolean
     fullScreen?: boolean | false
     initialFocus?: string | null
+    // Design 5: dialogs with tabs keep their action buttons in the title bar
+    // row rather than at the bottom of the dialog.
+    buttonsTop?: boolean
 }
 
 interface InternalDialogButton {
@@ -42,6 +47,8 @@ interface InternalDialogButton {
     click: (event?: Event) => unknown
     icon: string | false
     dropdown: boolean
+    disabled: boolean
+    id: string | false
 }
 
 interface NoteSpec {
@@ -65,7 +72,8 @@ const dialogTemplate = ({
     help,
     canClose,
     note,
-    blur
+    blur,
+    buttonsTop
 }: {
     id: string | false
     classes: string | false
@@ -81,13 +89,18 @@ const dialogTemplate = ({
     canClose: boolean
     note: NoteSpec
     blur: boolean
-}) =>
-    `<div tabindex="-1" role="dialog"
-        class="fw-dialog"
+    buttonsTop: boolean
+}) => {
+    const buttonPane = `<div class="fw-dialog-buttonpane${buttonsTop ? " fw-dialog-buttonpane-top" : ""}">
+        <div class="fw-dialog-buttonset">${buttonsTemplate({buttons})}</div>
+    </div>`
+    return `<div tabindex="-1" role="dialog"
+        class="fw-dialog${buttonsTop ? " fw-dialog-buttons-top" : ""}"
         ${id ? `aria-describedby="${id}"` : ""} style="z-index: ${zIndex};">
     <div class="fw-dialog-titlebar">
         ${icon ? `<i class="fa fa-${icon}" aria-hidden="true"></i>` : ""}
         <span class="fw-dialog-title">${title}</span>
+        ${buttonsTop ? buttonPane : ""}
         ${
             help
                 ? `<button type="button" class="fw-dialog-titlebar-button fw-dialog-button-icon-only fw-dialog-titlebar-help" title="${gettext("Help")}">
@@ -110,11 +123,10 @@ const dialogTemplate = ({
         ${note.text ? `<div class="fw-note-container">${noteTemplate(note)}</div>` : ""}
         ${body}
     </div>
-    <div class="fw-dialog-buttonpane">
-        <div class="fw-dialog-buttonset">${buttonsTemplate({buttons})}</div>
-    </div>
+    ${buttonsTop ? "" : buttonPane}
 </div>
 <div class="fw-overlay${blur === false ? " fw-no-blur" : ""}" style="z-index: ${zIndex - 1}"></div>`
+}
 
 const noteTemplate = (note: NoteSpec): string => {
     return note.text
@@ -132,8 +144,10 @@ const buttonTemplate = ({
     text,
     classes,
     icon,
-    dropdown
-}: InternalDialogButton): string => `<button type="button" class="${classes ? classes : "fw-light"} fw-button">
+    dropdown,
+    disabled,
+    id
+}: InternalDialogButton): string => `<button type="button" ${id ? `id="${id}"` : ""} class="${classes ? classes : "fw-light"} fw-button${disabled ? " fw-disabled" : ""}"${disabled ? " disabled" : ""}>
     ${icon ? `<i class="fa fa-${icon}" aria-hidden="true"></i>` : ""}
     ${text}
     ${dropdown ? '<i class="fa fa-caret-down" aria-hidden="true"></i>' : ""}
@@ -189,6 +203,7 @@ export class Dialog {
     fullScreen: boolean | false
     initialFocus: string | null
     focusScope: FocusScope | null
+    buttonsTop: boolean
 
     previousActiveElement: Element | null
     firstFocusableEl: Element | null
@@ -229,6 +244,7 @@ export class Dialog {
         this.listeners = {}
         this.fullScreen = options.fullScreen ? options.fullScreen : false
         this.initialFocus = options.initialFocus || null
+        this.buttonsTop = options.buttonsTop ?? false
 
         this.previousActiveElement = null // Store previously focused element
         this.firstFocusableEl = null
@@ -255,7 +271,9 @@ export class Dialog {
                   ? BUTTON_TYPES[button.type].click(this)
                   : () => {},
             icon: button.icon ? button.icon : false,
-            dropdown: button.dropdown ? true : false
+            dropdown: button.dropdown ? true : false,
+            disabled: button.disabled ? true : false,
+            id: button.id ? button.id : false
         }))
     }
 
@@ -290,7 +308,8 @@ export class Dialog {
                 canClose: this.canClose,
                 help: this.help,
                 note: this.note,
-                blur: this.blur
+                blur: this.blur,
+                buttonsTop: this.buttonsTop
             })
         )
         this.backdropEl = document.body.lastElementChild as HTMLElement
@@ -475,6 +494,12 @@ export class Dialog {
             window.addEventListener("scroll", this.listeners.onScroll, false)
             this.dialogEl.addEventListener("mousedown", event => {
                 const el: {target?: Element | null} = {}
+                const buttonPaneEl: {target?: Element | null} = {}
+                if (findTarget(event, ".fw-dialog-buttonpane", buttonPaneEl)) {
+                    // Buttons in the title bar (buttonsTop) must not start a
+                    // drag of the dialog.
+                    return
+                }
                 switch (true) {
                     case findTarget(event, ".fw-dialog-titlebar", el):
                         this.dragging = {

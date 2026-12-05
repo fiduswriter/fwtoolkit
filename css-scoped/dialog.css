@@ -249,6 +249,52 @@
     background-color: var(--fw-brand-tint);
 }
 
+/* Design 5: dialogs that contain tabs keep their action buttons in the
+   title bar row instead of at the bottom of the dialog. */
+.fw-dialog.fw-dialog-buttons-top .fw-dialog-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.fw-dialog.fw-dialog-buttons-top .fw-dialog-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.fw-dialog .fw-dialog-buttonpane.fw-dialog-buttonpane-top {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding-top: 0;
+    cursor: default;
+}
+.fw-dialog-buttonpane-top .fw-dialog-buttonset {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+.fw-dialog-buttonpane-top .fw-dialog-buttonset .fw-button {
+    margin-left: 0;
+    min-height: 40px;
+    height: 40px;
+    padding: 0 18px;
+    font-size: var(--fw-font-size-md);
+}
+
+/* Text-link style action, e.g. "Delete account" next to the title. */
+.fw-dialog-buttonset .fw-button.fw-dialog-button-link {
+    background: none;
+    border-color: transparent;
+    color: var(--fw-brand);
+}
+.fw-dialog-buttonset .fw-button.fw-dialog-button-link:hover {
+    background-color: transparent;
+    color: var(--fw-brand-tint-2);
+    text-decoration: underline;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .fw-dialog {
         animation: fw-dialog-in var(--fw-motion-base) var(--fw-motion-ease);

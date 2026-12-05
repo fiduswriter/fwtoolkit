@@ -54,12 +54,15 @@
             <button id="show-tab-1" class="fw-button fw-light">
                 Show second tab
             </button>
+            <button id="open-tab-dialog" class="fw-button fw-dark">
+                Open tab dialog (buttons at top)
+            </button>
         </div>
         <div id="tab-container"></div>
 
         <script type="module">
             import {initSettings} from "fwtoolkit"
-            import {DialogTabs} from "../dist/index.js"
+            import {Dialog, DialogTabs} from "../dist/index.js"
 
             initSettings({
                 apiUrl: url => url,
@@ -92,6 +95,62 @@
             document
                 .getElementById("show-tab-1")
                 .addEventListener("click", () => tabs.showTab(1))
+
+            // Design 5: dialogs with tabs keep their action buttons in the
+            // title bar row rather than at the bottom (buttonsTop).
+            document
+                .getElementById("open-tab-dialog")
+                .addEventListener("click", () => {
+                    const dialogTabs = new DialogTabs([
+                        {
+                            title: "General",
+                            description: "General settings",
+                            template: () =>
+                                "<p>This dialog demonstrates a tab dialog with its action buttons at the top.</p>"
+                        },
+                        {
+                            title: "Advanced",
+                            description: "Advanced settings",
+                            template: () =>
+                                "<p>Switching tabs keeps the buttons in the title bar.</p>"
+                        }
+                    ])
+                    const dialog = new Dialog({
+                        title: "Tab dialog",
+                        width: 640,
+                        buttonsTop: true,
+                        body: dialogTabs.render(),
+                        buttons: [
+                            {
+                                text: "Delete account",
+                                classes: "fw-dialog-button-link",
+                                click: () => window.alert("Delete account")
+                            },
+                            {type: "cancel"},
+                            {
+                                id: "demo-tab-confirm",
+                                text: "Confirm",
+                                classes: "fw-green fw-dialog-button-primary",
+                                disabled: true,
+                                click: () => dialog.close()
+                            }
+                        ]
+                    })
+                    dialog.open()
+                    const containerEl =
+                        dialog.dialogEl.querySelector(".fw-dialog-content")
+                    dialogTabs.bind(containerEl)
+                    // Enable the primary button once the content is touched,
+                    // mirroring the profile dialog's dirty tracking.
+                    containerEl.addEventListener("input", () => {
+                        dialog.buttons[2].disabled = false
+                        dialog.refreshButtons()
+                    })
+                    containerEl.addEventListener("change", () => {
+                        dialog.buttons[2].disabled = false
+                        dialog.refreshButtons()
+                    })
+                })
         </script>
     </body>
 </html>

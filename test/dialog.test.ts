@@ -226,3 +226,171 @@ describe("Dialog focus lifecycle", () => {
         expect(dispatchKeyboard(outside, "Escape").defaultPrevented).toBe(false)
     })
 })
+
+describe("Dialog buttons at the top", () => {
+    let dialogs: Dialog[]
+
+    const createDialog = (options: ConstructorParameters<typeof Dialog>[0]) => {
+        const dialog = new Dialog(options)
+        dialogs.push(dialog)
+        return dialog
+    }
+
+    beforeEach(() => {
+        jest.useFakeTimers()
+        document.body.innerHTML = ""
+        dialogs = []
+    })
+
+    afterEach(() => {
+        dialogs.reverse().forEach(dialog => dialog.close())
+        jest.clearAllTimers()
+        jest.useRealTimers()
+        document.body.innerHTML = ""
+    })
+
+    test("renders the button pane inside the title bar", () => {
+        const dialog = createDialog({
+            title: "Tab dialog",
+            body: "<p>Content</p>",
+            buttonsTop: true,
+            buttons: [{type: "cancel"}, {text: "Confirm"}]
+        })
+        dialog.open()
+
+        expect(
+            dialog.dialogEl.classList.contains("fw-dialog-buttons-top")
+        ).toBe(true)
+        expect(
+            dialog.dialogEl.querySelector(
+                ".fw-dialog-titlebar .fw-dialog-buttonpane.fw-dialog-buttonpane-top"
+            )
+        ).not.toBeNull()
+        expect(
+            dialog.dialogEl.querySelector(".fw-dialog > .fw-dialog-buttonpane")
+        ).toBeNull()
+    })
+
+    test("keeps the bottom button pane by default", () => {
+        const dialog = createDialog({
+            title: "Regular dialog",
+            body: "<p>Content</p>",
+            buttons: [{type: "cancel"}]
+        })
+        dialog.open()
+
+        expect(
+            dialog.dialogEl.classList.contains("fw-dialog-buttons-top")
+        ).toBe(false)
+        expect(
+            dialog.dialogEl.querySelector(".fw-dialog > .fw-dialog-buttonpane")
+        ).not.toBeNull()
+    })
+
+    test("dispatches clicks from buttons in the title bar", () => {
+        const clicks: string[] = []
+        const dialog = createDialog({
+            title: "Tab dialog",
+            body: "<p>Content</p>",
+            buttonsTop: true,
+            buttons: [
+                {type: "cancel"},
+                {
+                    text: "Confirm",
+                    click: () => {
+                        clicks.push("confirm")
+                    }
+                }
+            ]
+        })
+        dialog.open()
+        const buttons = dialog.dialogEl.querySelectorAll(
+            ".fw-dialog-buttonpane-top button"
+        )
+        ;(buttons[1] as HTMLButtonElement).click()
+
+        expect(clicks).toEqual(["confirm"])
+    })
+
+    test("renders disabled buttons as non-interactive", () => {
+        const clicks: string[] = []
+        const dialog = createDialog({
+            title: "Tab dialog",
+            body: "<p>Content</p>",
+            buttonsTop: true,
+            buttons: [
+                {
+                    id: "confirm-button",
+                    text: "Confirm",
+                    disabled: true,
+                    click: () => {
+                        clicks.push("confirm")
+                    }
+                }
+            ]
+        })
+        dialog.open()
+        const confirm = dialog.dialogEl.querySelector(
+            "#confirm-button"
+        ) as HTMLButtonElement
+
+        expect(confirm.disabled).toBe(true)
+        expect(confirm.classList.contains("fw-disabled")).toBe(true)
+        confirm.click()
+        expect(clicks).toEqual([])
+    })
+
+    test("refreshButtons updates the disabled state", () => {
+        const dialog = createDialog({
+            title: "Tab dialog",
+            body: "<p>Content</p>",
+            buttonsTop: true,
+            buttons: [{id: "confirm-button", text: "Confirm", disabled: true}]
+        })
+        dialog.open()
+
+        dialog.buttons[0].disabled = false
+        dialog.refreshButtons()
+
+        expect(
+            (
+                dialog.dialogEl.querySelector(
+                    "#confirm-button"
+                ) as HTMLButtonElement
+            ).disabled
+        ).toBe(false)
+    })
+
+    test("does not start a drag from the title bar buttons", () => {
+        const dialog = createDialog({
+            title: "Tab dialog",
+            body: "<p>Content</p>",
+            buttonsTop: true,
+            buttons: [{text: "Confirm"}]
+        })
+        dialog.open()
+        dialog.dialogEl.style.top = "100px"
+        dialog.dialogEl.style.left = "100px"
+
+        const button = dialog.dialogEl.querySelector(
+            ".fw-dialog-buttonpane-top button"
+        ) as HTMLButtonElement
+        button.dispatchEvent(
+            new MouseEvent("mousedown", {
+                bubbles: true,
+                clientX: 120,
+                clientY: 120
+            })
+        )
+        dialog.dialogEl.dispatchEvent(
+            new MouseEvent("mousemove", {
+                bubbles: true,
+                clientX: 300,
+                clientY: 300
+            })
+        )
+
+        expect(dialog.dragging).toBe(false)
+        expect(dialog.dialogEl.style.left).toBe("100px")
+    })
+})

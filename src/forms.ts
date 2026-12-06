@@ -34,6 +34,10 @@ const updateFilled = (field: Element): void => {
  * appeared since the previous call. Listens to `input`, `change` and `reset`;
  * if the app updates values programmatically it can call this function again
  * or dispatch an `input` event on the control.
+ *
+ * With a document root the listeners go on the document itself and the
+ * idempotence flag lives on `<html>`, so the binding also survives apps that
+ * replace `<body>` wholesale when they render a page.
  */
 export const initFloatingLabels = (
     root: ParentNode | null = document
@@ -44,29 +48,36 @@ export const initFloatingLabels = (
     const fields = Array.from(root.querySelectorAll(".fw-floating-field"))
     fields.forEach(updateFilled)
 
-    if (root instanceof HTMLElement || root instanceof Document) {
-        const element =
-            root instanceof Document ? root.body : (root as HTMLElement)
-        if (!element || element.dataset.fwFloatingBound === "true") {
+    const handle = (event: Event): void => {
+        const target = event.target as Element | null
+        const field = target?.closest?.(".fw-floating-field")
+        if (field) {
+            updateFilled(field)
+        } else if (event.type === "reset") {
+            // Reset events fire on the form before values are restored.
+            window.setTimeout(() => {
+                root.querySelectorAll(".fw-floating-field").forEach(
+                    updateFilled
+                )
+            })
+        }
+    }
+
+    if (root instanceof Document) {
+        if (document.documentElement.dataset.fwFloatingBound === "true") {
             return
         }
-        element.dataset.fwFloatingBound = "true"
-        const handle = (event: Event): void => {
-            const target = event.target as Element | null
-            const field = target?.closest?.(".fw-floating-field")
-            if (field) {
-                updateFilled(field)
-            } else if (event.type === "reset") {
-                // Reset events fire on the form before values are restored.
-                window.setTimeout(() => {
-                    element
-                        .querySelectorAll(".fw-floating-field")
-                        .forEach(updateFilled)
-                })
-            }
+        document.documentElement.dataset.fwFloatingBound = "true"
+        root.addEventListener("input", handle, true)
+        root.addEventListener("change", handle, true)
+        root.addEventListener("reset", handle, true)
+    } else if (root instanceof HTMLElement) {
+        if (root.dataset.fwFloatingBound === "true") {
+            return
         }
-        element.addEventListener("input", handle, true)
-        element.addEventListener("change", handle, true)
-        element.addEventListener("reset", handle, true)
+        root.dataset.fwFloatingBound = "true"
+        root.addEventListener("input", handle, true)
+        root.addEventListener("change", handle, true)
+        root.addEventListener("reset", handle, true)
     }
 }

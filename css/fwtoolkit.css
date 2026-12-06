@@ -346,13 +346,22 @@ body.fw-scrollable {
     margin-bottom: 0.2em;
 }
 
+/*
+ * Error lists (form validation output) follow the Design 5 error idiom:
+ * danger-coloured text at the small body text size, like `.fw-form-field-error`
+ * in dialogs — no filled panel behind the text.
+ */
 .fw-contents .fw-errorlist {
-    border: 2px solid var(--error-border-color);
-    background-color: var(--error-background-color);
-    color: var(--error-text-color);
     margin: 10px 0;
-    display: inline-block;
-    font-size: 1.4em;
+    padding-left: 0;
+    list-style: none;
+    color: var(--fw-danger-text, #c22c00);
+    font-size: var(--fw-font-size-sm, 12px);
+    overflow-wrap: anywhere;
+}
+
+.fw-contents .fw-errorlist li {
+    margin: 0 0 4px;
 }
 
 .fw-contents .fw-errorlist:empty {

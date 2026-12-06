@@ -82,7 +82,31 @@ describe("initFloatingLabels", () => {
         initFloatingLabels()
         initFloatingLabels()
         expect(field.classList.contains("fw-filled")).toBe(true)
-        expect(document.body.dataset.fwFloatingBound).toBe("true")
+        expect(document.documentElement.dataset.fwFloatingBound).toBe("true")
+    })
+
+    test("keeps a filled field marked after the control loses focus", () => {
+        const field = build("typed")
+        initFloatingLabels()
+        const input = document.getElementById("x") as HTMLInputElement
+        input.dispatchEvent(new FocusEvent("blur"))
+        expect(field.classList.contains("fw-filled")).toBe(true)
+    })
+
+    test("keeps working when the app replaces <body>", () => {
+        initFloatingLabels()
+        const body = document.createElement("body")
+        body.innerHTML = `<div class="fw-floating-field" id="swapped">
+            <label for="z">Z</label>
+            <input type="text" id="z" placeholder=" ">
+        </div>`
+        document.body = body
+        const input = document.getElementById("z") as HTMLInputElement
+        input.value = "typed after swap"
+        input.dispatchEvent(new Event("input", {bubbles: true}))
+        expect(
+            document.getElementById("swapped")!.classList.contains("fw-filled")
+        ).toBe(true)
     })
 
     test("picks up fields added later", () => {

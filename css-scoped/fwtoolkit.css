@@ -6163,7 +6163,18 @@ span.select-action-dropdown {
     border-radius: var(--fw-radius-lg);
     color: var(--fw-text-primary);
     padding: 8px 0;
+    /* Clip the item backgrounds to the rounded corners, but a menu that
+       contains a nested submenu must not clip it: the submenu is positioned
+       at left:100% and would otherwise be cut off. */
     overflow: hidden;
+}
+
+/* Menus with a nested submenu (e.g. "Export > Other formats") must let the
+   submenu overflow to the right instead of being clipped by the rounded
+   box. Item hover backgrounds are square at the corners in this case, which
+   is invisible against the menu's own background. */
+.fw-pulldown:has(.fw-pulldown) {
+    overflow: visible;
 }
 .fw-pulldown.fw-open {
     display: block;
@@ -6261,6 +6272,12 @@ span.select-action-dropdown {
 .fw-pulldown-item .fw-icon-right {
     position: absolute;
     right: 20px;
+}
+
+/* Reserve room for the right-aligned caret (the submenu indicator) so a long
+   label such as "Other formats" does not run into it on narrow menus. */
+.fw-pulldown-item:has(.fw-icon-right) {
+    padding-right: 44px;
 }
 .fw-pulldown li {
     position: relative;

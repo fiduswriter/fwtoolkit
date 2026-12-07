@@ -174,9 +174,10 @@ table .fw-inline {
     white-space: pre-wrap;
 }
 
-.ProseMirror br.ProseMirror-trailingBreak {
-    display: none;
-}
+/* ProseMirror inserts a trailing <br> into the last textblock so that an
+   empty final paragraph still has a line box (height). Hiding it makes newly
+   created empty paragraphs collapse to zero height, so it must stay in the
+   layout. */
 
 .ProseMirror span.fw-placeholder::before {
     color: var(--fw-text-secondary);

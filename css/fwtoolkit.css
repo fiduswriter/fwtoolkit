@@ -6186,7 +6186,8 @@ tr.fw-checkable.fw-checked > td:last-child::after {
     box-shadow: var(--fw-shadow-3);
 }
 
-.fw-navigation-drawer[data-panel-layout="bottom"] .fw-navigation-drawer-backdrop {
+.fw-navigation-drawer[data-panel-layout="bottom"]
+    .fw-navigation-drawer-backdrop {
     position: fixed;
     inset: 0;
     z-index: 0;

@@ -25,6 +25,12 @@ export interface MediaCardItem {
     loading?: boolean
     error?: string | null
     action?: MediaCardAction
+    /**
+     * Several actions behind a menu button.
+     *
+     * Mutually exclusive with {@link MediaCardItem.action}.
+     */
+    actions?: MediaCardAction[]
 }
 
 export interface MediaCardGridOptions {
@@ -126,6 +132,18 @@ const validateItems = (items: readonly MediaCardItem[]): MediaCardItem[] => {
             throw new TypeError(
                 "MediaCardGrid actions need a label and onAction callback"
             )
+        }
+        if (item.actions) {
+            item.actions.forEach((action: MediaCardAction) => {
+                if (
+                    typeof action.label !== "string" ||
+                    typeof action.onAction !== "function"
+                ) {
+                    throw new TypeError(
+                        "MediaCardGrid actions need a label and onAction callback"
+                    )
+                }
+            })
         }
     })
     return items.slice()
@@ -311,6 +329,29 @@ export class MediaCardGrid {
         }
     }
 
+    private renderActionMenu = (item: MediaCardItem): string => {
+        const actions = item.actions ?? []
+        if (!actions.length) {
+            return ""
+        }
+        const menuId = escapeText(`${this.id}-actions-${item.id}`)
+        return `<div class="fw-media-card-actions">
+            <button type="button" class="fw-media-card-actions-button" aria-haspopup="menu" aria-expanded="false" aria-controls="${menuId}" aria-label="${escapeText(gettext("Actions"))}" data-card-actions="${escapeText(item.id)}">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </button>
+            <div class="fw-menu fw-media-card-actions-menu" id="${menuId}" role="menu" hidden>
+                <ul>
+                    ${actions
+                        .map(
+                            (action, index) =>
+                                `<li><button type="button" class="fw-menu-item" role="menuitem" data-card-action="${escapeText(item.id)}" data-card-action-index="${index}">${escapeText(action.label)}</button></li>`
+                        )
+                        .join("")}
+                </ul>
+            </div>
+        </div>`
+    }
+
     private renderCard = (item: MediaCardItem): string => {
         const selected = this.selected.includes(item.id)
         const disabled = !!(item.disabled || item.loading || item.error)
@@ -377,6 +418,7 @@ export class MediaCardGrid {
                     ? `<button type="button" class="fw-media-card-action" data-card-action="${escapeText(item.id)}"${disabled ? " disabled" : ""}>${escapeText(item.action.label)}</button>`
                     : ""
             }
+            ${this.renderActionMenu(item)}
         </article>`
     }
 
@@ -391,6 +433,38 @@ export class MediaCardGrid {
                 element
                     .closest(".fw-media-card")
                     ?.classList.toggle("fw-selected", selected)
+            })
+    }
+
+    /** Open or close the action menu of a card. */
+    private toggleActionMenu(button: HTMLElement): void {
+        const itemId = button.dataset.cardActions ?? ""
+        const menu = this.listElement.querySelector<HTMLElement>(
+            `#${CSS.escape(`${this.id}-actions-${itemId}`)}`
+        )
+        if (!menu) {
+            return
+        }
+        const isOpen = !menu.hidden
+        this.closeActionMenus()
+        if (isOpen) {
+            return
+        }
+        menu.hidden = false
+        button.setAttribute("aria-expanded", "true")
+    }
+
+    /** Close every open action menu. */
+    private closeActionMenus(): void {
+        this.listElement
+            .querySelectorAll<HTMLElement>(".fw-media-card-actions-menu")
+            .forEach(menu => {
+                menu.hidden = true
+            })
+        this.listElement
+            .querySelectorAll<HTMLElement>("[data-card-actions]")
+            .forEach(button => {
+                button.setAttribute("aria-expanded", "false")
             })
     }
 
@@ -464,6 +538,37 @@ export class MediaCardGrid {
 
     private readonly onClick = (event: MouseEvent): void => {
         if (!(event.target instanceof Element)) {
+            return
+        }
+        // The action menu button toggles its menu.
+        const actionsButton = event.target.closest<HTMLElement>(
+            "[data-card-actions]"
+        )
+        if (actionsButton && this.element.contains(actionsButton)) {
+            event.preventDefault()
+            event.stopPropagation()
+            this.toggleActionMenu(actionsButton)
+            return
+        }
+        // An entry of an open action menu runs its action.
+        const actionEntry = event.target.closest<HTMLElement>(
+            "[data-card-action-index]"
+        )
+        if (actionEntry && this.element.contains(actionEntry)) {
+            event.preventDefault()
+            event.stopPropagation()
+            const item = this.itemsById.get(
+                actionEntry.dataset.cardAction ?? ""
+            )
+            const index = Number.parseInt(
+                actionEntry.dataset.cardActionIndex ?? "",
+                10
+            )
+            const action = item?.actions?.[index]
+            this.closeActionMenus()
+            if (item && action && !item.disabled) {
+                action.onAction(item, event)
+            }
             return
         }
         const action = event.target.closest<HTMLElement>("[data-card-action]")

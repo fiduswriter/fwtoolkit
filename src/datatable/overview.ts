@@ -1,10 +1,11 @@
 import {keyName} from "w3c-keyname"
 import {DataTable} from "simple-datatables"
 
-import {escapeText, whenReady} from "../basic.js"
+import {whenReady} from "../basic.js"
 import {gettext} from "../settings.js"
 import {ContentMenuInit} from "../content_menu.js"
 import {DatatableBulk} from "../datatable_bulk.js"
+import {SortControl} from "./sort_control.js"
 
 export interface OverviewDataTableOptions {
     /** Container element that will hold the table. */
@@ -36,6 +37,27 @@ export interface OverviewDataTableOptions {
     ) => string
     /** Explicit table headings. If omitted, headings are inferred from column definitions. */
     headings?: string[]
+    /**
+     * A curated list of sortable columns for the mobile "Sorting" control.
+     *
+     * When given, it replaces the automatically derived list. Each entry
+     * names the data column to sort by and the label to show.
+     */
+    sortOptions?: {column: number; label: string; dir?: "asc" | "desc"}[]
+    /**
+     * Session storage key for the chosen sort option.
+     *
+     * When set, the selected column and direction survive a rebuild of the
+     * table (the hosts re-create the table whenever their data changes) and
+     * are re-applied on init.
+     */
+    sortStorageKey?: string
+    /**
+     * The column the table is sorted by initially.
+     *
+     * Defaults to the first sortable column.
+     */
+    initialSort?: {column: number; dir: "asc" | "desc"}
     /** Localisable labels. */
     labels?: {
         noRows?: string
@@ -77,11 +99,15 @@ export class OverviewDataTable {
     lastSort: {column: number; dir: "asc" | "desc"}
     id: string
     sortSelect: HTMLSelectElement | undefined
+    /** The mobile sorting control. */
+    sortControl: SortControl | undefined
 
     constructor(options: OverviewDataTableOptions) {
         this.options = options
         this.dom = options.dom
-        this.lastSort = {column: 0, dir: "asc"}
+        this.lastSort = options.initialSort
+            ? {...options.initialSort}
+            : {column: 0, dir: "asc"}
         this.id = `fw-overview-dt-${++idCounter}`
     }
 
@@ -236,6 +262,56 @@ export class OverviewDataTable {
     }
 
     /**
+     * The sortable data columns, in table order.
+     *
+     * The `columns` definitions follow the simple-datatables model: every
+     * definition names the data columns it applies to (`select` may be a list)
+     * and the settings it applies to them. A data column is sortable unless
+     * some definition marks it unsortable, and it is hidden when a
+     * definition hides it. The label comes from the heading of that data
+     * column, not from the position of the definition in the array.
+     */
+    getSortableColumns(): {column: number; label: string}[] {
+        const headings = this.getHeadings()
+        const notSortable = new Set<number>()
+        const hidden = new Set<number>()
+        const labels = new Map<number, string>()
+        let maxIndex = -1
+        ;(this.options.columns || []).forEach(col => {
+            const select = col.select
+            const indexes = Array.isArray(select) ? select : [select]
+            indexes.forEach(index => {
+                if (typeof index !== "number") {
+                    return
+                }
+                maxIndex = Math.max(maxIndex, index)
+                if (col.sortable === false) {
+                    notSortable.add(index)
+                }
+                if (col.hidden) {
+                    hidden.add(index)
+                }
+                const label = col.title || col.name
+                if (label && !labels.has(index)) {
+                    labels.set(index, String(label))
+                }
+            })
+        })
+        const count = Math.max(maxIndex + 1, headings.length)
+        const sortable: {column: number; label: string}[] = []
+        for (let index = 0; index < count; index++) {
+            if (notSortable.has(index) || hidden.has(index)) {
+                continue
+            }
+            sortable.push({
+                column: index,
+                label: labels.get(index) || headings[index] || ""
+            })
+        }
+        return sortable
+    }
+
+    /**
      * Design 5: on narrow viewports the column headers don't fit, so sorting
      * is offered through a "Sorting" select listing every sortable column in
      * both directions. The control is hidden on wide viewports via CSS.
@@ -244,59 +320,77 @@ export class OverviewDataTable {
         if (!this.table) {
             return
         }
-        const headings = this.getHeadings()
-        const sortableColumns = (this.options.columns || [])
-            .map((col, position) => ({col, position}))
-            .filter(
-                ({col}) =>
-                    typeof col.select === "number" &&
-                    col.sortable !== false &&
-                    !col.hidden
-            )
+        const sortableColumns = this.options.sortOptions
+            ? this.options.sortOptions.map(option => ({
+                  column: option.column,
+                  label: option.label
+              }))
+            : this.getSortableColumns()
         if (!sortableColumns.length) {
             return
         }
+        // The table keeps the sort order the host configured (usually the
+        // hidden id column); the control only takes over once the user picks
+        // an option or a stored preference is restored.
         const wrapper = this.dom.querySelector(".datatable-wrapper")
         if (!wrapper) {
             return
         }
-        const container = document.createElement("div")
-        container.className = "fw-dt-sort"
-        const selectId = `${this.id}-sort`
-        const options = sortableColumns
-            .map(({col, position}) => {
-                const select = col.select as number
-                const title = String(
-                    col.title || col.name || headings[position] || ""
-                )
-                return `<option value="${select}:asc">${escapeText(`${title} ${gettext("ascending")}`)}</option>
-                <option value="${select}:desc">${escapeText(`${title} ${gettext("descending")}`)}</option>`
-            })
-            .join("")
-        container.innerHTML = `<label for="${selectId}">${escapeText(gettext("Sorting"))}</label>
-            <select id="${selectId}" class="fw-dt-sort-select">${options}</select>`
+        this.sortControl = new SortControl({
+            id: `${this.id}-sort`,
+            options: sortableColumns,
+            value: this.lastSort,
+            storageKey: this.options.sortStorageKey,
+            onChange: value => {
+                this.lastSort = value
+                this.table?.columns.sort(value.column, value.dir)
+            }
+        })
         const top = wrapper.querySelector(`.datatable-top`)
         if (top) {
-            top.appendChild(container)
+            top.appendChild(this.sortControl.element)
         } else {
-            wrapper.insertBefore(container, wrapper.firstChild)
+            wrapper.insertBefore(this.sortControl.element, wrapper.firstChild)
         }
-        this.sortSelect = container.querySelector("select") as HTMLSelectElement
-        this.sortSelect.addEventListener("change", () => {
-            if (!this.table || !this.sortSelect) {
-                return
-            }
-            const [column, dir] = this.sortSelect.value.split(":") as [
-                string,
-                "asc" | "desc"
-            ]
-            this.lastSort = {
-                column: parseInt(column),
-                dir: dir as "asc" | "desc"
-            }
-            this.table.columns.sort(parseInt(column), dir)
-        })
+        this.sortSelect = this.sortControl.select
+        this.restoreSortOption()
         this.syncSortControl(this.lastSort.column, this.lastSort.dir)
+    }
+
+    /** Re-apply a previously chosen sort option. */
+    restoreSortOption(): void {
+        const key = this.options.sortStorageKey
+        if (!key) {
+            return
+        }
+        let stored: {column: number; dir: "asc" | "desc"} | null
+        try {
+            const raw = sessionStorage.getItem(key)
+            stored = raw ? JSON.parse(raw) : null
+        } catch {
+            stored = null
+        }
+        if (!stored || typeof stored.column !== "number") {
+            return
+        }
+        const available = this.sortableColumnIndexes()
+        if (!available.includes(stored.column)) {
+            return
+        }
+        this.lastSort = {
+            column: stored.column,
+            dir: stored.dir === "desc" ? "desc" : "asc"
+        }
+        this.sortControl?.setValue(this.lastSort)
+        this.table?.columns.sort(this.lastSort.column, this.lastSort.dir)
+    }
+
+    /** The data columns the sort control offers. */
+    sortableColumnIndexes(): number[] {
+        if (this.options.sortOptions) {
+            return this.options.sortOptions.map(option => option.column)
+        }
+        return this.getSortableColumns().map(option => option.column)
     }
 
     syncSortControl(column: number, dir: string): void {
@@ -642,7 +736,8 @@ export class OverviewDataTable {
     }
 
     destroy(): void {
-        this.sortSelect?.closest(".fw-dt-sort")?.remove()
+        this.sortControl?.element.remove()
+        this.sortControl = undefined
         this.sortSelect = undefined
         if (this.dtBulk) {
             this.dtBulk.destroy()

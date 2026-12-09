@@ -163,6 +163,68 @@
     opacity: 0.5;
     cursor: default;
 }
+.fw-media-card-grid .fw-media-card-actions {
+    position: absolute;
+    inset-block-start: var(--fw-space-2);
+    inset-inline-end: var(--fw-space-2);
+    z-index: 1;
+}
+.fw-media-card-grid .fw-media-card-actions-button {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: var(--fw-control-height-sm);
+    height: var(--fw-control-height-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--fw-radius-circle);
+    background-color: transparent;
+    color: var(--fw-text-primary);
+    font: inherit;
+    cursor: pointer;
+}
+.fw-media-card-grid .fw-media-card-actions-button:hover {
+    background-color: var(--fw-surface-2);
+}
+.fw-media-card-grid .fw-media-card-actions-button:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: 2px;
+}
+.fw-media-card-grid .fw-media-card-actions-menu {
+    position: absolute;
+    inset-block-start: calc(100% + var(--fw-space-1));
+    inset-inline-end: 0;
+    z-index: 2;
+    min-width: 10rem;
+    padding: var(--fw-space-1) 0;
+    border: 1px solid var(--fw-border-subtle);
+    border-radius: var(--fw-radius-md);
+    background-color: var(--fw-surface);
+    box-shadow: var(--fw-shadow-2);
+}
+.fw-media-card-grid .fw-media-card-actions-menu[hidden] {
+    display: none;
+}
+.fw-media-card-grid .fw-media-card-actions-menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.fw-media-card-grid .fw-media-card-actions-menu .fw-menu-item {
+    appearance: none;
+    display: block;
+    width: 100%;
+    padding: var(--fw-space-2) var(--fw-space-4);
+    border: 0;
+    background-color: transparent;
+    color: var(--fw-text-primary);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.fw-media-card-grid .fw-media-card-actions-menu .fw-menu-item:hover {
+    background-color: var(--fw-surface-2);
+}
 .fw-media-card-grid .fw-media-card-status {
     box-sizing: border-box;
     margin-block-end: var(--fw-space-4);

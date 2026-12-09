@@ -212,4 +212,112 @@ describe("OverviewDataTable mobile sort control", () => {
         dt.destroy()
         expect(document.querySelector(".fw-dt-sort")).toBeNull()
     })
+
+    test("takes the label from the heading of the data column", () => {
+        const dom = document.createElement("div")
+        document.body.appendChild(dom)
+        const dt = new OverviewDataTable({
+            dom,
+            columns: [
+                {select: 0, hidden: true},
+                {select: 1, sortable: false},
+                // A definition may cover several data columns; each of them
+                // is sortable and gets its label from its own heading.
+                {select: [2, 3], type: "string"},
+                {select: 2, title: "Name"},
+                {select: 3, title: "Date"}
+            ],
+            headings: ["", "", "Name", "Date"],
+            data: [{cells: [1, false, "Alice", "2024-01-15"]}]
+        })
+        dt.init()
+        const select = document.querySelector(
+            ".fw-dt-sort select"
+        ) as HTMLSelectElement
+        const values = Array.from(select.options).map(option => option.value)
+        expect(values).toEqual(["2:asc", "2:desc", "3:asc", "3:desc"])
+        expect(select.options[0].textContent).toBe("Name ascending")
+        expect(select.options[2].textContent).toBe("Date ascending")
+    })
+
+    test("excludes columns a definition marks unsortable", () => {
+        const dom = document.createElement("div")
+        document.body.appendChild(dom)
+        const dt = new OverviewDataTable({
+            dom,
+            columns: [
+                {select: 0, hidden: true},
+                {select: 1, sortable: false},
+                {select: [2, 3], type: "string"},
+                {select: 3, sortable: false}
+            ],
+            headings: ["", "", "Name", "Date"],
+            data: [{cells: [1, false, "Alice", "2024-01-15"]}]
+        })
+        dt.init()
+        const select = document.querySelector(
+            ".fw-dt-sort select"
+        ) as HTMLSelectElement
+        const values = Array.from(select.options).map(option => option.value)
+        expect(values).toEqual(["2:asc", "2:desc"])
+    })
+
+    test("uses a curated sort option list when given", () => {
+        const dom = document.createElement("div")
+        document.body.appendChild(dom)
+        const dt = new OverviewDataTable({
+            dom,
+            columns: [
+                {select: 0, hidden: true},
+                {select: 1, sortable: false},
+                {select: 2, title: "Name"}
+            ],
+            headings: ["", "", "Name"],
+            sortOptions: [{column: 2, label: "Curated"}],
+            data: [{cells: [1, false, "Alice"]}]
+        })
+        dt.init()
+        const select = document.querySelector(
+            ".fw-dt-sort select"
+        ) as HTMLSelectElement
+        expect(Array.from(select.options).map(option => option.value)).toEqual([
+            "2:asc",
+            "2:desc"
+        ])
+        expect(select.options[0].textContent).toBe("Curated ascending")
+    })
+
+    test("remembers the chosen sort option across table rebuilds", () => {
+        sessionStorage.clear()
+        const make = () => {
+            const dom = document.createElement("div")
+            document.body.appendChild(dom)
+            const dt = new OverviewDataTable({
+                dom,
+                columns: [
+                    {select: 0, hidden: true},
+                    {select: 1, sortable: false},
+                    {select: 2, title: "Name"},
+                    {select: 3, title: "Date"}
+                ],
+                headings: ["", "", "Name", "Date"],
+                sortStorageKey: "test-sort",
+                data: [
+                    {cells: [1, false, "Alice", "2024-01-15"]},
+                    {cells: [2, false, "Bob", "2024-02-20"]}
+                ]
+            })
+            dt.init()
+            return dt
+        }
+        const dt = make()
+        const select = dt.sortSelect!
+        select.value = "3:desc"
+        select.dispatchEvent(new Event("change"))
+        expect(dt.lastSort).toEqual({column: 3, dir: "desc"})
+
+        const rebuilt = make()
+        expect(rebuilt.lastSort).toEqual({column: 3, dir: "desc"})
+        expect(rebuilt.table?.data.data[0].cells[3].text).toBe("2024-02-20")
+    })
 })

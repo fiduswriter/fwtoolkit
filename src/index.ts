@@ -62,6 +62,12 @@ export {
     OverviewDataTableOptions
 } from "./datatable/overview.js"
 export {
+    SortControl,
+    SortOption,
+    SortValue,
+    SortControlOptions
+} from "./datatable/sort_control.js"
+export {
     SelectionDataTable,
     SelectionDataTableOptions
 } from "./datatable/selection.js"

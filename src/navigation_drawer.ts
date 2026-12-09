@@ -27,6 +27,18 @@ export interface NavigationDrawerOptions {
     initialOpen?: boolean
     initialFocus?: Element | string | null
     restoreFocus?: Element | false
+    /**
+     * Render the panel over the whole viewport instead of sliding in from the
+     * side. Used by the mobile editor menu.
+     */
+    fullScreen?: boolean
+    /**
+     * The layout of the panel.
+     *
+     * "bottom" renders a bottom sheet (rounded top corners, anchored to the
+     * bottom of the viewport).
+     */
+    layout?: "side" | "bottom"
     onOpenChange?: (state: NavigationDrawerState) => void
 }
 
@@ -39,6 +51,7 @@ export class NavigationDrawer {
     readonly contentElement: HTMLElement
     readonly footerElement: HTMLElement
     readonly closeButton: HTMLButtonElement
+    readonly backButton: HTMLButtonElement
 
     private readonly id: string
     private readonly container: HTMLElement
@@ -52,6 +65,8 @@ export class NavigationDrawer {
     private readonly onOpenChange:
         ((state: NavigationDrawerState) => void) | undefined
     private readonly mediaQuery: MediaQueryList | null
+    private readonly fullScreen: boolean
+    private readonly layout: "side" | "bottom"
 
     private modalBehavior: NavigationDrawerModalBehavior
     private breakpoint: number
@@ -81,6 +96,8 @@ export class NavigationDrawer {
         this.initialFocus = options.initialFocus ?? null
         this.restoreFocus = options.restoreFocus
         this.onOpenChange = options.onOpenChange
+        this.fullScreen = options.fullScreen ?? false
+        this.layout = options.layout ?? "side"
         this.mediaQuery =
             typeof window.matchMedia === "function"
                 ? window.matchMedia(`(max-width: ${this.breakpoint}px)`)
@@ -90,6 +107,12 @@ export class NavigationDrawer {
         this.element.id = this.id
         this.element.className = "fw-navigation-drawer"
         this.element.dataset.side = this.side
+        // The panel layout is independent of the responsive "overlay"/"side"
+        // state, so it gets its own attribute.
+        this.element.dataset.panelLayout = this.layout
+        if (this.fullScreen) {
+            this.element.dataset.fullScreen = "true"
+        }
         this.element.style.setProperty(
             "--fw-navigation-drawer-breakpoint",
             `${this.breakpoint}px`
@@ -98,6 +121,7 @@ export class NavigationDrawer {
         this.element.innerHTML = `<div class="fw-navigation-drawer-backdrop" aria-hidden="true"></div>
             <div class="fw-navigation-drawer-panel" role="dialog" tabindex="-1">
                 <header class="fw-navigation-drawer-header">
+                    <button type="button" class="fw-navigation-drawer-back-button" hidden title="${escapeText(gettext("Back"))}" aria-label="${escapeText(gettext("Back"))}"><span aria-hidden="true">‹</span></button>
                     <h2 class="fw-navigation-drawer-title">${escapeText(this.header)}</h2>
                     <button type="button" class="fw-navigation-drawer-close" title="${escapeText(gettext("Close"))}" aria-label="${escapeText(gettext("Close"))}"><span aria-hidden="true">×</span></button>
                 </header>
@@ -115,6 +139,9 @@ export class NavigationDrawer {
         )!
         this.closeButton = this.element.querySelector<HTMLButtonElement>(
             ".fw-navigation-drawer-close"
+        )!
+        this.backButton = this.element.querySelector<HTMLButtonElement>(
+            ".fw-navigation-drawer-back-button"
         )!
         const title = this.element.querySelector<HTMLElement>(
             ".fw-navigation-drawer-title"

@@ -140,6 +140,24 @@ describe("NavigationDrawer", () => {
         expect(drawer.element.hidden).toBe(false)
     })
 
+    test("renders a full-screen panel when asked for", () => {
+        const {drawer} = createDrawer({fullScreen: true})
+        expect(drawer.element.dataset.fullScreen).toBe("true")
+    })
+
+    test("renders a bottom sheet when asked for", () => {
+        const {drawer} = createDrawer({layout: "bottom"})
+        expect(drawer.element.dataset.panelLayout).toBe("bottom")
+        // The responsive layout keeps its own attribute.
+        expect(["overlay", "side"]).toContain(drawer.element.dataset.layout)
+    })
+
+    test("exposes a back button", () => {
+        const {drawer} = createDrawer()
+        expect(drawer.backButton.getAttribute("aria-label")).toBe("Back")
+        expect(drawer.backButton.hidden).toBe(true)
+    })
+
     test("moves focus into a modal drawer, contains Tab and restores the trigger", () => {
         const {drawer, trigger, page, last} = createDrawer()
         drawer.open()

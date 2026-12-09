@@ -277,6 +277,14 @@ table.fw-data-table.fw-large tbody {
     width: 985px;
     max-height: calc(100vh - 320px);
 }
+
+/* On narrow viewports the table is replaced by a card list, so it must not
+   be pinned to a fixed width. */
+@media (max-width: 500px) {
+    table.fw-data-table.fw-large tbody {
+        width: auto;
+    }
+}
 table.fw-data-table.fw-middle tbody {
     width: 600px;
     max-height: calc(100vh - 320px);

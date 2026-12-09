@@ -168,6 +168,32 @@ describe("FocusScope", () => {
         expect(alreadyInert.hasAttribute("inert")).toBe(true)
     })
 
+    test("releases the background when a modal element leaves the DOM", async () => {
+        const background = document.createElement("main")
+        document.body.appendChild(background)
+        const root = document.createElement("div")
+        createButton(root, "Inside")
+        document.body.appendChild(root)
+        const scope = createScope(root, {modal: true})
+
+        scope.activate()
+        expect(background.hasAttribute("inert")).toBe(true)
+
+        // An SPA re-rendering into a reused body clears the page content
+        // without closing open dialogs. The disconnected scope must not keep
+        // the freshly rendered page inert.
+        root.remove()
+        background.replaceChildren()
+        const rerendered = document.createElement("section")
+        createButton(rerendered, "New page")
+        document.body.appendChild(rerendered)
+        await flushAsync()
+
+        expect(background.hasAttribute("inert")).toBe(false)
+        expect(background.hasAttribute("aria-hidden")).toBe(false)
+        expect(rerendered.hasAttribute("inert")).toBe(false)
+    })
+
     test("keeps only the nested top scope interactive", async () => {
         const invoker = createButton(document.body, "Open")
         const parent = document.createElement("div")

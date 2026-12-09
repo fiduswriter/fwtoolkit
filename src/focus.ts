@@ -364,6 +364,7 @@ export class FocusScope {
     }
 
     private static updateModalBackground(): void {
+        FocusScope.pruneDisconnectedScopes()
         FocusScope.restoreBackground()
         let modalIndex = -1
         for (let index = FocusScope.scopes.length - 1; index >= 0; index--) {
@@ -437,6 +438,35 @@ export class FocusScope {
             })
         }
         hideOutside(document.body)
+    }
+
+    /**
+     * Deactivate scopes whose element is no longer connected to the document.
+     *
+     * Host pages can clear `document.body` (e.g. an SPA re-rendering the page
+     * into a reused body) while a modal is still open; the modal element is
+     * then dropped from the DOM without anyone calling `deactivate()`. A
+     * disconnected scope can neither hold nor trap focus — leaving it on the
+     * stack would keep the modal-background sweep inerting the newly rendered
+     * page forever.
+     *
+     * Deactivating a scope can synchronously create a new scope (a
+     * `NavigationDrawer` whose modal state changed replaces its own scope in
+     * an `onStackChange` handler), so re-scan until no disconnected scope
+     * remains. The guard bounds the loop against a misbehaving handler that
+     * would keep creating scopes.
+     */
+    private static pruneDisconnectedScopes(): void {
+        let guard = FocusScope.scopes.length + 10
+        while (guard-- > 0) {
+            const disconnected = FocusScope.scopes.find(
+                scope => !scope.element.isConnected
+            )
+            if (!disconnected) {
+                return
+            }
+            disconnected.deactivate()
+        }
     }
 
     private static restoreBackground(): void {

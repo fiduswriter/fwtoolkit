@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — Drop-up demo</title>
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="stylesheet" href="../css/fwtoolkit.css" />
+        <link rel="stylesheet" href="../demo.css" />
+        <style>
+            body {
+                padding: 2rem;
+            }
+            #drop-up-anchor {
+                position: relative;
+                display: inline-block;
+                margin-top: 8rem;
+            }
+            pre {
+                background: #f4f4f4;
+                padding: 1rem;
+                overflow: auto;
+            }
+        </style>
+        <script type="importmap">
+            {
+                "imports": {
+                    "diff-dom": "../vendor/diff-dom/module.js",
+                    "fwtoolkit": "../dist/index.js",
+                    "orderedmap": "../vendor/orderedmap/index.js",
+                    "prosemirror-commands": "../vendor/prosemirror-commands/dist/index.js",
+                    "prosemirror-gapcursor": "../vendor/prosemirror-gapcursor/dist/index.js",
+                    "prosemirror-history": "../vendor/prosemirror-history/dist/index.js",
+                    "prosemirror-keymap": "../vendor/prosemirror-keymap/dist/index.js",
+                    "prosemirror-model": "../vendor/prosemirror-model/dist/index.js",
+                    "prosemirror-state": "../vendor/prosemirror-state/dist/index.js",
+                    "prosemirror-transform": "../vendor/prosemirror-transform/dist/index.js",
+                    "prosemirror-view": "../vendor/prosemirror-view/dist/index.js",
+                    "rope-sequence": "../vendor/rope-sequence/index.js",
+                    "simple-datatables": "../vendor/simple-datatables/module.js",
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+
+        <link rel="icon" type="image/png" href="../favicon.png" />
+    </head>
+    <body>
+        <h1>Drop-up demo</h1>
+        <p>
+            A generic drop-up widget with keyboard navigation. Focus the button
+            and press <kbd>Enter</kbd> or click it to open the drop-up.
+        </p>
+        <div id="drop-up-anchor">
+            <button id="trigger" class="fw-button fw-light">
+                Open drop-up
+            </button>
+        </div>
+        <pre id="log">Actions will be logged here…</pre>
+
+        <script type="module">
+            import {initSettings} from "fwtoolkit"
+            import {DropUp} from "../dist/index.js"
+
+            initSettings({
+                apiUrl: url => url,
+                getCsrfToken: () => "",
+                gettext: s => s,
+                staticUrl: s => "../" + s,
+                interpolate: (fmt, arr) => fmt.replace(/%s/g, () => arr.shift())
+            })
+
+            const log = msg => {
+                const el = document.getElementById("log")
+                el.textContent =
+                    `${new Date().toLocaleTimeString()} — ${msg}\n` +
+                    el.textContent
+            }
+
+            const dropUp = new DropUp({
+                head: '<div class="link-title">Contributor</div>',
+                options: [
+                    {
+                        title: "Edit",
+                        className: "edit-contributor",
+                        action: () => log("Edit")
+                    },
+                    {
+                        title: "Remove",
+                        className: "remove-contributor",
+                        action: () => log("Remove")
+                    }
+                ],
+                onClose: () => log("Drop-up closed")
+            })
+
+            const anchor = document.getElementById("drop-up-anchor")
+            anchor.appendChild(dropUp.render())
+
+            document.getElementById("trigger").addEventListener("click", () => {
+                dropUp.open()
+            })
+        </script>
+    </body>
+</html>

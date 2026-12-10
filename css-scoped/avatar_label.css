@@ -1,0 +1,71 @@
+.fw-avatar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fw-space-3, 12px);
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--fw-text-primary);
+    font-family: var(--fw-font-sans);
+}
+.fw-avatar-label-media {
+    position: relative;
+    box-sizing: border-box;
+    width: var(--fw-avatar-label-size, 48px);
+    height: var(--fw-avatar-label-size, 48px);
+    flex: 0 0 var(--fw-avatar-label-size, 48px);
+}
+.fw-avatar-label-image,
+.fw-avatar-label-fallback {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--fw-border-subtle);
+    border-radius: var(--fw-radius-circle);
+}
+.fw-avatar-label-image {
+    object-fit: cover;
+}
+.fw-avatar-label-fallback {
+    display: grid;
+    place-items: center;
+    background: var(--fw-surface-inverse);
+    color: var(--fw-text-inverse);
+    font-size: var(--fw-avatar-label-font-size, 17px);
+    font-weight: var(--fw-font-weight-medium);
+    line-height: 1;
+    overflow: hidden;
+    text-align: center;
+    text-transform: uppercase;
+    user-select: none;
+}
+.fw-avatar-label-image[hidden],
+.fw-avatar-label-fallback[hidden],
+.fw-avatar-label-name[hidden],
+.fw-avatar-label-secondary[hidden] {
+    display: none;
+}
+.fw-avatar-label-text {
+    min-width: 0;
+}
+.fw-avatar-label-name,
+.fw-avatar-label-secondary {
+    display: block;
+    overflow-wrap: anywhere;
+}
+.fw-avatar-label-name {
+    color: var(--fw-text-primary);
+    font-weight: var(--fw-font-weight-medium);
+}
+.fw-avatar-label-secondary {
+    margin-top: var(--fw-space-1, 4px);
+    color: var(--fw-text-secondary);
+    font-size: var(--fw-font-size-md);
+}
+
+@media (width <= 480px) {
+    .fw-avatar-label {
+        gap: var(--fw-space-2, 8px);
+    }
+}

@@ -1,0 +1,118 @@
+.fw-attachment-list {
+    color: var(--fw-text-primary);
+    font-family: var(--fw-font-sans);
+}
+
+.fw-attachment-items {
+    display: grid;
+    gap: var(--fw-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fw-attachment-item {
+    display: flex;
+    align-items: center;
+    gap: var(--fw-space-3);
+    min-width: 0;
+    padding: var(--fw-space-3);
+    border: 1px solid var(--fw-border-subtle);
+    border-radius: var(--fw-radius-md);
+    background-color: var(--fw-surface);
+}
+
+.fw-attachment-icon {
+    flex: 0 0 auto;
+    color: var(--fw-text-secondary);
+}
+
+.fw-attachment-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+}
+
+.fw-attachment-name {
+    overflow: hidden;
+    color: var(--fw-text-primary);
+    font-weight: var(--fw-font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+a.fw-attachment-name {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.fw-attachment-name:focus-visible,
+.fw-attachment-remove:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: 2px;
+}
+
+.fw-attachment-meta,
+.fw-attachment-empty {
+    color: var(--fw-text-secondary);
+    font-size: var(--fw-font-size-sm);
+}
+
+.fw-attachment-empty {
+    margin: 0;
+    padding: var(--fw-space-4);
+    border: 1px dashed var(--fw-border);
+    border-radius: var(--fw-radius-md);
+    text-align: center;
+}
+
+.fw-attachment-remove {
+    appearance: none;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--fw-hit-area);
+    height: var(--fw-hit-area);
+    padding: 0;
+    border: 0;
+    border-radius: var(--fw-radius-sm);
+    background: transparent;
+    color: var(--fw-text-secondary);
+    cursor: pointer;
+}
+
+.fw-attachment-remove:hover:not(:disabled) {
+    background-color: var(--fw-surface-2);
+    color: var(--fw-danger-text);
+}
+
+.fw-attachment-remove:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.fw-attachment-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 480px) {
+    .fw-attachment-item {
+        align-items: flex-start;
+    }
+
+    .fw-attachment-name {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}

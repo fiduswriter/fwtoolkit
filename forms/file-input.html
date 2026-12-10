@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — FileInputField demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>FileInputField</h1>
+            <p>
+                A labelled native file input with validation, safe file-name
+                rendering, clear/reset actions, and a host picker callback.
+                Names are always rendered as text, never markup.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="native-heading">
+                <h2 id="native-heading">Native picker</h2>
+                <p>
+                    Choose up to two text or Markdown files. Files above 2 MB
+                    produce an accessible validation error.
+                </p>
+                <div id="native-file-host"></div>
+                <div class="demo-actions">
+                    <button
+                        id="disable-native"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Disable field
+                    </button>
+                    <button
+                        id="busy-native"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Show busy state
+                    </button>
+                </div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="host-heading">
+                <h2 id="host-heading">Host picker</h2>
+                <p>
+                    The host callback simulates an asynchronous selection. Its
+                    markup-like file name demonstrates text-only rendering.
+                </p>
+                <div id="host-file-host"></div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="states-heading">
+                <h2 id="states-heading">Empty, error, disabled and busy</h2>
+                <div class="demo-state-grid">
+                    <div>
+                        <h3>Empty</h3>
+                        <div id="empty-file-host"></div>
+                    </div>
+                    <div>
+                        <h3>Validation error</h3>
+                        <div id="error-file-host"></div>
+                    </div>
+                    <div>
+                        <h3>Disabled</h3>
+                        <div id="disabled-file-host"></div>
+                    </div>
+                    <div>
+                        <h3>Busy</h3>
+                        <div id="busy-file-host"></div>
+                    </div>
+                </div>
+            </section>
+
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready for file and keyboard testing.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {ensureCSS} from "../dist/network.js"
+            import {staticUrl} from "../dist/settings.js"
+            import {initDemoSettings} from "../demo-settings.js"
+            import {FileInputField} from "../dist/file_input_field.js"
+
+            const scoped = initDemoSettings()
+            ensureCSS(staticUrl("css/fwtoolkit/file_input_field.css"))
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const disableNative = document.getElementById("disable-native")
+            const busyNative = document.getElementById("busy-native")
+            let nativeDisabled = false
+            let nativeBusy = false
+
+            const nativeField = new FileInputField({
+                id: "demo-native-files",
+                label: "Text attachments",
+                description: "TXT or Markdown files, maximum 2 MB each.",
+                accept: ".txt,.md,text/plain,text/markdown",
+                multiple: true,
+                validate: files => {
+                    const oversized = files.find(file => file.size > 2_000_000)
+                    return oversized
+                        ? "Each file must be 2 MB or smaller."
+                        : true
+                },
+                onChange: (files, validation) => {
+                    status.textContent = validation.valid
+                        ? `${files.length} native file(s) selected.`
+                        : validation.message
+                }
+            })
+            document
+                .getElementById("native-file-host")
+                .appendChild(nativeField.element)
+
+            const hostField = new FileInputField({
+                id: "demo-host-files",
+                label: "Host-provided file",
+                description: "The host returns a File object to the component.",
+                onPick: () =>
+                    new Promise(resolve => {
+                        window.setTimeout(() => {
+                            resolve([
+                                new File(
+                                    ["Host selection"],
+                                    "<b>host-file</b>.txt",
+                                    {
+                                        type: "text/plain"
+                                    }
+                                )
+                            ])
+                        }, 500)
+                    }),
+                onChange: files => {
+                    status.textContent = files.length
+                        ? "Host selection returned; the file name is displayed as text."
+                        : "Host selection cancelled or cleared."
+                }
+            })
+            document
+                .getElementById("host-file-host")
+                .appendChild(hostField.element)
+
+            const emptyField = new FileInputField({label: "No files yet"})
+            document
+                .getElementById("empty-file-host")
+                .appendChild(emptyField.element)
+
+            const errorField = new FileInputField({label: "Invalid selection"})
+            errorField.setError("Choose a PDF smaller than 10 MB.")
+            document
+                .getElementById("error-file-host")
+                .appendChild(errorField.element)
+
+            const disabledField = new FileInputField({
+                label: "Unavailable upload",
+                disabled: true
+            })
+            document
+                .getElementById("disabled-file-host")
+                .appendChild(disabledField.element)
+
+            const busyField = new FileInputField({
+                label: "Upload in progress",
+                busy: true,
+                initialFiles: [
+                    new File(["Example"], "uploading.txt", {type: "text/plain"})
+                ]
+            })
+            document
+                .getElementById("busy-file-host")
+                .appendChild(busyField.element)
+
+            const updateNativeState = () => {
+                nativeField.setDisabled(nativeDisabled)
+                nativeField.setBusy(nativeBusy)
+                disableNative.setAttribute(
+                    "aria-pressed",
+                    String(nativeDisabled)
+                )
+                disableNative.textContent = nativeDisabled
+                    ? "Enable field"
+                    : "Disable field"
+                busyNative.setAttribute("aria-pressed", String(nativeBusy))
+                busyNative.textContent = nativeBusy
+                    ? "End busy state"
+                    : "Show busy state"
+                status.textContent = nativeDisabled
+                    ? "Native field disabled."
+                    : nativeBusy
+                      ? "Native field is busy."
+                      : "Native field is ready."
+            }
+            disableNative.addEventListener("click", () => {
+                nativeDisabled = !nativeDisabled
+                updateNativeState()
+            })
+            busyNative.addEventListener("click", () => {
+                nativeBusy = !nativeBusy
+                updateNativeState()
+            })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                status.textContent = `${dark ? "Dark" : "Light"} theme enabled.`
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                status.textContent = `${narrow ? "Narrow" : "Wide"} layout enabled.`
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.fileInputDemo = {
+                nativeField,
+                hostField,
+                emptyField,
+                errorField,
+                disabledField,
+                busyField
+            }
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

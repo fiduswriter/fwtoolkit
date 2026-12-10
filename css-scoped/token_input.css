@@ -1,0 +1,166 @@
+.fw-token-input {
+    display: grid;
+    gap: var(--fw-space-2);
+    min-width: 0;
+    color: var(--fw-text-primary);
+}
+.fw-token-input-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.fw-token-input-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fw-space-1);
+    min-width: 0;
+    min-height: var(--fw-control-height-sm);
+    padding: var(--fw-space-1);
+    border: 1px solid var(--fw-border-control);
+    border-radius: var(--fw-radius-control);
+    background: var(--fw-surface);
+    box-shadow: var(--fw-focus-ring-inset);
+    transition:
+        border-color var(--fw-motion-fast) var(--fw-motion-ease),
+        box-shadow var(--fw-motion-fast) var(--fw-motion-ease),
+        background-color var(--fw-motion-fast) var(--fw-motion-ease);
+}
+.fw-token-input-control:focus-within {
+    border-color: var(--fw-brand);
+    background: var(--fw-surface-1);
+    box-shadow: var(--fw-focus-ring);
+}
+.fw-token-input-list {
+    display: flex;
+    flex: 1 1 10rem;
+    flex-wrap: wrap;
+    gap: var(--fw-space-1);
+    min-width: 0;
+}
+.fw-token-input-list:empty {
+    display: none;
+}
+.fw-token-input-token {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 2rem;
+    padding-left: var(--fw-space-3);
+    border: 1px solid var(--fw-border-subtle);
+    border-radius: var(--fw-radius-pill);
+    background: var(--fw-brand-tint);
+    color: var(--fw-text-primary);
+}
+.fw-token-input-token-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.fw-token-input-remove {
+    display: inline-grid;
+    flex: 0 0 2rem;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-left: var(--fw-space-1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--fw-radius-circle);
+    background: transparent;
+    color: var(--fw-text-secondary);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.fw-token-input-remove:hover:not(:disabled) {
+    background: var(--fw-surface-3);
+    color: var(--fw-text-primary);
+}
+.fw-token-input-remove:focus-visible {
+    outline: none;
+    box-shadow: var(--fw-focus-ring);
+}
+.fw-token-input-remove:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+.fw-token-input-input {
+    flex: 1 1 8rem;
+    width: 8rem;
+    min-width: 0;
+    height: 2rem;
+    min-height: 2rem;
+    margin: 0;
+    padding: 0 var(--fw-space-1);
+    border: 0;
+    border-radius: var(--fw-radius-sm);
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    color: var(--fw-text-primary);
+    font: inherit;
+    font-size: 0.9375rem;
+}
+.fw-token-input-input::placeholder {
+    color: var(--fw-text-muted);
+}
+.fw-token-input-hint,
+.fw-token-input-error {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+.fw-token-input-hint {
+    color: var(--fw-text-secondary);
+}
+.fw-token-input-error {
+    color: var(--fw-danger-text);
+}
+.fw-token-input-error[hidden],
+.fw-token-input-visually-hidden[hidden] {
+    display: none;
+}
+.fw-token-input-disabled .fw-token-input-control {
+    border-color: var(--fw-border-subtle);
+    background: var(--fw-surface-2);
+    cursor: not-allowed;
+}
+.fw-token-input-disabled .fw-token-input-input {
+    color: var(--fw-text-muted);
+    cursor: not-allowed;
+}
+.fw-token-input-busy .fw-token-input-control {
+    background: var(--fw-surface-2);
+}
+.fw-token-input-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 480px), (pointer: coarse) {
+    .fw-token-input-control {
+        padding: var(--fw-space-2);
+    }
+    .fw-token-input-input {
+        flex-basis: 100%;
+    }
+    .fw-token-input-remove {
+        flex-basis: var(--fw-hit-area);
+        width: var(--fw-hit-area);
+        height: var(--fw-hit-area);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fw-token-input-control {
+        transition: none;
+    }
+}

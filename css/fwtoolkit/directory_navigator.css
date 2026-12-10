@@ -1,0 +1,244 @@
+.fw-directory-navigator {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--fw-space-4, 16px);
+    border: 1px solid var(--fw-border-subtle);
+    border-radius: var(--fw-radius-lg);
+    background: var(--fw-surface);
+    color: var(--fw-text-primary);
+    font-family: var(--fw-font-sans);
+}
+
+.fw-directory-navigator:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: 2px;
+}
+
+.fw-directory-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fw-space-3, 12px);
+    min-width: 0;
+}
+
+.fw-directory-breadcrumbs {
+    min-width: 0;
+}
+
+.fw-directory-crumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fw-space-1, 4px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fw-directory-crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fw-space-1, 4px);
+    min-width: 0;
+}
+
+.fw-directory-separator {
+    color: var(--fw-text-tertiary);
+}
+
+.fw-directory-crumb-control {
+    box-sizing: border-box;
+    min-height: var(--fw-hit-area, 44px);
+    padding: var(--fw-space-1, 4px) var(--fw-space-2, 8px);
+    border: 0;
+    border-radius: var(--fw-radius-sm);
+    background: transparent;
+    color: var(--fw-accent);
+    font: inherit;
+    overflow-wrap: anywhere;
+}
+
+button.fw-directory-crumb-control {
+    cursor: pointer;
+}
+
+button.fw-directory-crumb-control:not(:disabled):hover {
+    background: var(--fw-surface-2);
+    color: var(--fw-accent-active);
+}
+
+.fw-directory-crumb-control[aria-current="page"] {
+    color: var(--fw-text-primary);
+    font-weight: var(--fw-font-weight-medium);
+}
+
+.fw-directory-crumb-control:focus-visible,
+.fw-directory-refresh:focus-visible,
+.fw-directory-entry-button:focus-visible,
+.fw-directory-error button:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: 2px;
+}
+
+.fw-directory-refresh {
+    width: var(--fw-hit-area, 44px);
+    min-width: var(--fw-hit-area, 44px);
+    height: var(--fw-hit-area, 44px);
+    min-height: var(--fw-hit-area, 44px);
+    padding: 0;
+    flex: 0 0 auto;
+}
+
+.fw-directory-status {
+    min-height: 24px;
+    margin: var(--fw-space-2, 8px) 0 var(--fw-space-3, 12px);
+    color: var(--fw-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.fw-directory-status[data-state="error"] {
+    color: var(--fw-danger-text);
+}
+
+.fw-directory-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fw-space-1, 4px);
+    max-height: 420px;
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.fw-directory-list:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: 2px;
+}
+
+.fw-directory-entry {
+    min-width: 0;
+}
+
+.fw-directory-entry-button {
+    display: flex;
+    align-items: center;
+    gap: var(--fw-space-3, 12px);
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--fw-hit-area, 44px);
+    padding: var(--fw-space-2, 8px) var(--fw-space-3, 12px);
+    border: 1px solid transparent;
+    border-radius: var(--fw-radius-md);
+    background: transparent;
+    color: var(--fw-text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.fw-directory-entry-button:not(:disabled):hover {
+    border-color: var(--fw-border-subtle);
+    background: var(--fw-surface-2);
+}
+
+.fw-directory-entry-button:disabled {
+    background: var(--fw-surface-2);
+    color: var(--fw-text-secondary);
+    cursor: not-allowed;
+}
+
+.fw-directory-entry-icon {
+    width: 20px;
+    flex: 0 0 20px;
+    color: var(--fw-text-secondary);
+    text-align: center;
+}
+
+.fw-directory-entry-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.fw-directory-entry-kind {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.fw-directory-loading,
+.fw-directory-empty,
+.fw-directory-error {
+    margin: 0;
+    padding: var(--fw-space-5, 24px);
+    border: 1px dashed var(--fw-border-strong);
+    border-radius: var(--fw-radius-md);
+    color: var(--fw-text-secondary);
+    text-align: center;
+}
+
+.fw-directory-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fw-space-3, 12px);
+}
+
+.fw-directory-spinner {
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    border: 2px solid var(--fw-border-subtle);
+    border-top-color: var(--fw-accent);
+    border-radius: var(--fw-radius-circle);
+    animation: fw-directory-navigator-spin 800ms linear infinite;
+}
+
+.fw-directory-error {
+    border-color: var(--fw-danger-text);
+    color: var(--fw-danger-text);
+}
+
+.fw-directory-error-message {
+    margin: 0 0 var(--fw-space-3, 12px);
+    overflow-wrap: anywhere;
+}
+
+.fw-directory-navigator [hidden] {
+    display: none !important;
+}
+
+@keyframes fw-directory-navigator-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fw-directory-spinner {
+        animation: none;
+    }
+}
+
+@media (width <= 480px) {
+    .fw-directory-header {
+        align-items: flex-start;
+    }
+
+    .fw-directory-crumb-control {
+        padding-right: var(--fw-space-1, 4px);
+        padding-left: var(--fw-space-1, 4px);
+    }
+}

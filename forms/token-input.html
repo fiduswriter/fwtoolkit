@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — TokenInput demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>TokenInput</h1>
+            <p>
+                Controlled string-ID tokens with host-created IDs, paste
+                splitting, duplicate and maximum-token validation, and native
+                keyboard interaction.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="normal-heading">
+                <h2 id="normal-heading">Controlled tokens</h2>
+                <p>
+                    Press Enter to add a token, paste a comma-separated list, or
+                    press Backspace in the empty input to remove the last token.
+                    The host supplies every ID.
+                </p>
+                <div id="normal-token-host"></div>
+                <div class="demo-actions">
+                    <button
+                        id="reset-tokens"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Reset tokens
+                    </button>
+                </div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="empty-heading">
+                <h2 id="empty-heading">Empty state</h2>
+                <div id="empty-token-host"></div>
+                <div class="demo-actions">
+                    <button
+                        id="add-sample-token"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Add sample token
+                    </button>
+                </div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="limit-heading">
+                <h2 id="limit-heading">Validation error</h2>
+                <p>
+                    This field already contains its maximum of two tokens. Try
+                    adding another token or paste a list to see the error.
+                </p>
+                <div id="limited-token-host"></div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="states-heading">
+                <h2 id="states-heading">Disabled and busy</h2>
+                <div id="disabled-token-host"></div>
+                <div id="busy-token-host"></div>
+            </section>
+
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready. Token values and IDs remain owned by the host.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {initDemoSettings} from "../demo-settings.js"
+            import {TokenInput} from "../dist/token_input.js"
+
+            const scoped = initDemoSettings()
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const components = []
+            let nextId = 0
+            const createToken = label => ({id: `demo-token-${++nextId}`, label})
+            const initialTokens = [
+                {id: "topic-collaboration", label: "Collaborative editing"},
+                {id: "topic-research", label: "Research & development"}
+            ]
+            let tokens = initialTokens.map(token => ({...token}))
+            let emptyTokens = []
+            let limitedTokens = [
+                {id: "limited-one", label: "One"},
+                {id: "limited-two", label: "Two"}
+            ]
+
+            const announceChange = (value, change) => {
+                const detail =
+                    change.type === "add"
+                        ? `Added ${change.added.map(token => token.label).join(", ")}.`
+                        : change.type === "remove"
+                          ? `Removed ${change.removed.label}.`
+                          : "Cleared all tokens."
+                status.textContent = `${detail} ${value.length} host-owned token(s) remain.`
+            }
+
+            const normal = new TokenInput({
+                dom: document.getElementById("normal-token-host"),
+                label: "Document topics",
+                placeholder: "Add a topic",
+                value: tokens,
+                createToken,
+                onChange: (value, change) => {
+                    tokens = value
+                    normal.setValue(value)
+                    announceChange(value, change)
+                }
+            })
+            components.push(normal)
+
+            const empty = new TokenInput({
+                dom: document.getElementById("empty-token-host"),
+                label: "Optional topics",
+                placeholder: "Paste one, two or three",
+                value: emptyTokens,
+                createToken,
+                onChange: value => {
+                    emptyTokens = value
+                    empty.setValue(value)
+                    status.textContent = `Empty example now has ${value.length} token(s).`
+                }
+            })
+            components.push(empty)
+
+            const limited = new TokenInput({
+                dom: document.getElementById("limited-token-host"),
+                label: "Two topics maximum",
+                value: limitedTokens,
+                maxTokens: 2,
+                createToken,
+                onChange: (value, change) => {
+                    limitedTokens = value
+                    limited.setValue(value)
+                    announceChange(value, change)
+                },
+                onError: error => {
+                    status.textContent = `${error.code}: ${error.message}`
+                }
+            })
+            components.push(limited)
+
+            const disabled = new TokenInput({
+                dom: document.getElementById("disabled-token-host"),
+                label: "Disabled topics",
+                value: [{id: "disabled-topic", label: "Read only"}],
+                disabled: true,
+                createToken
+            })
+            components.push(disabled)
+
+            const busy = new TokenInput({
+                dom: document.getElementById("busy-token-host"),
+                label: "Busy topics",
+                value: [{id: "busy-topic", label: "Saving"}],
+                busy: true,
+                createToken
+            })
+            components.push(busy)
+
+            document
+                .getElementById("reset-tokens")
+                .addEventListener("click", () => {
+                    tokens = initialTokens.map(token => ({...token}))
+                    normal.setValue(tokens)
+                    status.textContent =
+                        "Controlled tokens reset to their host value."
+                })
+            document
+                .getElementById("add-sample-token")
+                .addEventListener("click", () => {
+                    const token = createToken("Sample topic")
+                    emptyTokens = [...emptyTokens, token]
+                    empty.setValue(emptyTokens)
+                    status.textContent = `Host added ${token.label} with ID ${token.id}.`
+                })
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.initComponentChecks(checks)
+            window.addEventListener(
+                "pagehide",
+                () => components.forEach(component => component.destroy()),
+                {once: true}
+            )
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

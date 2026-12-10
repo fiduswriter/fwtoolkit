@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — ResourceField demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>ResourceField</h1>
+            <p>
+                A provider-neutral resource value with a host picker, safe
+                preview, validation, removal, cancellation and busy states.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="resource-heading">
+                <h2 id="resource-heading">External resource</h2>
+                <div id="resource-host"></div>
+                <div class="demo-actions">
+                    <button
+                        id="error-mode"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Make next pick fail
+                    </button>
+                    <button
+                        id="disable-field"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Disable field
+                    </button>
+                </div>
+            </section>
+
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {initDemoSettings} from "../demo-settings.js"
+            import {ResourceField} from "../dist/resource_field.js"
+
+            const scoped = initDemoSettings()
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const errorMode = document.getElementById("error-mode")
+            const disableField = document.getElementById("disable-field")
+            let failNext = false
+            let disabled = false
+            let count = 0
+            const field = new ResourceField({
+                dom: document.getElementById("resource-host"),
+                label: "Linked resource",
+                placeholder: "Choose a resource from the host application.",
+                onChoose: () =>
+                    new Promise((resolve, reject) => {
+                        window.setTimeout(() => {
+                            if (failNext) {
+                                failNext = false
+                                errorMode.setAttribute("aria-pressed", "false")
+                                errorMode.textContent = "Make next pick fail"
+                                reject(
+                                    new Error(
+                                        "The host picker could not load resources."
+                                    )
+                                )
+                            } else {
+                                count++
+                                resolve({
+                                    id: `resource-${count}`,
+                                    title: `Host resource ${count}`,
+                                    metadata:
+                                        "Selected by the host; no provider data stored here.",
+                                    url: "https://example.com/resources"
+                                })
+                            }
+                        }, 500)
+                    }),
+                onChange: value => {
+                    status.textContent = value
+                        ? `Selected ${value.title}.`
+                        : "Resource cleared."
+                }
+            })
+
+            errorMode.addEventListener("click", () => {
+                failNext = !failNext
+                errorMode.setAttribute("aria-pressed", String(failNext))
+                errorMode.textContent = failNext
+                    ? "Next pick will fail"
+                    : "Make next pick fail"
+            })
+            disableField.addEventListener("click", () => {
+                disabled = !disabled
+                field.setDisabled(disabled)
+                disableField.setAttribute("aria-pressed", String(disabled))
+                disableField.textContent = disabled
+                    ? "Enable field"
+                    : "Disable field"
+            })
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

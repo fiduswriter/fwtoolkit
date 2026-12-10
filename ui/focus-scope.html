@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — FocusScope demo template</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>FocusScope demo template</h1>
+            <p>
+                Use this page as the starting point for a component demo. It
+                includes theme, scoped-CSS and narrow-viewport checks, keyboard
+                operable examples, live status messages, and console/resource
+                monitoring.
+            </p>
+
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="scope-heading">
+                <h2 id="scope-heading">Modal and non-modal focus</h2>
+                <p>
+                    Open the modal example and use Tab, Shift-Tab and Escape.
+                    Controls added after opening are included in the tab order.
+                </p>
+                <div class="demo-actions">
+                    <button
+                        id="open-modal"
+                        class="fw-button fw-dark"
+                        type="button"
+                    >
+                        Open modal scope
+                    </button>
+                    <button
+                        id="open-inline"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Open non-modal scope
+                    </button>
+                </div>
+            </section>
+
+            <section
+                id="inline-scope"
+                class="demo-scope-card"
+                aria-labelledby="inline-heading"
+                hidden
+            >
+                <h2 id="inline-heading">Non-modal scope</h2>
+                <div class="fw-floating-field">
+                    <label for="inline-input">Example value</label>
+                    <input
+                        id="inline-input"
+                        type="text"
+                        placeholder=" "
+                        autocomplete="off"
+                    />
+                </div>
+                <div class="demo-actions">
+                    <button
+                        id="close-inline"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Close scope
+                    </button>
+                </div>
+            </section>
+
+            <h2>Demo status</h2>
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready for keyboard testing.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {FocusScope} from "../dist/focus.js"
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const inlineScopeElement = document.getElementById("inline-scope")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            let modalScope = null
+            let modalLayer = null
+            let inlineScope = null
+
+            const announce = message => {
+                status.textContent = message
+            }
+
+            const closeModal = () => {
+                if (!modalScope) {
+                    return
+                }
+                modalScope.deactivate()
+                modalLayer.remove()
+                modalScope = null
+                modalLayer = null
+                announce("Modal scope closed. Focus returned to its invoker.")
+            }
+
+            const openModal = () => {
+                if (modalScope) {
+                    return
+                }
+                inlineScope?.deactivate()
+                inlineScope = null
+                inlineScopeElement.hidden = true
+
+                modalLayer = document.createElement("div")
+                modalLayer.className = "demo-overlay-layer"
+                const backdrop = document.createElement("div")
+                backdrop.className = "fw-overlay"
+                backdrop.setAttribute("aria-hidden", "true")
+                const panel = document.createElement("div")
+                panel.className = "fw-dialog demo-scope-dialog"
+                panel.setAttribute("role", "dialog")
+                panel.setAttribute("aria-modal", "true")
+                panel.setAttribute("aria-labelledby", "modal-heading")
+                panel.tabIndex = -1
+
+                const heading = document.createElement("h2")
+                heading.id = "modal-heading"
+                heading.textContent = "Modal focus scope"
+                const description = document.createElement("p")
+                description.textContent =
+                    "Background controls are inert while this scope is active."
+                const field = document.createElement("div")
+                field.className = "fw-floating-field"
+                const label = document.createElement("label")
+                label.htmlFor = "modal-input"
+                label.textContent = "Example value"
+                const input = document.createElement("input")
+                input.id = "modal-input"
+                input.type = "text"
+                input.placeholder = " "
+                input.autocomplete = "off"
+                field.append(label, input)
+
+                const actions = document.createElement("div")
+                actions.className = "demo-actions"
+                const add = document.createElement("button")
+                add.type = "button"
+                add.className = "fw-button fw-light"
+                add.textContent = "Add a control"
+                const close = document.createElement("button")
+                close.type = "button"
+                close.className = "fw-button fw-dark"
+                close.textContent = "Close"
+                let addedControls = 0
+                add.addEventListener("click", () => {
+                    const added = document.createElement("button")
+                    added.type = "button"
+                    added.className = "fw-button fw-light"
+                    added.textContent = `Added control ${++addedControls}`
+                    added.addEventListener("click", () => {
+                        announce(`${added.textContent} activated by keyboard.`)
+                    })
+                    actions.insertBefore(added, close)
+                    announce("Control added to the modal tab order.")
+                })
+                close.addEventListener("click", closeModal)
+                panel.addEventListener("keydown", event => {
+                    if (event.key === "Escape") {
+                        event.preventDefault()
+                        event.stopPropagation()
+                        closeModal()
+                    }
+                })
+                backdrop.addEventListener("click", closeModal)
+                actions.append(add, close)
+                panel.append(heading, description, field, actions)
+                modalLayer.append(backdrop, panel)
+                document.getElementById("app-root").appendChild(modalLayer)
+
+                modalScope = new FocusScope({
+                    element: panel,
+                    modal: true,
+                    initialFocus: "#modal-input"
+                })
+                modalScope.activate()
+                announce("Modal scope opened. Tab stays inside the dialog.")
+            }
+
+            const openInline = () => {
+                if (inlineScope) {
+                    return
+                }
+                closeModal()
+                inlineScopeElement.hidden = false
+                inlineScope = new FocusScope({
+                    element: inlineScopeElement,
+                    initialFocus: "#inline-input"
+                })
+                inlineScope.activate()
+                announce("Non-modal scope opened. Focus may move elsewhere.")
+            }
+
+            document
+                .getElementById("open-modal")
+                .addEventListener("click", openModal)
+            document
+                .getElementById("open-inline")
+                .addEventListener("click", openInline)
+            document
+                .getElementById("close-inline")
+                .addEventListener("click", () => {
+                    inlineScope?.deactivate()
+                    inlineScope = null
+                    inlineScopeElement.hidden = true
+                    announce("Non-modal scope closed. Focus restored.")
+                })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                announce(`${dark ? "Dark" : "Light"} theme enabled.`)
+            })
+
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                announce(`${narrow ? "Narrow" : "Wide"} layout enabled.`)
+            })
+
+            const scoped = new URLSearchParams(location.search).has("scoped")
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

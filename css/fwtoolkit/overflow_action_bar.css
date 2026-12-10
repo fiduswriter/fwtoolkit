@@ -1,0 +1,28 @@
+.fw-overflow-action-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--fw-space-2);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.fw-overflow-action-bar .fw-action-toolbar {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.fw-overflow-action-bar__trigger {
+    flex: 0 0 auto;
+    width: var(--fw-hit-area);
+    padding: 0;
+    border-color: var(--fw-border-subtle);
+    background: var(--fw-surface);
+}
+
+.fw-overflow-action-bar__trigger[hidden] {
+    display: none;
+}

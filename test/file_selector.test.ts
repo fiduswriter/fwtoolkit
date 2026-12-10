@@ -123,6 +123,11 @@ describe("FileSelector column browser", () => {
             new KeyboardEvent("keydown", {key: "ArrowRight", bubbles: true})
         )
         expect(selector.currentPath).toBe("/folder1/")
+        // The Right arrow takes the user one level deeper: focus moves into
+        // the opened folder's column.
+        expect(document.activeElement?.getAttribute("data-path")).toBe(
+            "/folder1/sub/"
+        )
         const fileRow = rowFor(dom, "/folder1/a.txt")
         fileRow.focus()
         ;(document.activeElement as HTMLElement).dispatchEvent(
@@ -137,6 +142,25 @@ describe("FileSelector column browser", () => {
         )
         expect(document.activeElement?.getAttribute("data-path")).toBe(
             "/folder1/"
+        )
+    })
+
+    test("keyboard: Right on an already open folder steps into its column", () => {
+        const {dom} = makeSelector({showFiles: true})
+        const folderRow = rowFor(dom, "/folder1/")
+        folderRow.focus()
+        folderRow.dispatchEvent(
+            new KeyboardEvent("keydown", {key: "ArrowRight", bubbles: true})
+        )
+        expect(document.activeElement?.getAttribute("data-path")).toBe(
+            "/folder1/sub/"
+        )
+        // sub contains only files, so stepping deeper lands on the first file.
+        ;(document.activeElement as HTMLElement).dispatchEvent(
+            new KeyboardEvent("keydown", {key: "ArrowRight", bubbles: true})
+        )
+        expect(document.activeElement?.getAttribute("data-path")).toBe(
+            "/folder1/sub/b.txt"
         )
     })
 

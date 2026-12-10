@@ -75,6 +75,8 @@ export class FileSelector {
     /** Path of the deepest opened folder ("/" for the root). */
     currentPath: string
     columns: ColumnState[]
+    /** Folder whose child column should receive the roving focus on render. */
+    private focusFolder: FileSelectorFolder | null = null
     typeAhead: string
     typeAheadTimer: ReturnType<typeof setTimeout> | null
     bound: boolean
@@ -314,7 +316,18 @@ export class FileSelector {
         const previousType = wasFocused ? previousActive!.dataset.type : null
 
         this.buildColumns()
-        if (wasFocused) {
+        if (this.focusFolder) {
+            const target = this.columns.find(
+                state => state.folder === this.focusFolder
+            )
+            if (target) {
+                this.columns.forEach(state => {
+                    state.focusActive = state === target
+                })
+            }
+            this.focusFolder = null
+        }
+        if (wasFocused && !this.columns.some(column => column.focusActive)) {
             // Keep the roving focus with the row that had it, when it still
             // exists after the rebuild.
             this.columns.forEach(column => {
@@ -505,13 +518,17 @@ export class FileSelector {
         }
     }
 
-    openFolder(folder: FileSelectorFolder): void {
+    openFolder(folder: FileSelectorFolder, focusChild = false): void {
         folder.open = true
         this.currentPath = folder.path
         const column = this.columnContaining(folder)
         if (column) {
             column.active = folder
         }
+        // The child column only comes into being in the next buildColumns(),
+        // so remember to move the roving focus there once it exists: the
+        // Right arrow visibly takes the user one level deeper.
+        this.focusFolder = focusChild ? folder : null
         this.render()
     }
 
@@ -648,7 +665,20 @@ export class FileSelector {
             case "ArrowRight":
                 event.preventDefault()
                 if (entry.type === "folder") {
-                    this.openFolder(entry)
+                    if (entry.open) {
+                        // Already open: step into the child column.
+                        const childColumn = this.columns.find(
+                            state => state.folder === entry
+                        )
+                        if (childColumn) {
+                            this.columns.forEach(state => {
+                                state.focusActive = state === childColumn
+                            })
+                            this.render()
+                        }
+                    } else {
+                        this.openFolder(entry, true)
+                    }
                 }
                 break
             case "ArrowLeft":

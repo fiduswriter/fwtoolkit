@@ -152,15 +152,18 @@
     color: var(--fw-text-on-brand);
 }
 
-/* Brand green: FILL only. Dark text keeps contrast at ~6.8:1. */
+/* Brand green: FILL with white text, per the design-5 screens (the toolbar
+   block-style pill, "Add author", confirm buttons). Note this is below the
+   AA text-contrast bar for small text; the green fill is used with short,
+   large-ish labels only. */
 .fw-button.fw-green {
-    color: var(--fw-text-on-brand);
+    color: var(--fw-text-inverse);
     border-color: transparent;
     background-color: var(--fw-brand);
 }
 .fw-button.fw-green:not(.fw-disabled):hover {
     background-color: var(--fw-brand-hover);
-    color: var(--fw-text-on-brand);
+    color: var(--fw-text-inverse);
 }
 .fw-button.fw-green:not(.fw-disabled):active {
     background-color: var(--fw-brand-active);

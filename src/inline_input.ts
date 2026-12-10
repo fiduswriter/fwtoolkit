@@ -32,6 +32,13 @@ export class InlineInput {
         this.nodeType = options.nodeType
         this.placeHolder = options.placeholder
 
+        // The inline formatting toolbar (.inline-tools) is absolutely
+        // positioned below the input and anchors to this element; make sure
+        // it is a positioning context.
+        if (getComputedStyle(dom).position === "static") {
+            dom.style.position = "relative"
+        }
+
         const doc = options.schema.nodeFromJSON({
             type: "doc",
             content: [

@@ -1,7 +1,12 @@
-/* Inline formatting toolbar shown under a focused inline input. It sits in
-   the normal flow so it pushes following content down instead of floating
-   over the next form row and intercepting its clicks. */
+/* Inline formatting toolbar shown under a focused inline input. It floats
+   absolutely below the input (anchored to the InlineInput mount element,
+   which gets position:relative) so it overlays the following form rows
+   instead of pushing them down. */
 .inline-tools {
+    position: absolute;
+    z-index: 30;
+    top: 100%;
+    left: 0;
     margin-top: 4px;
     display: none;
     align-items: center;

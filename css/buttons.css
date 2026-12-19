@@ -138,7 +138,9 @@
 }
 
 .fw-button.fw-light {
-    border-color: var(--fw-border-subtle);
+    /* A visible outline: on white dialog surfaces the subtle border made
+       these pills read as plain text. */
+    border-color: var(--fw-border);
     background-color: var(--fw-surface);
     color: var(--fw-text-primary);
 }

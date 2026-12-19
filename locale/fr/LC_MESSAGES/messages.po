@@ -4,9 +4,53 @@
 #
 msgid ""
 msgstr ""
-"Language: fr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "%s (%s)"
+msgstr ""
+
+msgid "%s %s selected"
+msgstr ""
+
+msgid "%s entries."
+msgstr ""
+
+msgid "%s item selected"
+msgstr ""
+
+msgid "%s items selected"
+msgstr ""
+
+msgid "%s moved to position %s of %s."
+msgstr ""
+
+msgid "%s options available."
+msgstr ""
+
+msgid "%s removed. %s items remain."
+msgstr ""
+
+msgid "%s rows by %s columns"
+msgstr ""
+
+msgid "%s rows by 1 column"
+msgstr ""
+
+msgid "%s tokens selected."
+msgstr ""
+
+msgid "1 row by %s columns"
+msgstr ""
+
+msgid "1 row by 1 column"
+msgstr ""
+
+msgid "1 token selected."
+msgstr ""
+
+msgid "A maximum of %s tokens is allowed."
+msgstr ""
 
 msgid "Account password"
 msgstr "Mot de passe du compte"
@@ -14,8 +58,53 @@ msgstr "Mot de passe du compte"
 msgid "Action completed"
 msgstr "Action terminée"
 
+msgid "Actions"
+msgstr ""
+
 msgid "Add"
 msgstr "Ajouter"
+
+msgid "Add a token"
+msgstr ""
+
+msgid "Add attachments"
+msgstr ""
+
+msgid "Add item"
+msgstr ""
+
+msgid "All categories"
+msgstr "Toutes les catégories\""
+
+msgid "Alternative text"
+msgstr ""
+
+msgid "Application menu"
+msgstr ""
+
+msgid "Are you sure you want to continue?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected item?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected items?"
+msgstr ""
+
+msgid "ascending"
+msgstr ""
+
+msgid "Attachments"
+msgstr ""
+
+msgid "Available items"
+msgstr ""
+
+msgid "Avatar"
+msgstr ""
+
+msgid "Back"
+msgstr ""
 
 msgid "Cancel"
 msgstr "Annuler"
@@ -32,20 +121,44 @@ msgstr "Changer la phrase secrète"
 msgid "Change Password"
 msgstr "Changer le mot de passe"
 
-msgid ""
-"Change the document password. After changing, you must share the new "
-"password with all collaborators."
-msgstr ""
-"Changez le mot de passe du document. Après modification, vous devez partager"
-" le nouveau mot de passe avec tous les collaborateurs."
+msgid "Change the document password. After changing, you must share the new password with all collaborators."
+msgstr "Changez le mot de passe du document. Après modification, vous devez partager le nouveau mot de passe avec tous les collaborateurs."
 
 msgid "Changing encryption keys requires confirming your account password."
+msgstr "La modification des clés de cryptage nécessite la confirmation du mot de passe de votre compte."
+
+msgid "Children loaded."
 msgstr ""
-"La modification des clés de cryptage nécessite la confirmation du mot de "
-"passe de votre compte."
+
+msgid "Choose"
+msgstr ""
+
+msgid "Choose an action"
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "Choose image"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Clear selection"
+msgstr ""
 
 msgid "Close"
 msgstr "Fermer"
+
+msgid "Collapse %s"
+msgstr ""
+
+msgid "Confirm action"
+msgstr ""
+
+msgid "Confirm deletion"
+msgstr "Confirmer la suppression"
 
 msgid "Confirm new passphrase"
 msgstr "Confirmer la nouvelle phrase secrète"
@@ -59,6 +172,9 @@ msgstr "Confirmer la phrase secrète"
 msgid "Confirm password"
 msgstr "Confirmez le mot de passe"
 
+msgid "Continue"
+msgstr ""
+
 msgid "Copied!"
 msgstr "Copié!"
 
@@ -67,6 +183,12 @@ msgstr "Copier"
 
 msgid "Copy it now — it will not be shown again."
 msgstr "Copiez-le maintenant – il ne sera plus affiché."
+
+msgid "Could not load children."
+msgstr ""
+
+msgid "Could not resend the code."
+msgstr ""
 
 msgid "Create Encrypted Document"
 msgstr "Créer un document crypté"
@@ -83,36 +205,86 @@ msgstr "Mot de passe actuel"
 msgid "Decrypt"
 msgstr "Décrypter"
 
+msgid "Delete permanently"
+msgstr ""
+
+msgid "descending"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "Directory entries"
+msgstr ""
+
+msgid "Directory navigation is disabled."
+msgstr ""
+
+msgid "Directory path"
+msgstr ""
+
 msgid "Disconnected. Attempting to reconnect..."
 msgstr "Débranché. Tentative de reconnexion..."
 
 msgid "Dismiss"
 msgstr "Rejeter"
 
+msgid "Drag to reorder"
+msgstr ""
+
+msgid "Drag to reorder, use the move up and move down buttons, or press Alt plus Arrow Up or Arrow Down on an item."
+msgstr ""
+
+msgid "Duplicate item: %s"
+msgstr ""
+
+msgid "Duplicate token ignored: %s"
+msgstr ""
+
+msgid "Edit"
+msgstr "Éditer\""
+
+msgid "Edit list"
+msgstr ""
+
+msgid "Enabled"
+msgstr "Activé\""
+
 msgid "Encrypted Document"
 msgstr "Document crypté"
 
-msgid ""
-"Enter your current passphrase and a new passphrase to change your encryption"
-" password."
+msgid "Enter the %s-digit code."
 msgstr ""
-"Entrez votre phrase secrète actuelle et une nouvelle phrase secrète pour "
-"modifier votre mot de passe de cryptage."
+
+msgid "Enter value"
+msgstr ""
+
+msgid "Enter your current passphrase and a new passphrase to change your encryption password."
+msgstr "Entrez votre phrase secrète actuelle et une nouvelle phrase secrète pour modifier votre mot de passe de cryptage."
 
 msgid "Enter your personal encryption passphrase to unlock your documents."
-msgstr ""
-"Entrez votre phrase secrète de cryptage personnelle pour déverrouiller vos "
-"documents."
+msgstr "Entrez votre phrase secrète de cryptage personnelle pour déverrouiller vos documents."
 
-msgid ""
-"Enter your recovery key and a new passphrase to regain access to your "
-"encrypted documents."
+msgid "Enter your recovery key and a new passphrase to regain access to your encrypted documents."
+msgstr "Entrez votre clé de récupération et une nouvelle phrase secrète pour retrouver l'accès à vos documents cryptés."
+
+msgid "Expand %s"
 msgstr ""
-"Entrez votre clé de récupération et une nouvelle phrase secrète pour "
-"retrouver l'accès à vos documents cryptés."
 
 msgid "Fair"
 msgstr "Équitable"
+
+msgid "File"
+msgstr "Fichier\""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Folders and files"
+msgstr ""
+
+msgid "Grid size"
+msgstr ""
 
 msgid "Help"
 msgstr "Aide"
@@ -126,8 +298,20 @@ msgstr "Masquer le mot de passe"
 msgid "I have saved it"
 msgstr "je l'ai sauvegardé"
 
+msgid "Image"
+msgstr "Image\""
+
+msgid "Image could not be loaded"
+msgstr ""
+
+msgid "Image unavailable"
+msgstr ""
+
 msgid "Important:"
 msgstr "Important:"
+
+msgid "In progress"
+msgstr ""
 
 msgid "Insert folder name"
 msgstr "Insérer le nom du dossier"
@@ -135,8 +319,62 @@ msgstr "Insérer le nom du dossier"
 msgid "Insert path"
 msgstr "Insérer un chemin"
 
+msgid "item"
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Item %s"
+msgstr ""
+
+msgid "Item name cannot be empty."
+msgstr ""
+
+msgid "items"
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "Loading"
+msgstr ""
+
+msgid "Loading children…"
+msgstr ""
+
+msgid "Loading directory…"
+msgstr ""
+
+msgid "Loading media…"
+msgstr ""
+
+msgid "Loading options…"
+msgstr ""
+
+msgid "Loading…"
+msgstr "Chargement…\""
+
+msgid "Media"
+msgstr ""
+
+msgid "More actions"
+msgstr ""
+
+msgid "More actions (%s hidden)"
+msgstr ""
+
 msgid "More information"
 msgstr "Plus d'informations"
+
+msgid "Move %s down"
+msgstr ""
+
+msgid "Move %s up"
+msgstr ""
+
+msgid "Navigation"
+msgstr ""
 
 msgid "New folder"
 msgstr "Nouveau dossier"
@@ -150,14 +388,68 @@ msgstr "Nouveau mot de passe"
 msgid "New password must be different from the current password."
 msgstr "Le nouveau mot de passe doit être différent du mot de passe actuel."
 
+msgid "No actions available"
+msgstr ""
+
+msgid "No attachments"
+msgstr ""
+
 msgid "No entries found"
 msgstr "Aucune entrée trouvée"
+
+msgid "No file selected"
+msgstr ""
+
+msgid "No image"
+msgstr ""
+
+msgid "No image selected"
+msgstr ""
+
+msgid "No items"
+msgstr ""
+
+msgid "No items to order."
+msgstr ""
+
+msgid "No items yet."
+msgstr ""
+
+msgid "No media items."
+msgstr ""
+
+msgid "No options found."
+msgstr ""
+
+msgid "No resource selected"
+msgstr ""
 
 msgid "No results match your search query"
 msgstr "Aucun résultat ne correspond à votre requête de recherche"
 
+msgid "Off"
+msgstr ""
+
 msgid "OK"
 msgstr "OK"
+
+msgid "On"
+msgstr ""
+
+msgid "One-time code"
+msgstr ""
+
+msgid "Opening %s…"
+msgstr ""
+
+msgid "Options could not be loaded."
+msgstr ""
+
+msgid "Options could not be loaded. Retry is available."
+msgstr ""
+
+msgid "Order updated"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "Phrase secrète"
@@ -180,6 +472,18 @@ msgstr "Les mots de passe ne correspondent pas."
 msgid "Path"
 msgstr "Chemin"
 
+msgid "Permission"
+msgstr ""
+
+msgid "Please correct the following errors:"
+msgstr ""
+
+msgid "Please enter a valid item name."
+msgstr ""
+
+msgid "Please enter a valid value."
+msgstr ""
+
 msgid "Please enter the current password."
 msgstr "Veuillez saisir le mot de passe actuel."
 
@@ -198,6 +502,15 @@ msgstr "Veuillez saisir votre phrase secrète."
 msgid "Please enter your recovery key."
 msgstr "Veuillez entrer votre clé de récupération."
 
+msgid "Please select a valid file."
+msgstr ""
+
+msgid "Please wait…"
+msgstr ""
+
+msgid "Press Enter to add a token. Paste a list to add several."
+msgstr ""
+
 msgid "Recover"
 msgstr "Récupérer"
 
@@ -208,9 +521,7 @@ msgid "Recover with key"
 msgstr "Récupérer avec la clé"
 
 msgid "Recovering encryption keys requires confirming your account password."
-msgstr ""
-"La récupération des clés de cryptage nécessite la confirmation du mot de "
-"passe de votre compte."
+msgstr "La récupération des clés de cryptage nécessite la confirmation du mot de passe de votre compte."
 
 msgid "Recovery key"
 msgstr "Clé de récupération"
@@ -218,8 +529,59 @@ msgstr "Clé de récupération"
 msgid "Recovery Key"
 msgstr "Clé de récupération"
 
+msgid "Refresh"
+msgstr ""
+
+msgid "Refreshing directory…"
+msgstr ""
+
+msgid "Remote option"
+msgstr ""
+
 msgid "Remove"
 msgstr "Retirer"
+
+msgid "Remove %s"
+msgstr ""
+
+msgid "Removed"
+msgstr "Retiré\""
+
+msgid "Rename item %s"
+msgstr ""
+
+msgid "Resend code"
+msgstr ""
+
+msgid "Resend in %s seconds"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Resource"
+msgstr ""
+
+msgid "Retry"
+msgstr "Réessayer\""
+
+msgid "Root"
+msgstr ""
+
+msgid "Save"
+msgstr "Enregistrer\""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Saving..."
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search options"
+msgstr ""
 
 msgid "Search within table"
 msgstr "Rechercher dans le tableau"
@@ -227,24 +589,26 @@ msgstr "Rechercher dans le tableau"
 msgid "Search..."
 msgstr "Chercher..."
 
-msgid ""
-"Set a password to encrypt this document. You will need this password to open"
-" the document in the future."
+msgid "Selected"
 msgstr ""
-"Définissez un mot de passe pour crypter ce document. Vous aurez besoin de ce"
-" mot de passe pour ouvrir le document à l'avenir."
+
+msgid "Selected files"
+msgstr ""
+
+msgid "Selected items"
+msgstr ""
+
+msgid "Selected: %s"
+msgstr ""
+
+msgid "Set a password to encrypt this document. You will need this password to open the document in the future."
+msgstr "Définissez un mot de passe pour crypter ce document. Vous aurez besoin de ce mot de passe pour ouvrir le document à l'avenir."
 
 msgid "Set Document Password"
 msgstr "Définir le mot de passe du document"
 
-msgid ""
-"Set up a personal encryption passphrase. This passphrase will unlock all "
-"your encrypted documents — you will not need separate passwords for each "
-"document."
-msgstr ""
-"Configurez une phrase secrète de cryptage personnelle. Cette phrase secrète "
-"déverrouillera tous vos documents cryptés — vous n'aurez pas besoin de mots "
-"de passe distincts pour chaque document."
+msgid "Set up a personal encryption passphrase. This passphrase will unlock all your encrypted documents — you will not need separate passwords for each document."
+msgstr "Configurez une phrase secrète de cryptage personnelle. Cette phrase secrète déverrouillera tous vos documents cryptés — vous n'aurez pas besoin de mots de passe distincts pour chaque document."
 
 msgid "Set Up Encryption"
 msgstr "Configurer le cryptage"
@@ -252,21 +616,26 @@ msgstr "Configurer le cryptage"
 msgid "Set Up Personal Encryption"
 msgstr "Configurer le cryptage personnel"
 
+msgid "Settings"
+msgstr ""
+
+msgid "Settings could not be saved."
+msgstr ""
+
 msgid "Show passphrase"
 msgstr "Afficher la phrase secrète"
 
 msgid "Show password"
 msgstr "Afficher le mot de passe"
 
-msgid ""
-"Store it somewhere safe (e.g., a password manager, printed copy). If you "
-"forget your passphrase, this is the ONLY way to recover your encrypted "
-"documents. We cannot recover it for you."
+msgid "Sortable list"
 msgstr ""
-"Conservez-le dans un endroit sûr (par exemple, un gestionnaire de mots de "
-"passe, une copie imprimée). Si vous oubliez votre phrase secrète, c'est le "
-"SEUL moyen de récupérer vos documents cryptés. Nous ne pouvons pas le "
-"récupérer pour vous."
+
+msgid "Sorting"
+msgstr ""
+
+msgid "Store it somewhere safe (e.g., a password manager, printed copy). If you forget your passphrase, this is the ONLY way to recover your encrypted documents. We cannot recover it for you."
+msgstr "Conservez-le dans un endroit sûr (par exemple, un gestionnaire de mots de passe, une copie imprimée). Si vous oubliez votre phrase secrète, c'est le SEUL moyen de récupérer vos documents cryptés. Nous ne pouvons pas le récupérer pour vous."
 
 msgid "Strong"
 msgstr "Fort"
@@ -277,24 +646,74 @@ msgstr "Soumettre"
 msgid "System message"
 msgstr "Message système"
 
-msgid ""
-"This document is end-to-end encrypted. Enter the password to decrypt it."
+msgid "The changes could not be saved. Please try again."
 msgstr ""
-"Ce document est crypté de bout en bout. Entrez le mot de passe pour le "
-"déchiffrer."
+
+msgid "The code could not be verified."
+msgstr ""
+
+msgid "The directory could not be loaded."
+msgstr ""
+
+msgid "The directory request failed. Please try again."
+msgstr ""
+
+msgid "The file picker could not be opened."
+msgstr ""
+
+msgid "The form could not be read. Please try again."
+msgstr ""
+
+msgid "The operation was cancelled."
+msgstr ""
+
+msgid "The selected files could not be validated."
+msgstr ""
+
+msgid "The token could not be created."
+msgstr ""
+
+msgid "This action cannot be undone."
+msgstr ""
+
+msgid "This directory is empty."
+msgstr ""
+
+msgid "This document is end-to-end encrypted. Enter the password to decrypt it."
+msgstr "Ce document est crypté de bout en bout. Entrez le mot de passe pour le déchiffrer."
+
+msgid "This field could not be validated."
+msgstr ""
+
+msgid "This field is required."
+msgstr "Ce champ est requis.\""
 
 msgid "This is your recovery key."
 msgstr "Ceci est votre clé de récupération."
 
-msgid ""
-"This passphrase is separate from your login password. If you lose it, your "
-"encrypted documents cannot be recovered."
+msgid "This passphrase is separate from your login password. If you lose it, your encrypted documents cannot be recovered."
+msgstr "Cette phrase secrète est distincte de votre mot de passe de connexion. Si vous le perdez, vos documents cryptés ne pourront pas être récupérés."
+
+msgid "Tokens"
 msgstr ""
-"Cette phrase secrète est distincte de votre mot de passe de connexion. Si "
-"vous le perdez, vos documents cryptés ne pourront pas être récupérés."
+
+msgid "Tree"
+msgstr ""
+
+msgid "Type at least %s characters to search."
+msgstr ""
 
 msgid "Type to search"
 msgstr "Tapez pour rechercher"
+
+msgid "Type to search for options."
+msgstr ""
+
+msgid "Unable to load image"
+msgstr ""
+
+msgid "Unable to load resource"
+msgstr ""
 
 msgid "Unlock"
 msgstr "Ouvrir"
@@ -305,14 +724,24 @@ msgstr "Déverrouiller le cryptage"
 msgid "Untitled"
 msgstr "Sans Titre"
 
+msgid "Use no more than %s characters."
+msgstr ""
+
+msgid "Value"
+msgstr "Valeur\""
+
 msgid "Very strong"
 msgstr "Très fort"
 
 msgid "Very weak"
 msgstr "Très faible"
 
+msgid "Waiting for the element was cancelled."
+msgstr ""
+
 msgid "Warning! Some data is unsaved"
 msgstr "Attention! Certaines données ne sont pas enregistrées"
 
 msgid "Weak"
 msgstr "Faible"
+

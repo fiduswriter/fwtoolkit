@@ -4,9 +4,53 @@
 #
 msgid ""
 msgstr ""
-"Language: cs\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "%s (%s)"
+msgstr ""
+
+msgid "%s %s selected"
+msgstr ""
+
+msgid "%s entries."
+msgstr ""
+
+msgid "%s item selected"
+msgstr ""
+
+msgid "%s items selected"
+msgstr ""
+
+msgid "%s moved to position %s of %s."
+msgstr ""
+
+msgid "%s options available."
+msgstr ""
+
+msgid "%s removed. %s items remain."
+msgstr ""
+
+msgid "%s rows by %s columns"
+msgstr ""
+
+msgid "%s rows by 1 column"
+msgstr ""
+
+msgid "%s tokens selected."
+msgstr ""
+
+msgid "1 row by %s columns"
+msgstr ""
+
+msgid "1 row by 1 column"
+msgstr ""
+
+msgid "1 token selected."
+msgstr ""
+
+msgid "A maximum of %s tokens is allowed."
+msgstr ""
 
 msgid "Account password"
 msgstr "Heslo účtu"
@@ -14,8 +58,53 @@ msgstr "Heslo účtu"
 msgid "Action completed"
 msgstr "Akce dokončena"
 
+msgid "Actions"
+msgstr ""
+
 msgid "Add"
 msgstr "Přidat"
+
+msgid "Add a token"
+msgstr ""
+
+msgid "Add attachments"
+msgstr ""
+
+msgid "Add item"
+msgstr ""
+
+msgid "All categories"
+msgstr "Všechny kategorie\""
+
+msgid "Alternative text"
+msgstr ""
+
+msgid "Application menu"
+msgstr ""
+
+msgid "Are you sure you want to continue?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected item?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected items?"
+msgstr ""
+
+msgid "ascending"
+msgstr ""
+
+msgid "Attachments"
+msgstr ""
+
+msgid "Available items"
+msgstr ""
+
+msgid "Avatar"
+msgstr ""
+
+msgid "Back"
+msgstr ""
 
 msgid "Cancel"
 msgstr "Zrušit"
@@ -32,18 +121,44 @@ msgstr "Změnit přístupovou frázi"
 msgid "Change Password"
 msgstr "Změnit heslo"
 
-msgid ""
-"Change the document password. After changing, you must share the new "
-"password with all collaborators."
-msgstr ""
-"Změňte heslo dokumentu. Po změně musíte nové heslo sdílet se všemi "
-"spolupracovníky."
+msgid "Change the document password. After changing, you must share the new password with all collaborators."
+msgstr "Změňte heslo dokumentu. Po změně musíte nové heslo sdílet se všemi spolupracovníky."
 
 msgid "Changing encryption keys requires confirming your account password."
 msgstr "Změna šifrovacích klíčů vyžaduje potvrzení hesla k účtu."
 
+msgid "Children loaded."
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Choose an action"
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "Choose image"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Clear selection"
+msgstr ""
+
 msgid "Close"
 msgstr "Zavřít"
+
+msgid "Collapse %s"
+msgstr ""
+
+msgid "Confirm action"
+msgstr ""
+
+msgid "Confirm deletion"
+msgstr "Potvrdit smazání"
 
 msgid "Confirm new passphrase"
 msgstr "Potvrďte novou přístupovou frázi"
@@ -57,6 +172,9 @@ msgstr "Potvrďte přístupovou frázi"
 msgid "Confirm password"
 msgstr "Potvrďte heslo"
 
+msgid "Continue"
+msgstr ""
+
 msgid "Copied!"
 msgstr "Zkopírováno!"
 
@@ -65,6 +183,12 @@ msgstr "Kopie"
 
 msgid "Copy it now — it will not be shown again."
 msgstr "Zkopírujte jej nyní – již se nebude zobrazovat."
+
+msgid "Could not load children."
+msgstr ""
+
+msgid "Could not resend the code."
+msgstr ""
 
 msgid "Create Encrypted Document"
 msgstr "Vytvořte šifrovaný dokument"
@@ -81,35 +205,86 @@ msgstr "Aktuální heslo"
 msgid "Decrypt"
 msgstr "Dešifrovat"
 
+msgid "Delete permanently"
+msgstr ""
+
+msgid "descending"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "Directory entries"
+msgstr ""
+
+msgid "Directory navigation is disabled."
+msgstr ""
+
+msgid "Directory path"
+msgstr ""
+
 msgid "Disconnected. Attempting to reconnect..."
 msgstr "Odpojeno. Pokus o opětovné připojení..."
 
 msgid "Dismiss"
 msgstr "Propustit"
 
+msgid "Drag to reorder"
+msgstr ""
+
+msgid "Drag to reorder, use the move up and move down buttons, or press Alt plus Arrow Up or Arrow Down on an item."
+msgstr ""
+
+msgid "Duplicate item: %s"
+msgstr ""
+
+msgid "Duplicate token ignored: %s"
+msgstr ""
+
+msgid "Edit"
+msgstr "Upravit\""
+
+msgid "Edit list"
+msgstr ""
+
+msgid "Enabled"
+msgstr "Povoleno\""
+
 msgid "Encrypted Document"
 msgstr "Šifrovaný dokument"
 
-msgid ""
-"Enter your current passphrase and a new passphrase to change your encryption"
-" password."
+msgid "Enter the %s-digit code."
 msgstr ""
-"Zadejte své aktuální přístupové heslo a nové heslo pro změnu šifrovacího "
-"hesla."
+
+msgid "Enter value"
+msgstr ""
+
+msgid "Enter your current passphrase and a new passphrase to change your encryption password."
+msgstr "Zadejte své aktuální přístupové heslo a nové heslo pro změnu šifrovacího hesla."
 
 msgid "Enter your personal encryption passphrase to unlock your documents."
-msgstr ""
-"Chcete-li odemknout své dokumenty, zadejte své osobní šifrovací heslo."
+msgstr "Chcete-li odemknout své dokumenty, zadejte své osobní šifrovací heslo."
 
-msgid ""
-"Enter your recovery key and a new passphrase to regain access to your "
-"encrypted documents."
+msgid "Enter your recovery key and a new passphrase to regain access to your encrypted documents."
+msgstr "Zadejte svůj obnovovací klíč a novou přístupovou frázi, abyste znovu získali přístup k zašifrovaným dokumentům."
+
+msgid "Expand %s"
 msgstr ""
-"Zadejte svůj obnovovací klíč a novou přístupovou frázi, abyste znovu získali"
-" přístup k zašifrovaným dokumentům."
 
 msgid "Fair"
 msgstr "Veletrh"
+
+msgid "File"
+msgstr "Soubor\""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Folders and files"
+msgstr ""
+
+msgid "Grid size"
+msgstr ""
 
 msgid "Help"
 msgstr "Pomoc"
@@ -123,8 +298,20 @@ msgstr "Skrýt heslo"
 msgid "I have saved it"
 msgstr "Uložil jsem to"
 
+msgid "Image"
+msgstr "Obraz\""
+
+msgid "Image could not be loaded"
+msgstr ""
+
+msgid "Image unavailable"
+msgstr ""
+
 msgid "Important:"
 msgstr "Důležité:"
+
+msgid "In progress"
+msgstr ""
 
 msgid "Insert folder name"
 msgstr "Vložte název složky"
@@ -132,8 +319,62 @@ msgstr "Vložte název složky"
 msgid "Insert path"
 msgstr "Vložit cestu"
 
+msgid "item"
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Item %s"
+msgstr ""
+
+msgid "Item name cannot be empty."
+msgstr ""
+
+msgid "items"
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "Loading"
+msgstr ""
+
+msgid "Loading children…"
+msgstr ""
+
+msgid "Loading directory…"
+msgstr ""
+
+msgid "Loading media…"
+msgstr ""
+
+msgid "Loading options…"
+msgstr ""
+
+msgid "Loading…"
+msgstr "Načítání…\""
+
+msgid "Media"
+msgstr ""
+
+msgid "More actions"
+msgstr ""
+
+msgid "More actions (%s hidden)"
+msgstr ""
+
 msgid "More information"
 msgstr "Více informací"
+
+msgid "Move %s down"
+msgstr ""
+
+msgid "Move %s up"
+msgstr ""
+
+msgid "Navigation"
+msgstr ""
 
 msgid "New folder"
 msgstr "Nová složka"
@@ -147,14 +388,68 @@ msgstr "Nové heslo"
 msgid "New password must be different from the current password."
 msgstr "Nové heslo se musí lišit od aktuálního hesla."
 
+msgid "No actions available"
+msgstr ""
+
+msgid "No attachments"
+msgstr ""
+
 msgid "No entries found"
 msgstr "Nebyly nalezeny žádné záznamy"
+
+msgid "No file selected"
+msgstr ""
+
+msgid "No image"
+msgstr ""
+
+msgid "No image selected"
+msgstr ""
+
+msgid "No items"
+msgstr ""
+
+msgid "No items to order."
+msgstr ""
+
+msgid "No items yet."
+msgstr ""
+
+msgid "No media items."
+msgstr ""
+
+msgid "No options found."
+msgstr ""
+
+msgid "No resource selected"
+msgstr ""
 
 msgid "No results match your search query"
 msgstr "Vašemu vyhledávacímu dotazu neodpovídají žádné výsledky"
 
+msgid "Off"
+msgstr ""
+
 msgid "OK"
 msgstr "OK"
+
+msgid "On"
+msgstr ""
+
+msgid "One-time code"
+msgstr ""
+
+msgid "Opening %s…"
+msgstr ""
+
+msgid "Options could not be loaded."
+msgstr ""
+
+msgid "Options could not be loaded. Retry is available."
+msgstr ""
+
+msgid "Order updated"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "Přístupová fráze"
@@ -177,6 +472,18 @@ msgstr "Hesla se neshodují."
 msgid "Path"
 msgstr "Cesta"
 
+msgid "Permission"
+msgstr ""
+
+msgid "Please correct the following errors:"
+msgstr ""
+
+msgid "Please enter a valid item name."
+msgstr ""
+
+msgid "Please enter a valid value."
+msgstr ""
+
 msgid "Please enter the current password."
 msgstr "Zadejte prosím aktuální heslo."
 
@@ -194,6 +501,15 @@ msgstr "Zadejte své přístupové heslo."
 
 msgid "Please enter your recovery key."
 msgstr "Zadejte svůj obnovovací klíč."
+
+msgid "Please select a valid file."
+msgstr ""
+
+msgid "Please wait…"
+msgstr ""
+
+msgid "Press Enter to add a token. Paste a list to add several."
+msgstr ""
 
 msgid "Recover"
 msgstr "Obnovit se"
@@ -213,8 +529,59 @@ msgstr "Obnovovací klíč"
 msgid "Recovery Key"
 msgstr "Obnovovací klíč"
 
+msgid "Refresh"
+msgstr ""
+
+msgid "Refreshing directory…"
+msgstr ""
+
+msgid "Remote option"
+msgstr ""
+
 msgid "Remove"
 msgstr "Odstranit"
+
+msgid "Remove %s"
+msgstr ""
+
+msgid "Removed"
+msgstr "Odebráno\""
+
+msgid "Rename item %s"
+msgstr ""
+
+msgid "Resend code"
+msgstr ""
+
+msgid "Resend in %s seconds"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Resource"
+msgstr ""
+
+msgid "Retry"
+msgstr "Zkuste to znovu\""
+
+msgid "Root"
+msgstr ""
+
+msgid "Save"
+msgstr "Uložit\""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Saving..."
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search options"
+msgstr ""
 
 msgid "Search within table"
 msgstr "Hledat v tabulce"
@@ -222,24 +589,26 @@ msgstr "Hledat v tabulce"
 msgid "Search..."
 msgstr "Vyhledávání..."
 
-msgid ""
-"Set a password to encrypt this document. You will need this password to open"
-" the document in the future."
+msgid "Selected"
 msgstr ""
-"Nastavte heslo pro zašifrování tohoto dokumentu. Toto heslo budete "
-"potřebovat k otevření dokumentu v budoucnu."
+
+msgid "Selected files"
+msgstr ""
+
+msgid "Selected items"
+msgstr ""
+
+msgid "Selected: %s"
+msgstr ""
+
+msgid "Set a password to encrypt this document. You will need this password to open the document in the future."
+msgstr "Nastavte heslo pro zašifrování tohoto dokumentu. Toto heslo budete potřebovat k otevření dokumentu v budoucnu."
 
 msgid "Set Document Password"
 msgstr "Nastavte heslo dokumentu"
 
-msgid ""
-"Set up a personal encryption passphrase. This passphrase will unlock all "
-"your encrypted documents — you will not need separate passwords for each "
-"document."
-msgstr ""
-"Nastavte osobní šifrovací heslo. Tato přístupová fráze odemkne všechny vaše "
-"šifrované dokumenty – nebudete potřebovat samostatná hesla pro každý "
-"dokument."
+msgid "Set up a personal encryption passphrase. This passphrase will unlock all your encrypted documents — you will not need separate passwords for each document."
+msgstr "Nastavte osobní šifrovací heslo. Tato přístupová fráze odemkne všechny vaše šifrované dokumenty – nebudete potřebovat samostatná hesla pro každý dokument."
 
 msgid "Set Up Encryption"
 msgstr "Nastavit šifrování"
@@ -247,20 +616,26 @@ msgstr "Nastavit šifrování"
 msgid "Set Up Personal Encryption"
 msgstr "Nastavte osobní šifrování"
 
+msgid "Settings"
+msgstr ""
+
+msgid "Settings could not be saved."
+msgstr ""
+
 msgid "Show passphrase"
 msgstr "Zobrazit přístupovou frázi"
 
 msgid "Show password"
 msgstr "Zobrazit heslo"
 
-msgid ""
-"Store it somewhere safe (e.g., a password manager, printed copy). If you "
-"forget your passphrase, this is the ONLY way to recover your encrypted "
-"documents. We cannot recover it for you."
+msgid "Sortable list"
 msgstr ""
-"Uložte jej na bezpečném místě (např. správce hesel, tištěnou kopii). Pokud "
-"zapomenete svou přístupovou frázi, je to JEDINÝ způsob, jak obnovit "
-"zašifrované dokumenty. Nemůžeme to pro vás obnovit."
+
+msgid "Sorting"
+msgstr ""
+
+msgid "Store it somewhere safe (e.g., a password manager, printed copy). If you forget your passphrase, this is the ONLY way to recover your encrypted documents. We cannot recover it for you."
+msgstr "Uložte jej na bezpečném místě (např. správce hesel, tištěnou kopii). Pokud zapomenete svou přístupovou frázi, je to JEDINÝ způsob, jak obnovit zašifrované dokumenty. Nemůžeme to pro vás obnovit."
 
 msgid "Strong"
 msgstr "Silný"
@@ -271,22 +646,74 @@ msgstr "Předložit"
 msgid "System message"
 msgstr "Systémová zpráva"
 
-msgid ""
-"This document is end-to-end encrypted. Enter the password to decrypt it."
+msgid "The changes could not be saved. Please try again."
+msgstr ""
+
+msgid "The code could not be verified."
+msgstr ""
+
+msgid "The directory could not be loaded."
+msgstr ""
+
+msgid "The directory request failed. Please try again."
+msgstr ""
+
+msgid "The file picker could not be opened."
+msgstr ""
+
+msgid "The form could not be read. Please try again."
+msgstr ""
+
+msgid "The operation was cancelled."
+msgstr ""
+
+msgid "The selected files could not be validated."
+msgstr ""
+
+msgid "The token could not be created."
+msgstr ""
+
+msgid "This action cannot be undone."
+msgstr ""
+
+msgid "This directory is empty."
+msgstr ""
+
+msgid "This document is end-to-end encrypted. Enter the password to decrypt it."
 msgstr "Tento dokument je šifrován end-to-end. Pro dešifrování zadejte heslo."
+
+msgid "This field could not be validated."
+msgstr ""
+
+msgid "This field is required."
+msgstr "Toto pole je povinné.\""
 
 msgid "This is your recovery key."
 msgstr "Toto je váš klíč pro obnovení."
 
-msgid ""
-"This passphrase is separate from your login password. If you lose it, your "
-"encrypted documents cannot be recovered."
+msgid "This passphrase is separate from your login password. If you lose it, your encrypted documents cannot be recovered."
+msgstr "Tato přístupová fráze je oddělená od vašeho přihlašovacího hesla. Pokud jej ztratíte, vaše zašifrované dokumenty nelze obnovit."
+
+msgid "Tokens"
 msgstr ""
-"Tato přístupová fráze je oddělená od vašeho přihlašovacího hesla. Pokud jej "
-"ztratíte, vaše zašifrované dokumenty nelze obnovit."
+
+msgid "Tree"
+msgstr ""
+
+msgid "Type at least %s characters to search."
+msgstr ""
 
 msgid "Type to search"
 msgstr "Zadejte a vyhledejte"
+
+msgid "Type to search for options."
+msgstr ""
+
+msgid "Unable to load image"
+msgstr ""
+
+msgid "Unable to load resource"
+msgstr ""
 
 msgid "Unlock"
 msgstr "Odemknout"
@@ -297,14 +724,24 @@ msgstr "Odemknout šifrování"
 msgid "Untitled"
 msgstr "Bez názvu"
 
+msgid "Use no more than %s characters."
+msgstr ""
+
+msgid "Value"
+msgstr "Hodnota\""
+
 msgid "Very strong"
 msgstr "Velmi silný"
 
 msgid "Very weak"
 msgstr "Velmi slabé"
 
+msgid "Waiting for the element was cancelled."
+msgstr ""
+
 msgid "Warning! Some data is unsaved"
 msgstr "Varování! Některá data nejsou uložena"
 
 msgid "Weak"
 msgstr "Slabý"
+

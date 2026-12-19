@@ -4,9 +4,53 @@
 #
 msgid ""
 msgstr ""
-"Language: ru\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "%s (%s)"
+msgstr ""
+
+msgid "%s %s selected"
+msgstr ""
+
+msgid "%s entries."
+msgstr ""
+
+msgid "%s item selected"
+msgstr ""
+
+msgid "%s items selected"
+msgstr ""
+
+msgid "%s moved to position %s of %s."
+msgstr ""
+
+msgid "%s options available."
+msgstr ""
+
+msgid "%s removed. %s items remain."
+msgstr ""
+
+msgid "%s rows by %s columns"
+msgstr ""
+
+msgid "%s rows by 1 column"
+msgstr ""
+
+msgid "%s tokens selected."
+msgstr ""
+
+msgid "1 row by %s columns"
+msgstr ""
+
+msgid "1 row by 1 column"
+msgstr ""
+
+msgid "1 token selected."
+msgstr ""
+
+msgid "A maximum of %s tokens is allowed."
+msgstr ""
 
 msgid "Account password"
 msgstr "Пароль учетной записи"
@@ -14,8 +58,53 @@ msgstr "Пароль учетной записи"
 msgid "Action completed"
 msgstr "Действие завершено"
 
+msgid "Actions"
+msgstr ""
+
 msgid "Add"
 msgstr "Добавить"
+
+msgid "Add a token"
+msgstr ""
+
+msgid "Add attachments"
+msgstr ""
+
+msgid "Add item"
+msgstr ""
+
+msgid "All categories"
+msgstr "Все категории\""
+
+msgid "Alternative text"
+msgstr ""
+
+msgid "Application menu"
+msgstr ""
+
+msgid "Are you sure you want to continue?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected item?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected items?"
+msgstr ""
+
+msgid "ascending"
+msgstr ""
+
+msgid "Attachments"
+msgstr ""
+
+msgid "Available items"
+msgstr ""
+
+msgid "Avatar"
+msgstr ""
+
+msgid "Back"
+msgstr ""
 
 msgid "Cancel"
 msgstr "Отмена"
@@ -32,20 +121,44 @@ msgstr "Изменить парольную фразу"
 msgid "Change Password"
 msgstr "Изменить пароль"
 
-msgid ""
-"Change the document password. After changing, you must share the new "
-"password with all collaborators."
-msgstr ""
-"Измените пароль документа. После изменения вы должны сообщить новый пароль "
-"всем соавторам."
+msgid "Change the document password. After changing, you must share the new password with all collaborators."
+msgstr "Измените пароль документа. После изменения вы должны сообщить новый пароль всем соавторам."
 
 msgid "Changing encryption keys requires confirming your account password."
+msgstr "Для изменения ключей шифрования требуется подтверждение пароля вашей учетной записи."
+
+msgid "Children loaded."
 msgstr ""
-"Для изменения ключей шифрования требуется подтверждение пароля вашей учетной"
-" записи."
+
+msgid "Choose"
+msgstr ""
+
+msgid "Choose an action"
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "Choose image"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Clear selection"
+msgstr ""
 
 msgid "Close"
 msgstr "Закрыть"
+
+msgid "Collapse %s"
+msgstr ""
+
+msgid "Confirm action"
+msgstr ""
+
+msgid "Confirm deletion"
+msgstr "Подтвердите удаление"
 
 msgid "Confirm new passphrase"
 msgstr "Подтвердите новую парольную фразу"
@@ -59,6 +172,9 @@ msgstr "Подтвердите парольную фразу"
 msgid "Confirm password"
 msgstr "Подтвердите пароль"
 
+msgid "Continue"
+msgstr ""
+
 msgid "Copied!"
 msgstr "Скопировано!"
 
@@ -67,6 +183,12 @@ msgstr "Копировать"
 
 msgid "Copy it now — it will not be shown again."
 msgstr "Скопируйте его сейчас — он больше не будет отображаться."
+
+msgid "Could not load children."
+msgstr ""
+
+msgid "Could not resend the code."
+msgstr ""
 
 msgid "Create Encrypted Document"
 msgstr "Создать зашифрованный документ"
@@ -83,35 +205,86 @@ msgstr "Текущий пароль"
 msgid "Decrypt"
 msgstr "Расшифровать"
 
+msgid "Delete permanently"
+msgstr ""
+
+msgid "descending"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "Directory entries"
+msgstr ""
+
+msgid "Directory navigation is disabled."
+msgstr ""
+
+msgid "Directory path"
+msgstr ""
+
 msgid "Disconnected. Attempting to reconnect..."
 msgstr "Отключено. Попытка восстановить соединение..."
 
 msgid "Dismiss"
 msgstr "Увольнять"
 
+msgid "Drag to reorder"
+msgstr ""
+
+msgid "Drag to reorder, use the move up and move down buttons, or press Alt plus Arrow Up or Arrow Down on an item."
+msgstr ""
+
+msgid "Duplicate item: %s"
+msgstr ""
+
+msgid "Duplicate token ignored: %s"
+msgstr ""
+
+msgid "Edit"
+msgstr "Редактировать\""
+
+msgid "Edit list"
+msgstr ""
+
+msgid "Enabled"
+msgstr "Включено\""
+
 msgid "Encrypted Document"
 msgstr "Зашифрованный документ"
 
-msgid ""
-"Enter your current passphrase and a new passphrase to change your encryption"
-" password."
+msgid "Enter the %s-digit code."
 msgstr ""
-"Введите текущую парольную фразу и новую парольную фразу, чтобы изменить "
-"пароль шифрования."
+
+msgid "Enter value"
+msgstr ""
+
+msgid "Enter your current passphrase and a new passphrase to change your encryption password."
+msgstr "Введите текущую парольную фразу и новую парольную фразу, чтобы изменить пароль шифрования."
 
 msgid "Enter your personal encryption passphrase to unlock your documents."
-msgstr ""
-"Введите свой личный пароль шифрования, чтобы разблокировать документы."
+msgstr "Введите свой личный пароль шифрования, чтобы разблокировать документы."
 
-msgid ""
-"Enter your recovery key and a new passphrase to regain access to your "
-"encrypted documents."
+msgid "Enter your recovery key and a new passphrase to regain access to your encrypted documents."
+msgstr "Введите ключ восстановления и новую парольную фразу, чтобы восстановить доступ к зашифрованным документам."
+
+msgid "Expand %s"
 msgstr ""
-"Введите ключ восстановления и новую парольную фразу, чтобы восстановить "
-"доступ к зашифрованным документам."
 
 msgid "Fair"
 msgstr "Средний"
+
+msgid "File"
+msgstr "Файл\""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Folders and files"
+msgstr ""
+
+msgid "Grid size"
+msgstr ""
 
 msgid "Help"
 msgstr "Помощь"
@@ -125,8 +298,20 @@ msgstr "Скрыть пароль"
 msgid "I have saved it"
 msgstr "Я сохранил это"
 
+msgid "Image"
+msgstr "Изображение\""
+
+msgid "Image could not be loaded"
+msgstr ""
+
+msgid "Image unavailable"
+msgstr ""
+
 msgid "Important:"
 msgstr "Важный:"
+
+msgid "In progress"
+msgstr ""
 
 msgid "Insert folder name"
 msgstr "Вставить имя папки"
@@ -134,8 +319,62 @@ msgstr "Вставить имя папки"
 msgid "Insert path"
 msgstr "Вставить путь"
 
+msgid "item"
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Item %s"
+msgstr ""
+
+msgid "Item name cannot be empty."
+msgstr ""
+
+msgid "items"
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "Loading"
+msgstr ""
+
+msgid "Loading children…"
+msgstr ""
+
+msgid "Loading directory…"
+msgstr ""
+
+msgid "Loading media…"
+msgstr ""
+
+msgid "Loading options…"
+msgstr ""
+
+msgid "Loading…"
+msgstr "Загрузка…\""
+
+msgid "Media"
+msgstr ""
+
+msgid "More actions"
+msgstr ""
+
+msgid "More actions (%s hidden)"
+msgstr ""
+
 msgid "More information"
 msgstr "Дополнительная информация"
+
+msgid "Move %s down"
+msgstr ""
+
+msgid "Move %s up"
+msgstr ""
+
+msgid "Navigation"
+msgstr ""
 
 msgid "New folder"
 msgstr "Новая папка"
@@ -149,14 +388,68 @@ msgstr "Новый пароль"
 msgid "New password must be different from the current password."
 msgstr "Новый пароль должен отличаться от текущего пароля."
 
+msgid "No actions available"
+msgstr ""
+
+msgid "No attachments"
+msgstr ""
+
 msgid "No entries found"
 msgstr "Записи не найдены"
+
+msgid "No file selected"
+msgstr ""
+
+msgid "No image"
+msgstr ""
+
+msgid "No image selected"
+msgstr ""
+
+msgid "No items"
+msgstr ""
+
+msgid "No items to order."
+msgstr ""
+
+msgid "No items yet."
+msgstr ""
+
+msgid "No media items."
+msgstr ""
+
+msgid "No options found."
+msgstr ""
+
+msgid "No resource selected"
+msgstr ""
 
 msgid "No results match your search query"
 msgstr "Нет результатов, соответствующих вашему поисковому запросу"
 
+msgid "Off"
+msgstr ""
+
 msgid "OK"
 msgstr "ОК"
+
+msgid "On"
+msgstr ""
+
+msgid "One-time code"
+msgstr ""
+
+msgid "Opening %s…"
+msgstr ""
+
+msgid "Options could not be loaded."
+msgstr ""
+
+msgid "Options could not be loaded. Retry is available."
+msgstr ""
+
+msgid "Order updated"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "Парольная фраза"
@@ -179,6 +472,18 @@ msgstr "Пароли не совпадают."
 msgid "Path"
 msgstr "Путь"
 
+msgid "Permission"
+msgstr ""
+
+msgid "Please correct the following errors:"
+msgstr ""
+
+msgid "Please enter a valid item name."
+msgstr ""
+
+msgid "Please enter a valid value."
+msgstr ""
+
 msgid "Please enter the current password."
 msgstr "Пожалуйста, введите текущий пароль."
 
@@ -197,6 +502,15 @@ msgstr "Пожалуйста, введите парольную фразу."
 msgid "Please enter your recovery key."
 msgstr "Пожалуйста, введите ключ восстановления."
 
+msgid "Please select a valid file."
+msgstr ""
+
+msgid "Please wait…"
+msgstr ""
+
+msgid "Press Enter to add a token. Paste a list to add several."
+msgstr ""
+
 msgid "Recover"
 msgstr "Восстанавливаться"
 
@@ -207,9 +521,7 @@ msgid "Recover with key"
 msgstr "Восстановить с помощью ключа"
 
 msgid "Recovering encryption keys requires confirming your account password."
-msgstr ""
-"Для восстановления ключей шифрования требуется подтверждение пароля вашей "
-"учетной записи."
+msgstr "Для восстановления ключей шифрования требуется подтверждение пароля вашей учетной записи."
 
 msgid "Recovery key"
 msgstr "Ключ восстановления"
@@ -217,8 +529,59 @@ msgstr "Ключ восстановления"
 msgid "Recovery Key"
 msgstr "Ключ восстановления"
 
+msgid "Refresh"
+msgstr ""
+
+msgid "Refreshing directory…"
+msgstr ""
+
+msgid "Remote option"
+msgstr ""
+
 msgid "Remove"
 msgstr "Удалить"
+
+msgid "Remove %s"
+msgstr ""
+
+msgid "Removed"
+msgstr "Удаленный\""
+
+msgid "Rename item %s"
+msgstr ""
+
+msgid "Resend code"
+msgstr ""
+
+msgid "Resend in %s seconds"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Resource"
+msgstr ""
+
+msgid "Retry"
+msgstr "Повторить попытку\""
+
+msgid "Root"
+msgstr ""
+
+msgid "Save"
+msgstr "Сохранить\""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Saving..."
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search options"
+msgstr ""
 
 msgid "Search within table"
 msgstr "Поиск внутри таблицы"
@@ -226,24 +589,26 @@ msgstr "Поиск внутри таблицы"
 msgid "Search..."
 msgstr "Поиск..."
 
-msgid ""
-"Set a password to encrypt this document. You will need this password to open"
-" the document in the future."
+msgid "Selected"
 msgstr ""
-"Установите пароль для шифрования этого документа. Этот пароль понадобится "
-"вам для открытия документа в будущем."
+
+msgid "Selected files"
+msgstr ""
+
+msgid "Selected items"
+msgstr ""
+
+msgid "Selected: %s"
+msgstr ""
+
+msgid "Set a password to encrypt this document. You will need this password to open the document in the future."
+msgstr "Установите пароль для шифрования этого документа. Этот пароль понадобится вам для открытия документа в будущем."
 
 msgid "Set Document Password"
 msgstr "Установить пароль документа"
 
-msgid ""
-"Set up a personal encryption passphrase. This passphrase will unlock all "
-"your encrypted documents — you will not need separate passwords for each "
-"document."
-msgstr ""
-"Установите персональную парольную фразу для шифрования. Эта кодовая фраза "
-"разблокирует все ваши зашифрованные документы — вам не понадобятся отдельные"
-" пароли для каждого документа."
+msgid "Set up a personal encryption passphrase. This passphrase will unlock all your encrypted documents — you will not need separate passwords for each document."
+msgstr "Установите персональную парольную фразу для шифрования. Эта кодовая фраза разблокирует все ваши зашифрованные документы — вам не понадобятся отдельные пароли для каждого документа."
 
 msgid "Set Up Encryption"
 msgstr "Настроить шифрование"
@@ -251,20 +616,26 @@ msgstr "Настроить шифрование"
 msgid "Set Up Personal Encryption"
 msgstr "Настройте личное шифрование"
 
+msgid "Settings"
+msgstr ""
+
+msgid "Settings could not be saved."
+msgstr ""
+
 msgid "Show passphrase"
 msgstr "Показать парольную фразу"
 
 msgid "Show password"
 msgstr "Показать пароль"
 
-msgid ""
-"Store it somewhere safe (e.g., a password manager, printed copy). If you "
-"forget your passphrase, this is the ONLY way to recover your encrypted "
-"documents. We cannot recover it for you."
+msgid "Sortable list"
 msgstr ""
-"Храните его в безопасном месте (например, в менеджере паролей или в печатной"
-" копии). Если вы забыли свою парольную фразу, это ЕДИНСТВЕННЫЙ способ "
-"восстановить зашифрованные документы. Мы не можем вернуть его вам."
+
+msgid "Sorting"
+msgstr ""
+
+msgid "Store it somewhere safe (e.g., a password manager, printed copy). If you forget your passphrase, this is the ONLY way to recover your encrypted documents. We cannot recover it for you."
+msgstr "Храните его в безопасном месте (например, в менеджере паролей или в печатной копии). Если вы забыли свою парольную фразу, это ЕДИНСТВЕННЫЙ способ восстановить зашифрованные документы. Мы не можем вернуть его вам."
 
 msgid "Strong"
 msgstr "Полужирный"
@@ -275,24 +646,74 @@ msgstr "Отправить"
 msgid "System message"
 msgstr "Системное сообщение"
 
-msgid ""
-"This document is end-to-end encrypted. Enter the password to decrypt it."
+msgid "The changes could not be saved. Please try again."
 msgstr ""
-"Этот документ имеет сквозное шифрование. Введите пароль, чтобы расшифровать "
-"его."
+
+msgid "The code could not be verified."
+msgstr ""
+
+msgid "The directory could not be loaded."
+msgstr ""
+
+msgid "The directory request failed. Please try again."
+msgstr ""
+
+msgid "The file picker could not be opened."
+msgstr ""
+
+msgid "The form could not be read. Please try again."
+msgstr ""
+
+msgid "The operation was cancelled."
+msgstr ""
+
+msgid "The selected files could not be validated."
+msgstr ""
+
+msgid "The token could not be created."
+msgstr ""
+
+msgid "This action cannot be undone."
+msgstr ""
+
+msgid "This directory is empty."
+msgstr ""
+
+msgid "This document is end-to-end encrypted. Enter the password to decrypt it."
+msgstr "Этот документ имеет сквозное шифрование. Введите пароль, чтобы расшифровать его."
+
+msgid "This field could not be validated."
+msgstr ""
+
+msgid "This field is required."
+msgstr "Это поле обязательно к заполнению.\""
 
 msgid "This is your recovery key."
 msgstr "Это ваш ключ восстановления."
 
-msgid ""
-"This passphrase is separate from your login password. If you lose it, your "
-"encrypted documents cannot be recovered."
+msgid "This passphrase is separate from your login password. If you lose it, your encrypted documents cannot be recovered."
+msgstr "Эта парольная фраза отличается от вашего пароля для входа. Если вы потеряете его, ваши зашифрованные документы невозможно будет восстановить."
+
+msgid "Tokens"
 msgstr ""
-"Эта парольная фраза отличается от вашего пароля для входа. Если вы потеряете"
-" его, ваши зашифрованные документы невозможно будет восстановить."
+
+msgid "Tree"
+msgstr ""
+
+msgid "Type at least %s characters to search."
+msgstr ""
 
 msgid "Type to search"
 msgstr "Введите для поиска"
+
+msgid "Type to search for options."
+msgstr ""
+
+msgid "Unable to load image"
+msgstr ""
+
+msgid "Unable to load resource"
+msgstr ""
 
 msgid "Unlock"
 msgstr "Разблокировать"
@@ -303,14 +724,24 @@ msgstr "Разблокировать шифрование"
 msgid "Untitled"
 msgstr "Без названия"
 
+msgid "Use no more than %s characters."
+msgstr ""
+
+msgid "Value"
+msgstr "Ценить\""
+
 msgid "Very strong"
 msgstr "Очень надёжный"
 
 msgid "Very weak"
 msgstr "Очень слабый"
 
+msgid "Waiting for the element was cancelled."
+msgstr ""
+
 msgid "Warning! Some data is unsaved"
 msgstr "Предупреждение! Некоторые данные не сохранены"
 
 msgid "Weak"
 msgstr "Слабый"
+

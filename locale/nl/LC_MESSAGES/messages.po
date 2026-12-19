@@ -4,9 +4,53 @@
 #
 msgid ""
 msgstr ""
-"Language: nl\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "%s (%s)"
+msgstr ""
+
+msgid "%s %s selected"
+msgstr ""
+
+msgid "%s entries."
+msgstr ""
+
+msgid "%s item selected"
+msgstr ""
+
+msgid "%s items selected"
+msgstr ""
+
+msgid "%s moved to position %s of %s."
+msgstr ""
+
+msgid "%s options available."
+msgstr ""
+
+msgid "%s removed. %s items remain."
+msgstr ""
+
+msgid "%s rows by %s columns"
+msgstr ""
+
+msgid "%s rows by 1 column"
+msgstr ""
+
+msgid "%s tokens selected."
+msgstr ""
+
+msgid "1 row by %s columns"
+msgstr ""
+
+msgid "1 row by 1 column"
+msgstr ""
+
+msgid "1 token selected."
+msgstr ""
+
+msgid "A maximum of %s tokens is allowed."
+msgstr ""
 
 msgid "Account password"
 msgstr "Accountwachtwoord"
@@ -14,8 +58,53 @@ msgstr "Accountwachtwoord"
 msgid "Action completed"
 msgstr "Actie voltooid"
 
+msgid "Actions"
+msgstr ""
+
 msgid "Add"
 msgstr "Toevoegen"
+
+msgid "Add a token"
+msgstr ""
+
+msgid "Add attachments"
+msgstr ""
+
+msgid "Add item"
+msgstr ""
+
+msgid "All categories"
+msgstr "Alle categorieën\""
+
+msgid "Alternative text"
+msgstr ""
+
+msgid "Application menu"
+msgstr ""
+
+msgid "Are you sure you want to continue?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected item?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected items?"
+msgstr ""
+
+msgid "ascending"
+msgstr ""
+
+msgid "Attachments"
+msgstr ""
+
+msgid "Available items"
+msgstr ""
+
+msgid "Avatar"
+msgstr ""
+
+msgid "Back"
+msgstr ""
 
 msgid "Cancel"
 msgstr "Annuleren"
@@ -32,20 +121,44 @@ msgstr "Wachtwoordzin wijzigen"
 msgid "Change Password"
 msgstr "Wachtwoord wijzigen"
 
-msgid ""
-"Change the document password. After changing, you must share the new "
-"password with all collaborators."
-msgstr ""
-"Wijzig het documentwachtwoord. Na het wijzigen moet u het nieuwe wachtwoord "
-"met alle bijdragers delen."
+msgid "Change the document password. After changing, you must share the new password with all collaborators."
+msgstr "Wijzig het documentwachtwoord. Na het wijzigen moet u het nieuwe wachtwoord met alle bijdragers delen."
 
 msgid "Changing encryption keys requires confirming your account password."
+msgstr "Als u de coderingssleutels wilt wijzigen, moet u uw accountwachtwoord bevestigen."
+
+msgid "Children loaded."
 msgstr ""
-"Als u de coderingssleutels wilt wijzigen, moet u uw accountwachtwoord "
-"bevestigen."
+
+msgid "Choose"
+msgstr ""
+
+msgid "Choose an action"
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "Choose image"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Clear selection"
+msgstr ""
 
 msgid "Close"
 msgstr "Sluit"
+
+msgid "Collapse %s"
+msgstr ""
+
+msgid "Confirm action"
+msgstr ""
+
+msgid "Confirm deletion"
+msgstr "Verwijdering bevestigen"
 
 msgid "Confirm new passphrase"
 msgstr "Bevestig de nieuwe wachtwoordzin"
@@ -59,6 +172,9 @@ msgstr "Bevestig de wachtwoordzin"
 msgid "Confirm password"
 msgstr "Bevestig wachtwoord"
 
+msgid "Continue"
+msgstr ""
+
 msgid "Copied!"
 msgstr "Gekopieerd!"
 
@@ -67,6 +183,12 @@ msgstr "Kopiëren"
 
 msgid "Copy it now — it will not be shown again."
 msgstr "Kopieer het nu. Het wordt niet meer weergegeven."
+
+msgid "Could not load children."
+msgstr ""
+
+msgid "Could not resend the code."
+msgstr ""
 
 msgid "Create Encrypted Document"
 msgstr "Maak een gecodeerd document"
@@ -83,36 +205,86 @@ msgstr "Huidig ​​wachtwoord"
 msgid "Decrypt"
 msgstr "Ontsleutelen"
 
+msgid "Delete permanently"
+msgstr ""
+
+msgid "descending"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "Directory entries"
+msgstr ""
+
+msgid "Directory navigation is disabled."
+msgstr ""
+
+msgid "Directory path"
+msgstr ""
+
 msgid "Disconnected. Attempting to reconnect..."
 msgstr "Verbinding verbroken. Proberen opnieuw verbinding te maken..."
 
 msgid "Dismiss"
 msgstr "Afwijzen"
 
+msgid "Drag to reorder"
+msgstr ""
+
+msgid "Drag to reorder, use the move up and move down buttons, or press Alt plus Arrow Up or Arrow Down on an item."
+msgstr ""
+
+msgid "Duplicate item: %s"
+msgstr ""
+
+msgid "Duplicate token ignored: %s"
+msgstr ""
+
+msgid "Edit"
+msgstr "Bewerken\""
+
+msgid "Edit list"
+msgstr ""
+
+msgid "Enabled"
+msgstr "Ingeschakeld\""
+
 msgid "Encrypted Document"
 msgstr "Gecodeerd document"
 
-msgid ""
-"Enter your current passphrase and a new passphrase to change your encryption"
-" password."
+msgid "Enter the %s-digit code."
 msgstr ""
-"Voer uw huidige wachtwoordzin en een nieuwe wachtwoordzin in om uw "
-"coderingswachtwoord te wijzigen."
+
+msgid "Enter value"
+msgstr ""
+
+msgid "Enter your current passphrase and a new passphrase to change your encryption password."
+msgstr "Voer uw huidige wachtwoordzin en een nieuwe wachtwoordzin in om uw coderingswachtwoord te wijzigen."
 
 msgid "Enter your personal encryption passphrase to unlock your documents."
-msgstr ""
-"Voer uw persoonlijke coderingswachtwoord in om uw documenten te "
-"ontgrendelen."
+msgstr "Voer uw persoonlijke coderingswachtwoord in om uw documenten te ontgrendelen."
 
-msgid ""
-"Enter your recovery key and a new passphrase to regain access to your "
-"encrypted documents."
+msgid "Enter your recovery key and a new passphrase to regain access to your encrypted documents."
+msgstr "Voer uw herstelsleutel en een nieuwe wachtwoordzin in om weer toegang te krijgen tot uw gecodeerde documenten."
+
+msgid "Expand %s"
 msgstr ""
-"Voer uw herstelsleutel en een nieuwe wachtwoordzin in om weer toegang te "
-"krijgen tot uw gecodeerde documenten."
 
 msgid "Fair"
 msgstr "Eerlijk"
+
+msgid "File"
+msgstr "Bestand\""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Folders and files"
+msgstr ""
+
+msgid "Grid size"
+msgstr ""
 
 msgid "Help"
 msgstr "Hulp"
@@ -126,8 +298,20 @@ msgstr "Wachtwoord verbergen"
 msgid "I have saved it"
 msgstr "Ik heb het opgeslagen"
 
+msgid "Image"
+msgstr "Afbeelding\""
+
+msgid "Image could not be loaded"
+msgstr ""
+
+msgid "Image unavailable"
+msgstr ""
+
 msgid "Important:"
 msgstr "Belangrijk:"
+
+msgid "In progress"
+msgstr ""
 
 msgid "Insert folder name"
 msgstr "Mapnaam invoegen"
@@ -135,8 +319,62 @@ msgstr "Mapnaam invoegen"
 msgid "Insert path"
 msgstr "Pad invoegen"
 
+msgid "item"
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Item %s"
+msgstr ""
+
+msgid "Item name cannot be empty."
+msgstr ""
+
+msgid "items"
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "Loading"
+msgstr ""
+
+msgid "Loading children…"
+msgstr ""
+
+msgid "Loading directory…"
+msgstr ""
+
+msgid "Loading media…"
+msgstr ""
+
+msgid "Loading options…"
+msgstr ""
+
+msgid "Loading…"
+msgstr "Laden…\""
+
+msgid "Media"
+msgstr ""
+
+msgid "More actions"
+msgstr ""
+
+msgid "More actions (%s hidden)"
+msgstr ""
+
 msgid "More information"
 msgstr "Meer informatie"
+
+msgid "Move %s down"
+msgstr ""
+
+msgid "Move %s up"
+msgstr ""
+
+msgid "Navigation"
+msgstr ""
 
 msgid "New folder"
 msgstr "Nieuwe map"
@@ -150,14 +388,68 @@ msgstr "Nieuw wachtwoord"
 msgid "New password must be different from the current password."
 msgstr "Het nieuwe wachtwoord moet verschillen van het huidige wachtwoord."
 
+msgid "No actions available"
+msgstr ""
+
+msgid "No attachments"
+msgstr ""
+
 msgid "No entries found"
 msgstr "Geen vermeldingen gevonden"
+
+msgid "No file selected"
+msgstr ""
+
+msgid "No image"
+msgstr ""
+
+msgid "No image selected"
+msgstr ""
+
+msgid "No items"
+msgstr ""
+
+msgid "No items to order."
+msgstr ""
+
+msgid "No items yet."
+msgstr ""
+
+msgid "No media items."
+msgstr ""
+
+msgid "No options found."
+msgstr ""
+
+msgid "No resource selected"
+msgstr ""
 
 msgid "No results match your search query"
 msgstr "Er zijn geen resultaten die overeenkomen met uw zoekopdracht"
 
+msgid "Off"
+msgstr ""
+
 msgid "OK"
 msgstr "OK"
+
+msgid "On"
+msgstr ""
+
+msgid "One-time code"
+msgstr ""
+
+msgid "Opening %s…"
+msgstr ""
+
+msgid "Options could not be loaded."
+msgstr ""
+
+msgid "Options could not be loaded. Retry is available."
+msgstr ""
+
+msgid "Order updated"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "Wachtwoordzin"
@@ -180,6 +472,18 @@ msgstr "Wachtwoorden komen niet overeen."
 msgid "Path"
 msgstr "Pad"
 
+msgid "Permission"
+msgstr ""
+
+msgid "Please correct the following errors:"
+msgstr ""
+
+msgid "Please enter a valid item name."
+msgstr ""
+
+msgid "Please enter a valid value."
+msgstr ""
+
 msgid "Please enter the current password."
 msgstr "Voer het huidige wachtwoord in."
 
@@ -198,6 +502,15 @@ msgstr "Voer uw wachtwoordzin in."
 msgid "Please enter your recovery key."
 msgstr "Voer uw herstelsleutel in."
 
+msgid "Please select a valid file."
+msgstr ""
+
+msgid "Please wait…"
+msgstr ""
+
+msgid "Press Enter to add a token. Paste a list to add several."
+msgstr ""
+
 msgid "Recover"
 msgstr "Herstellen"
 
@@ -208,9 +521,7 @@ msgid "Recover with key"
 msgstr "Herstellen met sleutel"
 
 msgid "Recovering encryption keys requires confirming your account password."
-msgstr ""
-"Om de coderingssleutels te herstellen, moet u uw accountwachtwoord "
-"bevestigen."
+msgstr "Om de coderingssleutels te herstellen, moet u uw accountwachtwoord bevestigen."
 
 msgid "Recovery key"
 msgstr "Herstelsleutel"
@@ -218,8 +529,59 @@ msgstr "Herstelsleutel"
 msgid "Recovery Key"
 msgstr "Herstelsleutel"
 
+msgid "Refresh"
+msgstr ""
+
+msgid "Refreshing directory…"
+msgstr ""
+
+msgid "Remote option"
+msgstr ""
+
 msgid "Remove"
 msgstr "Verwijderen"
+
+msgid "Remove %s"
+msgstr ""
+
+msgid "Removed"
+msgstr "VERWIJDERD\""
+
+msgid "Rename item %s"
+msgstr ""
+
+msgid "Resend code"
+msgstr ""
+
+msgid "Resend in %s seconds"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Resource"
+msgstr ""
+
+msgid "Retry"
+msgstr "Opnieuw proberen\""
+
+msgid "Root"
+msgstr ""
+
+msgid "Save"
+msgstr "Opslaan\""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Saving..."
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search options"
+msgstr ""
 
 msgid "Search within table"
 msgstr "Zoeken binnen tabel"
@@ -227,24 +589,26 @@ msgstr "Zoeken binnen tabel"
 msgid "Search..."
 msgstr "Zoekopdracht..."
 
-msgid ""
-"Set a password to encrypt this document. You will need this password to open"
-" the document in the future."
+msgid "Selected"
 msgstr ""
-"Stel een wachtwoord in om dit document te coderen. U heeft dit wachtwoord "
-"nodig om het document in de toekomst te openen."
+
+msgid "Selected files"
+msgstr ""
+
+msgid "Selected items"
+msgstr ""
+
+msgid "Selected: %s"
+msgstr ""
+
+msgid "Set a password to encrypt this document. You will need this password to open the document in the future."
+msgstr "Stel een wachtwoord in om dit document te coderen. U heeft dit wachtwoord nodig om het document in de toekomst te openen."
 
 msgid "Set Document Password"
 msgstr "Documentwachtwoord instellen"
 
-msgid ""
-"Set up a personal encryption passphrase. This passphrase will unlock all "
-"your encrypted documents — you will not need separate passwords for each "
-"document."
-msgstr ""
-"Stel een persoonlijke wachtwoordzin voor codering in. Met deze wachtwoordzin"
-" worden al uw gecodeerde documenten ontgrendeld; u hebt geen afzonderlijke "
-"wachtwoorden voor elk document nodig."
+msgid "Set up a personal encryption passphrase. This passphrase will unlock all your encrypted documents — you will not need separate passwords for each document."
+msgstr "Stel een persoonlijke wachtwoordzin voor codering in. Met deze wachtwoordzin worden al uw gecodeerde documenten ontgrendeld; u hebt geen afzonderlijke wachtwoorden voor elk document nodig."
 
 msgid "Set Up Encryption"
 msgstr "Versleuteling instellen"
@@ -252,21 +616,26 @@ msgstr "Versleuteling instellen"
 msgid "Set Up Personal Encryption"
 msgstr "Persoonlijke codering instellen"
 
+msgid "Settings"
+msgstr ""
+
+msgid "Settings could not be saved."
+msgstr ""
+
 msgid "Show passphrase"
 msgstr "Wachtwoordzin tonen"
 
 msgid "Show password"
 msgstr "Wachtwoord tonen"
 
-msgid ""
-"Store it somewhere safe (e.g., a password manager, printed copy). If you "
-"forget your passphrase, this is the ONLY way to recover your encrypted "
-"documents. We cannot recover it for you."
+msgid "Sortable list"
 msgstr ""
-"Bewaar het op een veilige plek (bijvoorbeeld een wachtwoordbeheerder, een "
-"gedrukt exemplaar). Als u uw wachtwoordzin vergeet, is dit de ENIGE manier "
-"om uw gecodeerde documenten te herstellen. Wij kunnen het niet voor u "
-"herstellen."
+
+msgid "Sorting"
+msgstr ""
+
+msgid "Store it somewhere safe (e.g., a password manager, printed copy). If you forget your passphrase, this is the ONLY way to recover your encrypted documents. We cannot recover it for you."
+msgstr "Bewaar het op een veilige plek (bijvoorbeeld een wachtwoordbeheerder, een gedrukt exemplaar). Als u uw wachtwoordzin vergeet, is dit de ENIGE manier om uw gecodeerde documenten te herstellen. Wij kunnen het niet voor u herstellen."
 
 msgid "Strong"
 msgstr "Sterk"
@@ -277,24 +646,74 @@ msgstr "Indienen"
 msgid "System message"
 msgstr "Systeembericht"
 
-msgid ""
-"This document is end-to-end encrypted. Enter the password to decrypt it."
+msgid "The changes could not be saved. Please try again."
 msgstr ""
-"Dit document is end-to-end gecodeerd. Voer het wachtwoord in om het te "
-"decoderen."
+
+msgid "The code could not be verified."
+msgstr ""
+
+msgid "The directory could not be loaded."
+msgstr ""
+
+msgid "The directory request failed. Please try again."
+msgstr ""
+
+msgid "The file picker could not be opened."
+msgstr ""
+
+msgid "The form could not be read. Please try again."
+msgstr ""
+
+msgid "The operation was cancelled."
+msgstr ""
+
+msgid "The selected files could not be validated."
+msgstr ""
+
+msgid "The token could not be created."
+msgstr ""
+
+msgid "This action cannot be undone."
+msgstr ""
+
+msgid "This directory is empty."
+msgstr ""
+
+msgid "This document is end-to-end encrypted. Enter the password to decrypt it."
+msgstr "Dit document is end-to-end gecodeerd. Voer het wachtwoord in om het te decoderen."
+
+msgid "This field could not be validated."
+msgstr ""
+
+msgid "This field is required."
+msgstr "Dit veld is verplicht.\""
 
 msgid "This is your recovery key."
 msgstr "Dit is uw herstelsleutel."
 
-msgid ""
-"This passphrase is separate from your login password. If you lose it, your "
-"encrypted documents cannot be recovered."
+msgid "This passphrase is separate from your login password. If you lose it, your encrypted documents cannot be recovered."
+msgstr "Deze wachtwoordzin staat los van uw inlogwachtwoord. Als u deze verliest, kunnen uw gecodeerde documenten niet worden hersteld."
+
+msgid "Tokens"
 msgstr ""
-"Deze wachtwoordzin staat los van uw inlogwachtwoord. Als u deze verliest, "
-"kunnen uw gecodeerde documenten niet worden hersteld."
+
+msgid "Tree"
+msgstr ""
+
+msgid "Type at least %s characters to search."
+msgstr ""
 
 msgid "Type to search"
 msgstr "Typ om te zoeken"
+
+msgid "Type to search for options."
+msgstr ""
+
+msgid "Unable to load image"
+msgstr ""
+
+msgid "Unable to load resource"
+msgstr ""
 
 msgid "Unlock"
 msgstr "Ontgrendelen"
@@ -305,14 +724,24 @@ msgstr "Ontgrendel de codering"
 msgid "Untitled"
 msgstr "Zonder titel"
 
+msgid "Use no more than %s characters."
+msgstr ""
+
+msgid "Value"
+msgstr "Waarde\""
+
 msgid "Very strong"
 msgstr "Zeer sterk"
 
 msgid "Very weak"
 msgstr "Zeer zwak"
 
+msgid "Waiting for the element was cancelled."
+msgstr ""
+
 msgid "Warning! Some data is unsaved"
 msgstr "Waarschuwing! Sommige gegevens zijn niet opgeslagen"
 
 msgid "Weak"
 msgstr "Zwak"
+

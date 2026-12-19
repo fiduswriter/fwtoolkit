@@ -4,9 +4,53 @@
 #
 msgid ""
 msgstr ""
-"Language: ar\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "%s (%s)"
+msgstr ""
+
+msgid "%s %s selected"
+msgstr ""
+
+msgid "%s entries."
+msgstr ""
+
+msgid "%s item selected"
+msgstr ""
+
+msgid "%s items selected"
+msgstr ""
+
+msgid "%s moved to position %s of %s."
+msgstr ""
+
+msgid "%s options available."
+msgstr ""
+
+msgid "%s removed. %s items remain."
+msgstr ""
+
+msgid "%s rows by %s columns"
+msgstr ""
+
+msgid "%s rows by 1 column"
+msgstr ""
+
+msgid "%s tokens selected."
+msgstr ""
+
+msgid "1 row by %s columns"
+msgstr ""
+
+msgid "1 row by 1 column"
+msgstr ""
+
+msgid "1 token selected."
+msgstr ""
+
+msgid "A maximum of %s tokens is allowed."
+msgstr ""
 
 msgid "Account password"
 msgstr "كلمة مرور الحساب"
@@ -14,8 +58,53 @@ msgstr "كلمة مرور الحساب"
 msgid "Action completed"
 msgstr "اكتمل الإجراء"
 
+msgid "Actions"
+msgstr ""
+
 msgid "Add"
 msgstr "إضافة"
+
+msgid "Add a token"
+msgstr ""
+
+msgid "Add attachments"
+msgstr ""
+
+msgid "Add item"
+msgstr ""
+
+msgid "All categories"
+msgstr "جميع الفئات\""
+
+msgid "Alternative text"
+msgstr ""
+
+msgid "Application menu"
+msgstr ""
+
+msgid "Are you sure you want to continue?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected item?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected items?"
+msgstr ""
+
+msgid "ascending"
+msgstr ""
+
+msgid "Attachments"
+msgstr ""
+
+msgid "Available items"
+msgstr ""
+
+msgid "Avatar"
+msgstr ""
+
+msgid "Back"
+msgstr ""
 
 msgid "Cancel"
 msgstr "إلغاء"
@@ -32,18 +121,44 @@ msgstr "تغيير عبارة المرور"
 msgid "Change Password"
 msgstr "تغيير كلمة المرور"
 
-msgid ""
-"Change the document password. After changing, you must share the new "
-"password with all collaborators."
-msgstr ""
-"تغيير كلمة مرور المستند. بعد التغيير، يجب عليك مشاركة كلمة المرور الجديدة مع"
-" جميع المتعاونين."
+msgid "Change the document password. After changing, you must share the new password with all collaborators."
+msgstr "تغيير كلمة مرور المستند. بعد التغيير، يجب عليك مشاركة كلمة المرور الجديدة مع جميع المتعاونين."
 
 msgid "Changing encryption keys requires confirming your account password."
 msgstr "يتطلب تغيير مفاتيح التشفير تأكيد كلمة مرور حسابك."
 
+msgid "Children loaded."
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Choose an action"
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "Choose image"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Clear selection"
+msgstr ""
+
 msgid "Close"
 msgstr "إغلاق"
+
+msgid "Collapse %s"
+msgstr ""
+
+msgid "Confirm action"
+msgstr ""
+
+msgid "Confirm deletion"
+msgstr "تأكيد الحذف"
 
 msgid "Confirm new passphrase"
 msgstr "تأكيد عبارة المرور الجديدة"
@@ -57,6 +172,9 @@ msgstr "تأكيد عبارة المرور"
 msgid "Confirm password"
 msgstr "تأكيد كلمة المرور"
 
+msgid "Continue"
+msgstr ""
+
 msgid "Copied!"
 msgstr "منسوخ!"
 
@@ -65,6 +183,12 @@ msgstr "نسخ"
 
 msgid "Copy it now — it will not be shown again."
 msgstr "انسخه الآن - لن يتم عرضه مرة أخرى."
+
+msgid "Could not load children."
+msgstr ""
+
+msgid "Could not resend the code."
+msgstr ""
 
 msgid "Create Encrypted Document"
 msgstr "إنشاء مستند مشفر"
@@ -81,34 +205,86 @@ msgstr "كلمة المرور الحالية"
 msgid "Decrypt"
 msgstr "فك التشفير"
 
+msgid "Delete permanently"
+msgstr ""
+
+msgid "descending"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "Directory entries"
+msgstr ""
+
+msgid "Directory navigation is disabled."
+msgstr ""
+
+msgid "Directory path"
+msgstr ""
+
 msgid "Disconnected. Attempting to reconnect..."
 msgstr "غير متصل. جارٍ محاولة إعادة الاتصال..."
 
 msgid "Dismiss"
 msgstr "رفض"
 
+msgid "Drag to reorder"
+msgstr ""
+
+msgid "Drag to reorder, use the move up and move down buttons, or press Alt plus Arrow Up or Arrow Down on an item."
+msgstr ""
+
+msgid "Duplicate item: %s"
+msgstr ""
+
+msgid "Duplicate token ignored: %s"
+msgstr ""
+
+msgid "Edit"
+msgstr "تحرير\""
+
+msgid "Edit list"
+msgstr ""
+
+msgid "Enabled"
+msgstr "ممكّن\""
+
 msgid "Encrypted Document"
 msgstr "وثيقة مشفرة"
 
-msgid ""
-"Enter your current passphrase and a new passphrase to change your encryption"
-" password."
+msgid "Enter the %s-digit code."
 msgstr ""
-"أدخل عبارة المرور الحالية وعبارة المرور الجديدة لتغيير كلمة مرور التشفير "
-"الخاصة بك."
+
+msgid "Enter value"
+msgstr ""
+
+msgid "Enter your current passphrase and a new passphrase to change your encryption password."
+msgstr "أدخل عبارة المرور الحالية وعبارة المرور الجديدة لتغيير كلمة مرور التشفير الخاصة بك."
 
 msgid "Enter your personal encryption passphrase to unlock your documents."
 msgstr "أدخل عبارة مرور التشفير الشخصية الخاصة بك لفتح مستنداتك."
 
-msgid ""
-"Enter your recovery key and a new passphrase to regain access to your "
-"encrypted documents."
+msgid "Enter your recovery key and a new passphrase to regain access to your encrypted documents."
+msgstr "أدخل مفتاح الاسترداد وعبارة المرور الجديدة لاستعادة الوصول إلى مستنداتك المشفرة."
+
+msgid "Expand %s"
 msgstr ""
-"أدخل مفتاح الاسترداد وعبارة المرور الجديدة لاستعادة الوصول إلى مستنداتك "
-"المشفرة."
 
 msgid "Fair"
 msgstr "عدل"
+
+msgid "File"
+msgstr "ملف\""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Folders and files"
+msgstr ""
+
+msgid "Grid size"
+msgstr ""
 
 msgid "Help"
 msgstr "مساعدة"
@@ -122,8 +298,20 @@ msgstr "إخفاء كلمة المرور"
 msgid "I have saved it"
 msgstr "لقد أنقذته"
 
+msgid "Image"
+msgstr "صورة\""
+
+msgid "Image could not be loaded"
+msgstr ""
+
+msgid "Image unavailable"
+msgstr ""
+
 msgid "Important:"
 msgstr "مهم:"
+
+msgid "In progress"
+msgstr ""
 
 msgid "Insert folder name"
 msgstr "أدخل اسم المجلد"
@@ -131,8 +319,62 @@ msgstr "أدخل اسم المجلد"
 msgid "Insert path"
 msgstr "أدخل المسار"
 
+msgid "item"
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Item %s"
+msgstr ""
+
+msgid "Item name cannot be empty."
+msgstr ""
+
+msgid "items"
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "Loading"
+msgstr ""
+
+msgid "Loading children…"
+msgstr ""
+
+msgid "Loading directory…"
+msgstr ""
+
+msgid "Loading media…"
+msgstr ""
+
+msgid "Loading options…"
+msgstr ""
+
+msgid "Loading…"
+msgstr "تحميل…\""
+
+msgid "Media"
+msgstr ""
+
+msgid "More actions"
+msgstr ""
+
+msgid "More actions (%s hidden)"
+msgstr ""
+
 msgid "More information"
 msgstr "مزيد من المعلومات"
+
+msgid "Move %s down"
+msgstr ""
+
+msgid "Move %s up"
+msgstr ""
+
+msgid "Navigation"
+msgstr ""
 
 msgid "New folder"
 msgstr "مجلد جديد"
@@ -146,14 +388,68 @@ msgstr "كلمة المرور الجديدة"
 msgid "New password must be different from the current password."
 msgstr "يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمة المرور الحالية."
 
+msgid "No actions available"
+msgstr ""
+
+msgid "No attachments"
+msgstr ""
+
 msgid "No entries found"
 msgstr "لم يتم العثور على إدخالات"
+
+msgid "No file selected"
+msgstr ""
+
+msgid "No image"
+msgstr ""
+
+msgid "No image selected"
+msgstr ""
+
+msgid "No items"
+msgstr ""
+
+msgid "No items to order."
+msgstr ""
+
+msgid "No items yet."
+msgstr ""
+
+msgid "No media items."
+msgstr ""
+
+msgid "No options found."
+msgstr ""
+
+msgid "No resource selected"
+msgstr ""
 
 msgid "No results match your search query"
 msgstr "لا توجد نتائج تطابق استعلام البحث الخاص بك"
 
+msgid "Off"
+msgstr ""
+
 msgid "OK"
 msgstr "موافق"
+
+msgid "On"
+msgstr ""
+
+msgid "One-time code"
+msgstr ""
+
+msgid "Opening %s…"
+msgstr ""
+
+msgid "Options could not be loaded."
+msgstr ""
+
+msgid "Options could not be loaded. Retry is available."
+msgstr ""
+
+msgid "Order updated"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "عبارة المرور"
@@ -176,6 +472,18 @@ msgstr "كلمات المرور غير متطابقة."
 msgid "Path"
 msgstr "طريق"
 
+msgid "Permission"
+msgstr ""
+
+msgid "Please correct the following errors:"
+msgstr ""
+
+msgid "Please enter a valid item name."
+msgstr ""
+
+msgid "Please enter a valid value."
+msgstr ""
+
 msgid "Please enter the current password."
 msgstr "الرجاء إدخال كلمة المرور الحالية."
 
@@ -193,6 +501,15 @@ msgstr "الرجاء إدخال عبارة المرور الخاصة بك."
 
 msgid "Please enter your recovery key."
 msgstr "الرجاء إدخال مفتاح الاسترداد الخاص بك."
+
+msgid "Please select a valid file."
+msgstr ""
+
+msgid "Please wait…"
+msgstr ""
+
+msgid "Press Enter to add a token. Paste a list to add several."
+msgstr ""
 
 msgid "Recover"
 msgstr "استرداد"
@@ -212,8 +529,59 @@ msgstr "مفتاح الاسترداد"
 msgid "Recovery Key"
 msgstr "مفتاح الاسترداد"
 
+msgid "Refresh"
+msgstr ""
+
+msgid "Refreshing directory…"
+msgstr ""
+
+msgid "Remote option"
+msgstr ""
+
 msgid "Remove"
 msgstr "إزالة"
+
+msgid "Remove %s"
+msgstr ""
+
+msgid "Removed"
+msgstr "تمت الإزالة\""
+
+msgid "Rename item %s"
+msgstr ""
+
+msgid "Resend code"
+msgstr ""
+
+msgid "Resend in %s seconds"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Resource"
+msgstr ""
+
+msgid "Retry"
+msgstr "أعد المحاولة\""
+
+msgid "Root"
+msgstr ""
+
+msgid "Save"
+msgstr "حفظ\""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Saving..."
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search options"
+msgstr ""
 
 msgid "Search within table"
 msgstr "البحث داخل الجدول"
@@ -221,23 +589,26 @@ msgstr "البحث داخل الجدول"
 msgid "Search..."
 msgstr "يبحث..."
 
-msgid ""
-"Set a password to encrypt this document. You will need this password to open"
-" the document in the future."
+msgid "Selected"
 msgstr ""
-"قم بتعيين كلمة مرور لتشفير هذا المستند. ستحتاج إلى كلمة المرور هذه لفتح "
-"المستند في المستقبل."
+
+msgid "Selected files"
+msgstr ""
+
+msgid "Selected items"
+msgstr ""
+
+msgid "Selected: %s"
+msgstr ""
+
+msgid "Set a password to encrypt this document. You will need this password to open the document in the future."
+msgstr "قم بتعيين كلمة مرور لتشفير هذا المستند. ستحتاج إلى كلمة المرور هذه لفتح المستند في المستقبل."
 
 msgid "Set Document Password"
 msgstr "تعيين كلمة مرور المستند"
 
-msgid ""
-"Set up a personal encryption passphrase. This passphrase will unlock all "
-"your encrypted documents — you will not need separate passwords for each "
-"document."
-msgstr ""
-"قم بإعداد عبارة مرور التشفير الشخصية. ستؤدي عبارة المرور هذه إلى فتح جميع "
-"مستنداتك المشفرة، ولن تحتاج إلى كلمات مرور منفصلة لكل مستند."
+msgid "Set up a personal encryption passphrase. This passphrase will unlock all your encrypted documents — you will not need separate passwords for each document."
+msgstr "قم بإعداد عبارة مرور التشفير الشخصية. ستؤدي عبارة المرور هذه إلى فتح جميع مستنداتك المشفرة، ولن تحتاج إلى كلمات مرور منفصلة لكل مستند."
 
 msgid "Set Up Encryption"
 msgstr "إعداد التشفير"
@@ -245,20 +616,26 @@ msgstr "إعداد التشفير"
 msgid "Set Up Personal Encryption"
 msgstr "إعداد التشفير الشخصي"
 
+msgid "Settings"
+msgstr ""
+
+msgid "Settings could not be saved."
+msgstr ""
+
 msgid "Show passphrase"
 msgstr "إظهار عبارة المرور"
 
 msgid "Show password"
 msgstr "إظهار كلمة المرور"
 
-msgid ""
-"Store it somewhere safe (e.g., a password manager, printed copy). If you "
-"forget your passphrase, this is the ONLY way to recover your encrypted "
-"documents. We cannot recover it for you."
+msgid "Sortable list"
 msgstr ""
-"قم بتخزينه في مكان آمن (على سبيل المثال، مدير كلمات المرور، نسخة مطبوعة). "
-"إذا نسيت عبارة المرور الخاصة بك، فهذه هي الطريقة الوحيدة لاستعادة مستنداتك "
-"المشفرة. لا يمكننا استعادتها لك."
+
+msgid "Sorting"
+msgstr ""
+
+msgid "Store it somewhere safe (e.g., a password manager, printed copy). If you forget your passphrase, this is the ONLY way to recover your encrypted documents. We cannot recover it for you."
+msgstr "قم بتخزينه في مكان آمن (على سبيل المثال، مدير كلمات المرور، نسخة مطبوعة). إذا نسيت عبارة المرور الخاصة بك، فهذه هي الطريقة الوحيدة لاستعادة مستنداتك المشفرة. لا يمكننا استعادتها لك."
 
 msgid "Strong"
 msgstr "قوي"
@@ -269,22 +646,74 @@ msgstr "إرسال"
 msgid "System message"
 msgstr "رسالة النظام"
 
-msgid ""
-"This document is end-to-end encrypted. Enter the password to decrypt it."
+msgid "The changes could not be saved. Please try again."
+msgstr ""
+
+msgid "The code could not be verified."
+msgstr ""
+
+msgid "The directory could not be loaded."
+msgstr ""
+
+msgid "The directory request failed. Please try again."
+msgstr ""
+
+msgid "The file picker could not be opened."
+msgstr ""
+
+msgid "The form could not be read. Please try again."
+msgstr ""
+
+msgid "The operation was cancelled."
+msgstr ""
+
+msgid "The selected files could not be validated."
+msgstr ""
+
+msgid "The token could not be created."
+msgstr ""
+
+msgid "This action cannot be undone."
+msgstr ""
+
+msgid "This directory is empty."
+msgstr ""
+
+msgid "This document is end-to-end encrypted. Enter the password to decrypt it."
 msgstr "هذه الوثيقة مشفرة من طرف إلى طرف. أدخل كلمة المرور لفك تشفيرها."
+
+msgid "This field could not be validated."
+msgstr ""
+
+msgid "This field is required."
+msgstr "هذه الخانة مطلوبه.\""
 
 msgid "This is your recovery key."
 msgstr "هذا هو مفتاح الاسترداد الخاص بك."
 
-msgid ""
-"This passphrase is separate from your login password. If you lose it, your "
-"encrypted documents cannot be recovered."
+msgid "This passphrase is separate from your login password. If you lose it, your encrypted documents cannot be recovered."
+msgstr "عبارة المرور هذه منفصلة عن كلمة مرور تسجيل الدخول الخاصة بك. إذا فقدت ذلك، لا يمكن استرداد المستندات المشفرة الخاصة بك."
+
+msgid "Tokens"
 msgstr ""
-"عبارة المرور هذه منفصلة عن كلمة مرور تسجيل الدخول الخاصة بك. إذا فقدت ذلك، "
-"لا يمكن استرداد المستندات المشفرة الخاصة بك."
+
+msgid "Tree"
+msgstr ""
+
+msgid "Type at least %s characters to search."
+msgstr ""
 
 msgid "Type to search"
 msgstr "اكتب للبحث"
+
+msgid "Type to search for options."
+msgstr ""
+
+msgid "Unable to load image"
+msgstr ""
+
+msgid "Unable to load resource"
+msgstr ""
 
 msgid "Unlock"
 msgstr "فتح"
@@ -295,14 +724,24 @@ msgstr "فتح التشفير"
 msgid "Untitled"
 msgstr "بدون عنوان"
 
+msgid "Use no more than %s characters."
+msgstr ""
+
+msgid "Value"
+msgstr "قيمة\""
+
 msgid "Very strong"
 msgstr "قوي جدا"
 
 msgid "Very weak"
 msgstr "ضعيف جدا"
 
+msgid "Waiting for the element was cancelled."
+msgstr ""
+
 msgid "Warning! Some data is unsaved"
 msgstr "تحذير! لم يتم حفظ بعض البيانات"
 
 msgid "Weak"
 msgstr "ضعيف"
+

@@ -4,9 +4,53 @@
 #
 msgid ""
 msgstr ""
-"Language: ko\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ko\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "%s (%s)"
+msgstr ""
+
+msgid "%s %s selected"
+msgstr ""
+
+msgid "%s entries."
+msgstr ""
+
+msgid "%s item selected"
+msgstr ""
+
+msgid "%s items selected"
+msgstr ""
+
+msgid "%s moved to position %s of %s."
+msgstr ""
+
+msgid "%s options available."
+msgstr ""
+
+msgid "%s removed. %s items remain."
+msgstr ""
+
+msgid "%s rows by %s columns"
+msgstr ""
+
+msgid "%s rows by 1 column"
+msgstr ""
+
+msgid "%s tokens selected."
+msgstr ""
+
+msgid "1 row by %s columns"
+msgstr ""
+
+msgid "1 row by 1 column"
+msgstr ""
+
+msgid "1 token selected."
+msgstr ""
+
+msgid "A maximum of %s tokens is allowed."
+msgstr ""
 
 msgid "Account password"
 msgstr "계정 비밀번호"
@@ -14,8 +58,53 @@ msgstr "계정 비밀번호"
 msgid "Action completed"
 msgstr "작업 완료"
 
+msgid "Actions"
+msgstr ""
+
 msgid "Add"
 msgstr "추가"
+
+msgid "Add a token"
+msgstr ""
+
+msgid "Add attachments"
+msgstr ""
+
+msgid "Add item"
+msgstr ""
+
+msgid "All categories"
+msgstr "모든 카테고리\""
+
+msgid "Alternative text"
+msgstr ""
+
+msgid "Application menu"
+msgstr ""
+
+msgid "Are you sure you want to continue?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected item?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected items?"
+msgstr ""
+
+msgid "ascending"
+msgstr ""
+
+msgid "Attachments"
+msgstr ""
+
+msgid "Available items"
+msgstr ""
+
+msgid "Avatar"
+msgstr ""
+
+msgid "Back"
+msgstr ""
 
 msgid "Cancel"
 msgstr "취소"
@@ -32,16 +121,44 @@ msgstr "암호 변경"
 msgid "Change Password"
 msgstr "비밀번호 변경"
 
-msgid ""
-"Change the document password. After changing, you must share the new "
-"password with all collaborators."
+msgid "Change the document password. After changing, you must share the new password with all collaborators."
 msgstr "문서 비밀번호를 변경하세요. 변경한 후에는 모든 공동작업자와 새 비밀번호를 공유해야 합니다."
 
 msgid "Changing encryption keys requires confirming your account password."
 msgstr "암호화 키를 변경하려면 계정 비밀번호를 확인해야 합니다."
 
+msgid "Children loaded."
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Choose an action"
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "Choose image"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Clear selection"
+msgstr ""
+
 msgid "Close"
 msgstr "닫기"
+
+msgid "Collapse %s"
+msgstr ""
+
+msgid "Confirm action"
+msgstr ""
+
+msgid "Confirm deletion"
+msgstr "삭제 확인"
 
 msgid "Confirm new passphrase"
 msgstr "새 암호 확인"
@@ -55,6 +172,9 @@ msgstr "암호 확인"
 msgid "Confirm password"
 msgstr "비밀번호 확인"
 
+msgid "Continue"
+msgstr ""
+
 msgid "Copied!"
 msgstr "복사되었습니다!"
 
@@ -63,6 +183,12 @@ msgstr "복사"
 
 msgid "Copy it now — it will not be shown again."
 msgstr "지금 복사하세요. 다시 표시되지 않습니다."
+
+msgid "Could not load children."
+msgstr ""
+
+msgid "Could not resend the code."
+msgstr ""
 
 msgid "Create Encrypted Document"
 msgstr "암호화된 문서 생성"
@@ -79,30 +205,86 @@ msgstr "현재 비밀번호"
 msgid "Decrypt"
 msgstr "암호 해독"
 
+msgid "Delete permanently"
+msgstr ""
+
+msgid "descending"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "Directory entries"
+msgstr ""
+
+msgid "Directory navigation is disabled."
+msgstr ""
+
+msgid "Directory path"
+msgstr ""
+
 msgid "Disconnected. Attempting to reconnect..."
 msgstr "연결이 끊어졌습니다. 다시 연결을 시도하는 중..."
 
 msgid "Dismiss"
 msgstr "해고하다"
 
+msgid "Drag to reorder"
+msgstr ""
+
+msgid "Drag to reorder, use the move up and move down buttons, or press Alt plus Arrow Up or Arrow Down on an item."
+msgstr ""
+
+msgid "Duplicate item: %s"
+msgstr ""
+
+msgid "Duplicate token ignored: %s"
+msgstr ""
+
+msgid "Edit"
+msgstr "편집\""
+
+msgid "Edit list"
+msgstr ""
+
+msgid "Enabled"
+msgstr "활성화됨\""
+
 msgid "Encrypted Document"
 msgstr "암호화된 문서"
 
-msgid ""
-"Enter your current passphrase and a new passphrase to change your encryption"
-" password."
+msgid "Enter the %s-digit code."
+msgstr ""
+
+msgid "Enter value"
+msgstr ""
+
+msgid "Enter your current passphrase and a new passphrase to change your encryption password."
 msgstr "암호화 비밀번호를 변경하려면 현재 비밀번호 문구와 새 비밀번호 문구를 입력하세요."
 
 msgid "Enter your personal encryption passphrase to unlock your documents."
 msgstr "문서의 잠금을 해제하려면 개인 암호화 암호를 입력하세요."
 
-msgid ""
-"Enter your recovery key and a new passphrase to regain access to your "
-"encrypted documents."
+msgid "Enter your recovery key and a new passphrase to regain access to your encrypted documents."
 msgstr "암호화된 문서에 다시 액세스하려면 복구 키와 새 암호를 입력하세요."
+
+msgid "Expand %s"
+msgstr ""
 
 msgid "Fair"
 msgstr "공정한"
+
+msgid "File"
+msgstr "파일\""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Folders and files"
+msgstr ""
+
+msgid "Grid size"
+msgstr ""
 
 msgid "Help"
 msgstr "도움말"
@@ -116,8 +298,20 @@ msgstr "비밀번호 숨기기"
 msgid "I have saved it"
 msgstr "저장했습니다"
 
+msgid "Image"
+msgstr "이미지\""
+
+msgid "Image could not be loaded"
+msgstr ""
+
+msgid "Image unavailable"
+msgstr ""
+
 msgid "Important:"
 msgstr "중요한:"
+
+msgid "In progress"
+msgstr ""
 
 msgid "Insert folder name"
 msgstr "폴더 이름 삽입"
@@ -125,8 +319,62 @@ msgstr "폴더 이름 삽입"
 msgid "Insert path"
 msgstr "경로 삽입"
 
+msgid "item"
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Item %s"
+msgstr ""
+
+msgid "Item name cannot be empty."
+msgstr ""
+
+msgid "items"
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "Loading"
+msgstr ""
+
+msgid "Loading children…"
+msgstr ""
+
+msgid "Loading directory…"
+msgstr ""
+
+msgid "Loading media…"
+msgstr ""
+
+msgid "Loading options…"
+msgstr ""
+
+msgid "Loading…"
+msgstr "로드 중…\""
+
+msgid "Media"
+msgstr ""
+
+msgid "More actions"
+msgstr ""
+
+msgid "More actions (%s hidden)"
+msgstr ""
+
 msgid "More information"
 msgstr "추가 정보"
+
+msgid "Move %s down"
+msgstr ""
+
+msgid "Move %s up"
+msgstr ""
+
+msgid "Navigation"
+msgstr ""
 
 msgid "New folder"
 msgstr "새 폴더"
@@ -140,14 +388,68 @@ msgstr "새 비밀번호"
 msgid "New password must be different from the current password."
 msgstr "새 비밀번호는 현재 비밀번호와 달라야 합니다."
 
+msgid "No actions available"
+msgstr ""
+
+msgid "No attachments"
+msgstr ""
+
 msgid "No entries found"
 msgstr "항목을 찾을 수 없습니다"
+
+msgid "No file selected"
+msgstr ""
+
+msgid "No image"
+msgstr ""
+
+msgid "No image selected"
+msgstr ""
+
+msgid "No items"
+msgstr ""
+
+msgid "No items to order."
+msgstr ""
+
+msgid "No items yet."
+msgstr ""
+
+msgid "No media items."
+msgstr ""
+
+msgid "No options found."
+msgstr ""
+
+msgid "No resource selected"
+msgstr ""
 
 msgid "No results match your search query"
 msgstr "검색어와 일치하는 결과가 없습니다."
 
+msgid "Off"
+msgstr ""
+
 msgid "OK"
 msgstr "확인"
+
+msgid "On"
+msgstr ""
+
+msgid "One-time code"
+msgstr ""
+
+msgid "Opening %s…"
+msgstr ""
+
+msgid "Options could not be loaded."
+msgstr ""
+
+msgid "Options could not be loaded. Retry is available."
+msgstr ""
+
+msgid "Order updated"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "비밀번호 문구"
@@ -170,6 +472,18 @@ msgstr "비밀번호가 일치하지 않습니다."
 msgid "Path"
 msgstr "길"
 
+msgid "Permission"
+msgstr ""
+
+msgid "Please correct the following errors:"
+msgstr ""
+
+msgid "Please enter a valid item name."
+msgstr ""
+
+msgid "Please enter a valid value."
+msgstr ""
+
 msgid "Please enter the current password."
 msgstr "현재 비밀번호를 입력해주세요."
 
@@ -187,6 +501,15 @@ msgstr "암호를 입력하세요."
 
 msgid "Please enter your recovery key."
 msgstr "복구 키를 입력하세요."
+
+msgid "Please select a valid file."
+msgstr ""
+
+msgid "Please wait…"
+msgstr ""
+
+msgid "Press Enter to add a token. Paste a list to add several."
+msgstr ""
 
 msgid "Recover"
 msgstr "복구"
@@ -206,8 +529,59 @@ msgstr "복구 키"
 msgid "Recovery Key"
 msgstr "복구 키"
 
+msgid "Refresh"
+msgstr ""
+
+msgid "Refreshing directory…"
+msgstr ""
+
+msgid "Remote option"
+msgstr ""
+
 msgid "Remove"
 msgstr "제거"
+
+msgid "Remove %s"
+msgstr ""
+
+msgid "Removed"
+msgstr "제거됨\""
+
+msgid "Rename item %s"
+msgstr ""
+
+msgid "Resend code"
+msgstr ""
+
+msgid "Resend in %s seconds"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Resource"
+msgstr ""
+
+msgid "Retry"
+msgstr "다시 해 보다\""
+
+msgid "Root"
+msgstr ""
+
+msgid "Save"
+msgstr "저장\""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Saving..."
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search options"
+msgstr ""
 
 msgid "Search within table"
 msgstr "테이블 내에서 검색"
@@ -215,20 +589,26 @@ msgstr "테이블 내에서 검색"
 msgid "Search..."
 msgstr "검색..."
 
-msgid ""
-"Set a password to encrypt this document. You will need this password to open"
-" the document in the future."
+msgid "Selected"
+msgstr ""
+
+msgid "Selected files"
+msgstr ""
+
+msgid "Selected items"
+msgstr ""
+
+msgid "Selected: %s"
+msgstr ""
+
+msgid "Set a password to encrypt this document. You will need this password to open the document in the future."
 msgstr "이 문서를 암호화하려면 비밀번호를 설정하세요. 나중에 문서를 열려면 이 비밀번호가 필요합니다."
 
 msgid "Set Document Password"
 msgstr "문서 비밀번호 설정"
 
-msgid ""
-"Set up a personal encryption passphrase. This passphrase will unlock all "
-"your encrypted documents — you will not need separate passwords for each "
-"document."
-msgstr ""
-"개인 암호화 암호를 설정하세요. 이 암호는 암호화된 모든 문서의 잠금을 해제하므로 각 문서에 대해 별도의 암호가 필요하지 않습니다."
+msgid "Set up a personal encryption passphrase. This passphrase will unlock all your encrypted documents — you will not need separate passwords for each document."
+msgstr "개인 암호화 암호를 설정하세요. 이 암호는 암호화된 모든 문서의 잠금을 해제하므로 각 문서에 대해 별도의 암호가 필요하지 않습니다."
 
 msgid "Set Up Encryption"
 msgstr "암호화 설정"
@@ -236,19 +616,26 @@ msgstr "암호화 설정"
 msgid "Set Up Personal Encryption"
 msgstr "개인 암호화 설정"
 
+msgid "Settings"
+msgstr ""
+
+msgid "Settings could not be saved."
+msgstr ""
+
 msgid "Show passphrase"
 msgstr "암호 표시"
 
 msgid "Show password"
 msgstr "비밀번호 표시"
 
-msgid ""
-"Store it somewhere safe (e.g., a password manager, printed copy). If you "
-"forget your passphrase, this is the ONLY way to recover your encrypted "
-"documents. We cannot recover it for you."
+msgid "Sortable list"
 msgstr ""
-"안전한 곳에 보관하세요(예: 비밀번호 관리자, 인쇄본). 암호 문구를 잊어버린 경우 이것이 암호화된 문서를 복구할 수 있는 유일한 "
-"방법입니다. 우리는 당신을 위해 그것을 복구할 수 없습니다."
+
+msgid "Sorting"
+msgstr ""
+
+msgid "Store it somewhere safe (e.g., a password manager, printed copy). If you forget your passphrase, this is the ONLY way to recover your encrypted documents. We cannot recover it for you."
+msgstr "안전한 곳에 보관하세요(예: 비밀번호 관리자, 인쇄본). 암호 문구를 잊어버린 경우 이것이 암호화된 문서를 복구할 수 있는 유일한 방법입니다. 우리는 당신을 위해 그것을 복구할 수 없습니다."
 
 msgid "Strong"
 msgstr "굵게"
@@ -259,20 +646,74 @@ msgstr "제출"
 msgid "System message"
 msgstr "시스템 메시지"
 
-msgid ""
-"This document is end-to-end encrypted. Enter the password to decrypt it."
+msgid "The changes could not be saved. Please try again."
+msgstr ""
+
+msgid "The code could not be verified."
+msgstr ""
+
+msgid "The directory could not be loaded."
+msgstr ""
+
+msgid "The directory request failed. Please try again."
+msgstr ""
+
+msgid "The file picker could not be opened."
+msgstr ""
+
+msgid "The form could not be read. Please try again."
+msgstr ""
+
+msgid "The operation was cancelled."
+msgstr ""
+
+msgid "The selected files could not be validated."
+msgstr ""
+
+msgid "The token could not be created."
+msgstr ""
+
+msgid "This action cannot be undone."
+msgstr ""
+
+msgid "This directory is empty."
+msgstr ""
+
+msgid "This document is end-to-end encrypted. Enter the password to decrypt it."
 msgstr "이 문서는 엔드투엔드 암호화되어 있습니다. 암호를 입력하여 해독하세요."
+
+msgid "This field could not be validated."
+msgstr ""
+
+msgid "This field is required."
+msgstr "이 필드는 필수입니다.\""
 
 msgid "This is your recovery key."
 msgstr "이것이 복구 키입니다."
 
-msgid ""
-"This passphrase is separate from your login password. If you lose it, your "
-"encrypted documents cannot be recovered."
+msgid "This passphrase is separate from your login password. If you lose it, your encrypted documents cannot be recovered."
 msgstr "이 암호는 로그인 암호와 별개입니다. 분실한 경우 암호화된 문서를 복구할 수 없습니다."
+
+msgid "Tokens"
+msgstr ""
+
+msgid "Tree"
+msgstr ""
+
+msgid "Type at least %s characters to search."
+msgstr ""
 
 msgid "Type to search"
 msgstr "검색어를 입력하세요."
+
+msgid "Type to search for options."
+msgstr ""
+
+msgid "Unable to load image"
+msgstr ""
+
+msgid "Unable to load resource"
+msgstr ""
 
 msgid "Unlock"
 msgstr "잠금 해제"
@@ -283,14 +724,24 @@ msgstr "암호화 잠금 해제"
 msgid "Untitled"
 msgstr "제목 없음"
 
+msgid "Use no more than %s characters."
+msgstr ""
+
+msgid "Value"
+msgstr "값\""
+
 msgid "Very strong"
 msgstr "매우 강함"
 
 msgid "Very weak"
 msgstr "매우 약함"
 
+msgid "Waiting for the element was cancelled."
+msgstr ""
+
 msgid "Warning! Some data is unsaved"
 msgstr "경고! 일부 데이터가 저장되지 않았습니다."
 
 msgid "Weak"
 msgstr "약한"
+

@@ -4,9 +4,53 @@
 #
 msgid ""
 msgstr ""
-"Language: zh_Hans\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "%s (%s)"
+msgstr ""
+
+msgid "%s %s selected"
+msgstr ""
+
+msgid "%s entries."
+msgstr ""
+
+msgid "%s item selected"
+msgstr ""
+
+msgid "%s items selected"
+msgstr ""
+
+msgid "%s moved to position %s of %s."
+msgstr ""
+
+msgid "%s options available."
+msgstr ""
+
+msgid "%s removed. %s items remain."
+msgstr ""
+
+msgid "%s rows by %s columns"
+msgstr ""
+
+msgid "%s rows by 1 column"
+msgstr ""
+
+msgid "%s tokens selected."
+msgstr ""
+
+msgid "1 row by %s columns"
+msgstr ""
+
+msgid "1 row by 1 column"
+msgstr ""
+
+msgid "1 token selected."
+msgstr ""
+
+msgid "A maximum of %s tokens is allowed."
+msgstr ""
 
 msgid "Account password"
 msgstr "账户密码"
@@ -14,8 +58,53 @@ msgstr "账户密码"
 msgid "Action completed"
 msgstr "行动已完成"
 
+msgid "Actions"
+msgstr ""
+
 msgid "Add"
 msgstr "添加"
+
+msgid "Add a token"
+msgstr ""
+
+msgid "Add attachments"
+msgstr ""
+
+msgid "Add item"
+msgstr ""
+
+msgid "All categories"
+msgstr "所有类别\""
+
+msgid "Alternative text"
+msgstr ""
+
+msgid "Application menu"
+msgstr ""
+
+msgid "Are you sure you want to continue?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected item?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected items?"
+msgstr ""
+
+msgid "ascending"
+msgstr ""
+
+msgid "Attachments"
+msgstr ""
+
+msgid "Available items"
+msgstr ""
+
+msgid "Avatar"
+msgstr ""
+
+msgid "Back"
+msgstr ""
 
 msgid "Cancel"
 msgstr "取消"
@@ -32,16 +121,44 @@ msgstr "更改密码短语"
 msgid "Change Password"
 msgstr "更改密码"
 
-msgid ""
-"Change the document password. After changing, you must share the new "
-"password with all collaborators."
+msgid "Change the document password. After changing, you must share the new password with all collaborators."
 msgstr "更改文档密码。更改后，您必须与所有协作者共享新密码。"
 
 msgid "Changing encryption keys requires confirming your account password."
 msgstr "更改加密密钥需要确认您的帐户密码。"
 
+msgid "Children loaded."
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Choose an action"
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "Choose image"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Clear selection"
+msgstr ""
+
 msgid "Close"
 msgstr "关闭"
+
+msgid "Collapse %s"
+msgstr ""
+
+msgid "Confirm action"
+msgstr ""
+
+msgid "Confirm deletion"
+msgstr "确认删除"
 
 msgid "Confirm new passphrase"
 msgstr "确认新密码"
@@ -55,6 +172,9 @@ msgstr "确认密码"
 msgid "Confirm password"
 msgstr "确认密码"
 
+msgid "Continue"
+msgstr ""
+
 msgid "Copied!"
 msgstr "复制了！"
 
@@ -63,6 +183,12 @@ msgstr "复制"
 
 msgid "Copy it now — it will not be shown again."
 msgstr "立即复制它 - 它不会再次显示。"
+
+msgid "Could not load children."
+msgstr ""
+
+msgid "Could not resend the code."
+msgstr ""
 
 msgid "Create Encrypted Document"
 msgstr "创建加密文档"
@@ -79,30 +205,86 @@ msgstr "当前密码"
 msgid "Decrypt"
 msgstr "解密"
 
+msgid "Delete permanently"
+msgstr ""
+
+msgid "descending"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "Directory entries"
+msgstr ""
+
+msgid "Directory navigation is disabled."
+msgstr ""
+
+msgid "Directory path"
+msgstr ""
+
 msgid "Disconnected. Attempting to reconnect..."
 msgstr "已断开连接。正在尝试重新连接..."
 
 msgid "Dismiss"
 msgstr "解雇"
 
+msgid "Drag to reorder"
+msgstr ""
+
+msgid "Drag to reorder, use the move up and move down buttons, or press Alt plus Arrow Up or Arrow Down on an item."
+msgstr ""
+
+msgid "Duplicate item: %s"
+msgstr ""
+
+msgid "Duplicate token ignored: %s"
+msgstr ""
+
+msgid "Edit"
+msgstr "编辑\""
+
+msgid "Edit list"
+msgstr ""
+
+msgid "Enabled"
+msgstr "启用\""
+
 msgid "Encrypted Document"
 msgstr "加密文档"
 
-msgid ""
-"Enter your current passphrase and a new passphrase to change your encryption"
-" password."
+msgid "Enter the %s-digit code."
+msgstr ""
+
+msgid "Enter value"
+msgstr ""
+
+msgid "Enter your current passphrase and a new passphrase to change your encryption password."
 msgstr "输入您当前的密码和新密码以更改您的加密密码。"
 
 msgid "Enter your personal encryption passphrase to unlock your documents."
 msgstr "输入您的个人加密密码以解锁您的文档。"
 
-msgid ""
-"Enter your recovery key and a new passphrase to regain access to your "
-"encrypted documents."
+msgid "Enter your recovery key and a new passphrase to regain access to your encrypted documents."
 msgstr "输入您的恢复密钥和新密码以重新获得对加密文档的访问权限。"
+
+msgid "Expand %s"
+msgstr ""
 
 msgid "Fair"
 msgstr "一般"
+
+msgid "File"
+msgstr "文件\""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Folders and files"
+msgstr ""
+
+msgid "Grid size"
+msgstr ""
 
 msgid "Help"
 msgstr "帮助"
@@ -116,8 +298,20 @@ msgstr "隐藏密码"
 msgid "I have saved it"
 msgstr "我已经保存了"
 
+msgid "Image"
+msgstr "图像\""
+
+msgid "Image could not be loaded"
+msgstr ""
+
+msgid "Image unavailable"
+msgstr ""
+
 msgid "Important:"
 msgstr "重要的："
+
+msgid "In progress"
+msgstr ""
 
 msgid "Insert folder name"
 msgstr "插入文件夹名称"
@@ -125,8 +319,62 @@ msgstr "插入文件夹名称"
 msgid "Insert path"
 msgstr "插入路径"
 
+msgid "item"
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Item %s"
+msgstr ""
+
+msgid "Item name cannot be empty."
+msgstr ""
+
+msgid "items"
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "Loading"
+msgstr ""
+
+msgid "Loading children…"
+msgstr ""
+
+msgid "Loading directory…"
+msgstr ""
+
+msgid "Loading media…"
+msgstr ""
+
+msgid "Loading options…"
+msgstr ""
+
+msgid "Loading…"
+msgstr "加载中…\""
+
+msgid "Media"
+msgstr ""
+
+msgid "More actions"
+msgstr ""
+
+msgid "More actions (%s hidden)"
+msgstr ""
+
 msgid "More information"
 msgstr "更多信息"
+
+msgid "Move %s down"
+msgstr ""
+
+msgid "Move %s up"
+msgstr ""
+
+msgid "Navigation"
+msgstr ""
 
 msgid "New folder"
 msgstr "新建文件夹"
@@ -140,14 +388,68 @@ msgstr "新密码"
 msgid "New password must be different from the current password."
 msgstr "新密码必须与当前密码不同。"
 
+msgid "No actions available"
+msgstr ""
+
+msgid "No attachments"
+msgstr ""
+
 msgid "No entries found"
 msgstr "没有找到条目"
+
+msgid "No file selected"
+msgstr ""
+
+msgid "No image"
+msgstr ""
+
+msgid "No image selected"
+msgstr ""
+
+msgid "No items"
+msgstr ""
+
+msgid "No items to order."
+msgstr ""
+
+msgid "No items yet."
+msgstr ""
+
+msgid "No media items."
+msgstr ""
+
+msgid "No options found."
+msgstr ""
+
+msgid "No resource selected"
+msgstr ""
 
 msgid "No results match your search query"
 msgstr "没有结果与您的搜索查询匹配"
 
+msgid "Off"
+msgstr ""
+
 msgid "OK"
 msgstr "确定"
+
+msgid "On"
+msgstr ""
+
+msgid "One-time code"
+msgstr ""
+
+msgid "Opening %s…"
+msgstr ""
+
+msgid "Options could not be loaded."
+msgstr ""
+
+msgid "Options could not be loaded. Retry is available."
+msgstr ""
+
+msgid "Order updated"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "密码短语"
@@ -170,6 +472,18 @@ msgstr "密码不匹配。"
 msgid "Path"
 msgstr "路径"
 
+msgid "Permission"
+msgstr ""
+
+msgid "Please correct the following errors:"
+msgstr ""
+
+msgid "Please enter a valid item name."
+msgstr ""
+
+msgid "Please enter a valid value."
+msgstr ""
+
 msgid "Please enter the current password."
 msgstr "请输入当前密码。"
 
@@ -187,6 +501,15 @@ msgstr "请输入您的密码。"
 
 msgid "Please enter your recovery key."
 msgstr "请输入您的恢复密钥。"
+
+msgid "Please select a valid file."
+msgstr ""
+
+msgid "Please wait…"
+msgstr ""
+
+msgid "Press Enter to add a token. Paste a list to add several."
+msgstr ""
 
 msgid "Recover"
 msgstr "恢复"
@@ -206,8 +529,59 @@ msgstr "恢复密钥"
 msgid "Recovery Key"
 msgstr "恢复密钥"
 
+msgid "Refresh"
+msgstr ""
+
+msgid "Refreshing directory…"
+msgstr ""
+
+msgid "Remote option"
+msgstr ""
+
 msgid "Remove"
 msgstr "消除"
+
+msgid "Remove %s"
+msgstr ""
+
+msgid "Removed"
+msgstr "已删除\""
+
+msgid "Rename item %s"
+msgstr ""
+
+msgid "Resend code"
+msgstr ""
+
+msgid "Resend in %s seconds"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Resource"
+msgstr ""
+
+msgid "Retry"
+msgstr "重试\""
+
+msgid "Root"
+msgstr ""
+
+msgid "Save"
+msgstr "保存\""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Saving..."
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search options"
+msgstr ""
 
 msgid "Search within table"
 msgstr "表内搜索"
@@ -215,18 +589,25 @@ msgstr "表内搜索"
 msgid "Search..."
 msgstr "搜索..."
 
-msgid ""
-"Set a password to encrypt this document. You will need this password to open"
-" the document in the future."
+msgid "Selected"
+msgstr ""
+
+msgid "Selected files"
+msgstr ""
+
+msgid "Selected items"
+msgstr ""
+
+msgid "Selected: %s"
+msgstr ""
+
+msgid "Set a password to encrypt this document. You will need this password to open the document in the future."
 msgstr "设置密码以加密该文档。您将来将需要此密码才能打开该文档。"
 
 msgid "Set Document Password"
 msgstr "设置文档密码"
 
-msgid ""
-"Set up a personal encryption passphrase. This passphrase will unlock all "
-"your encrypted documents — you will not need separate passwords for each "
-"document."
+msgid "Set up a personal encryption passphrase. This passphrase will unlock all your encrypted documents — you will not need separate passwords for each document."
 msgstr "设置个人加密密码。此密码将解锁您的所有加密文档 - 您不需要为每个文档设置单独的密码。"
 
 msgid "Set Up Encryption"
@@ -235,16 +616,25 @@ msgstr "设置加密"
 msgid "Set Up Personal Encryption"
 msgstr "设置个人加密"
 
+msgid "Settings"
+msgstr ""
+
+msgid "Settings could not be saved."
+msgstr ""
+
 msgid "Show passphrase"
 msgstr "显示密码"
 
 msgid "Show password"
 msgstr "显示密码"
 
-msgid ""
-"Store it somewhere safe (e.g., a password manager, printed copy). If you "
-"forget your passphrase, this is the ONLY way to recover your encrypted "
-"documents. We cannot recover it for you."
+msgid "Sortable list"
+msgstr ""
+
+msgid "Sorting"
+msgstr ""
+
+msgid "Store it somewhere safe (e.g., a password manager, printed copy). If you forget your passphrase, this is the ONLY way to recover your encrypted documents. We cannot recover it for you."
 msgstr "将其存放在安全的地方（例如密码管理器、打印副本）。如果您忘记了密码，这是恢复加密文档的唯一方法。我们无法为您恢复。"
 
 msgid "Strong"
@@ -256,20 +646,74 @@ msgstr "提交"
 msgid "System message"
 msgstr "系统消息"
 
-msgid ""
-"This document is end-to-end encrypted. Enter the password to decrypt it."
+msgid "The changes could not be saved. Please try again."
+msgstr ""
+
+msgid "The code could not be verified."
+msgstr ""
+
+msgid "The directory could not be loaded."
+msgstr ""
+
+msgid "The directory request failed. Please try again."
+msgstr ""
+
+msgid "The file picker could not be opened."
+msgstr ""
+
+msgid "The form could not be read. Please try again."
+msgstr ""
+
+msgid "The operation was cancelled."
+msgstr ""
+
+msgid "The selected files could not be validated."
+msgstr ""
+
+msgid "The token could not be created."
+msgstr ""
+
+msgid "This action cannot be undone."
+msgstr ""
+
+msgid "This directory is empty."
+msgstr ""
+
+msgid "This document is end-to-end encrypted. Enter the password to decrypt it."
 msgstr "该文档采用端到端加密。输入密码以解密。"
+
+msgid "This field could not be validated."
+msgstr ""
+
+msgid "This field is required."
+msgstr "此字段是必需的。\""
 
 msgid "This is your recovery key."
 msgstr "这是您的恢复密钥。"
 
-msgid ""
-"This passphrase is separate from your login password. If you lose it, your "
-"encrypted documents cannot be recovered."
+msgid "This passphrase is separate from your login password. If you lose it, your encrypted documents cannot be recovered."
 msgstr "该密码与您的登录密码是分开的。如果丢失，您的加密文档将无法恢复。"
+
+msgid "Tokens"
+msgstr ""
+
+msgid "Tree"
+msgstr ""
+
+msgid "Type at least %s characters to search."
+msgstr ""
 
 msgid "Type to search"
 msgstr "输入搜索"
+
+msgid "Type to search for options."
+msgstr ""
+
+msgid "Unable to load image"
+msgstr ""
+
+msgid "Unable to load resource"
+msgstr ""
 
 msgid "Unlock"
 msgstr "解锁"
@@ -280,14 +724,24 @@ msgstr "解锁加密"
 msgid "Untitled"
 msgstr "无题"
 
+msgid "Use no more than %s characters."
+msgstr ""
+
+msgid "Value"
+msgstr "价值\""
+
 msgid "Very strong"
 msgstr "非常强"
 
 msgid "Very weak"
 msgstr "非常弱"
 
+msgid "Waiting for the element was cancelled."
+msgstr ""
+
 msgid "Warning! Some data is unsaved"
 msgstr "警告！部分数据未保存"
 
 msgid "Weak"
 msgstr "弱"
+

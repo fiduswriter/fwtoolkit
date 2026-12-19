@@ -4,9 +4,53 @@
 #
 msgid ""
 msgstr ""
-"Language: nb\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: nb\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "%s (%s)"
+msgstr ""
+
+msgid "%s %s selected"
+msgstr ""
+
+msgid "%s entries."
+msgstr ""
+
+msgid "%s item selected"
+msgstr ""
+
+msgid "%s items selected"
+msgstr ""
+
+msgid "%s moved to position %s of %s."
+msgstr ""
+
+msgid "%s options available."
+msgstr ""
+
+msgid "%s removed. %s items remain."
+msgstr ""
+
+msgid "%s rows by %s columns"
+msgstr ""
+
+msgid "%s rows by 1 column"
+msgstr ""
+
+msgid "%s tokens selected."
+msgstr ""
+
+msgid "1 row by %s columns"
+msgstr ""
+
+msgid "1 row by 1 column"
+msgstr ""
+
+msgid "1 token selected."
+msgstr ""
+
+msgid "A maximum of %s tokens is allowed."
+msgstr ""
 
 msgid "Account password"
 msgstr "Kontopassord"
@@ -14,8 +58,53 @@ msgstr "Kontopassord"
 msgid "Action completed"
 msgstr "Handlingen fullført"
 
+msgid "Actions"
+msgstr ""
+
 msgid "Add"
 msgstr "Legg til"
+
+msgid "Add a token"
+msgstr ""
+
+msgid "Add attachments"
+msgstr ""
+
+msgid "Add item"
+msgstr ""
+
+msgid "All categories"
+msgstr "Alle kategorier\""
+
+msgid "Alternative text"
+msgstr ""
+
+msgid "Application menu"
+msgstr ""
+
+msgid "Are you sure you want to continue?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected item?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected items?"
+msgstr ""
+
+msgid "ascending"
+msgstr ""
+
+msgid "Attachments"
+msgstr ""
+
+msgid "Available items"
+msgstr ""
+
+msgid "Avatar"
+msgstr ""
+
+msgid "Back"
+msgstr ""
 
 msgid "Cancel"
 msgstr "Avbryt"
@@ -32,18 +121,44 @@ msgstr "Endre passordfrase"
 msgid "Change Password"
 msgstr "Endre passord"
 
-msgid ""
-"Change the document password. After changing, you must share the new "
-"password with all collaborators."
-msgstr ""
-"Endre dokumentpassordet. Etter endring må du dele det nye passordet med alle"
-" samarbeidspartnere."
+msgid "Change the document password. After changing, you must share the new password with all collaborators."
+msgstr "Endre dokumentpassordet. Etter endring må du dele det nye passordet med alle samarbeidspartnere."
 
 msgid "Changing encryption keys requires confirming your account password."
 msgstr "Endring av krypteringsnøkler krever bekreftelse av kontopassordet."
 
+msgid "Children loaded."
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Choose an action"
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "Choose image"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Clear selection"
+msgstr ""
+
 msgid "Close"
 msgstr "Lukk"
+
+msgid "Collapse %s"
+msgstr ""
+
+msgid "Confirm action"
+msgstr ""
+
+msgid "Confirm deletion"
+msgstr "Bekreft sletting"
 
 msgid "Confirm new passphrase"
 msgstr "Bekreft ny passordfrase"
@@ -57,6 +172,9 @@ msgstr "Bekreft passordfrase"
 msgid "Confirm password"
 msgstr "Bekreft passord"
 
+msgid "Continue"
+msgstr ""
+
 msgid "Copied!"
 msgstr "Kopiert!"
 
@@ -65,6 +183,12 @@ msgstr "Kopiere"
 
 msgid "Copy it now — it will not be shown again."
 msgstr "Kopier den nå - den vil ikke vises igjen."
+
+msgid "Could not load children."
+msgstr ""
+
+msgid "Could not resend the code."
+msgstr ""
 
 msgid "Create Encrypted Document"
 msgstr "Lag kryptert dokument"
@@ -81,35 +205,86 @@ msgstr "Gjeldende passord"
 msgid "Decrypt"
 msgstr "Dekrypter"
 
+msgid "Delete permanently"
+msgstr ""
+
+msgid "descending"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "Directory entries"
+msgstr ""
+
+msgid "Directory navigation is disabled."
+msgstr ""
+
+msgid "Directory path"
+msgstr ""
+
 msgid "Disconnected. Attempting to reconnect..."
 msgstr "Koblet fra. Forsøker å koble til igjen..."
 
 msgid "Dismiss"
 msgstr "Avskjedige"
 
+msgid "Drag to reorder"
+msgstr ""
+
+msgid "Drag to reorder, use the move up and move down buttons, or press Alt plus Arrow Up or Arrow Down on an item."
+msgstr ""
+
+msgid "Duplicate item: %s"
+msgstr ""
+
+msgid "Duplicate token ignored: %s"
+msgstr ""
+
+msgid "Edit"
+msgstr "Rediger\""
+
+msgid "Edit list"
+msgstr ""
+
+msgid "Enabled"
+msgstr "Aktivert\""
+
 msgid "Encrypted Document"
 msgstr "Kryptert dokument"
 
-msgid ""
-"Enter your current passphrase and a new passphrase to change your encryption"
-" password."
+msgid "Enter the %s-digit code."
 msgstr ""
-"Skriv inn din nåværende passordfrase og en ny passordfrase for å endre "
-"krypteringspassordet."
+
+msgid "Enter value"
+msgstr ""
+
+msgid "Enter your current passphrase and a new passphrase to change your encryption password."
+msgstr "Skriv inn din nåværende passordfrase og en ny passordfrase for å endre krypteringspassordet."
 
 msgid "Enter your personal encryption passphrase to unlock your documents."
-msgstr ""
-"Skriv inn din personlige krypteringspassord for å låse opp dokumentene dine."
+msgstr "Skriv inn din personlige krypteringspassord for å låse opp dokumentene dine."
 
-msgid ""
-"Enter your recovery key and a new passphrase to regain access to your "
-"encrypted documents."
+msgid "Enter your recovery key and a new passphrase to regain access to your encrypted documents."
+msgstr "Skriv inn gjenopprettingsnøkkelen og en ny passordfrase for å få tilbake tilgang til de krypterte dokumentene dine."
+
+msgid "Expand %s"
 msgstr ""
-"Skriv inn gjenopprettingsnøkkelen og en ny passordfrase for å få tilbake "
-"tilgang til de krypterte dokumentene dine."
 
 msgid "Fair"
 msgstr "Rettferdig"
+
+msgid "File"
+msgstr "Fil\""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Folders and files"
+msgstr ""
+
+msgid "Grid size"
+msgstr ""
 
 msgid "Help"
 msgstr "Hjelp"
@@ -123,8 +298,20 @@ msgstr "Skjul passord"
 msgid "I have saved it"
 msgstr "Jeg har lagret den"
 
+msgid "Image"
+msgstr "Bilde\""
+
+msgid "Image could not be loaded"
+msgstr ""
+
+msgid "Image unavailable"
+msgstr ""
+
 msgid "Important:"
 msgstr "Viktig:"
+
+msgid "In progress"
+msgstr ""
 
 msgid "Insert folder name"
 msgstr "Sett inn mappenavn"
@@ -132,8 +319,62 @@ msgstr "Sett inn mappenavn"
 msgid "Insert path"
 msgstr "Sett inn bane"
 
+msgid "item"
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Item %s"
+msgstr ""
+
+msgid "Item name cannot be empty."
+msgstr ""
+
+msgid "items"
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "Loading"
+msgstr ""
+
+msgid "Loading children…"
+msgstr ""
+
+msgid "Loading directory…"
+msgstr ""
+
+msgid "Loading media…"
+msgstr ""
+
+msgid "Loading options…"
+msgstr ""
+
+msgid "Loading…"
+msgstr "Laster inn …\""
+
+msgid "Media"
+msgstr ""
+
+msgid "More actions"
+msgstr ""
+
+msgid "More actions (%s hidden)"
+msgstr ""
+
 msgid "More information"
 msgstr "Mer informasjon"
+
+msgid "Move %s down"
+msgstr ""
+
+msgid "Move %s up"
+msgstr ""
+
+msgid "Navigation"
+msgstr ""
 
 msgid "New folder"
 msgstr "Ny mappe"
@@ -147,14 +388,68 @@ msgstr "Nytt passord"
 msgid "New password must be different from the current password."
 msgstr "Nytt passord må være forskjellig fra gjeldende passord."
 
+msgid "No actions available"
+msgstr ""
+
+msgid "No attachments"
+msgstr ""
+
 msgid "No entries found"
 msgstr "Ingen oppføringer funnet"
+
+msgid "No file selected"
+msgstr ""
+
+msgid "No image"
+msgstr ""
+
+msgid "No image selected"
+msgstr ""
+
+msgid "No items"
+msgstr ""
+
+msgid "No items to order."
+msgstr ""
+
+msgid "No items yet."
+msgstr ""
+
+msgid "No media items."
+msgstr ""
+
+msgid "No options found."
+msgstr ""
+
+msgid "No resource selected"
+msgstr ""
 
 msgid "No results match your search query"
 msgstr "Ingen resultater samsvarer med søket ditt"
 
+msgid "Off"
+msgstr ""
+
 msgid "OK"
 msgstr "OK"
+
+msgid "On"
+msgstr ""
+
+msgid "One-time code"
+msgstr ""
+
+msgid "Opening %s…"
+msgstr ""
+
+msgid "Options could not be loaded."
+msgstr ""
+
+msgid "Options could not be loaded. Retry is available."
+msgstr ""
+
+msgid "Order updated"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "Passordfrase"
@@ -177,6 +472,18 @@ msgstr "Passord stemmer ikke."
 msgid "Path"
 msgstr "Sti"
 
+msgid "Permission"
+msgstr ""
+
+msgid "Please correct the following errors:"
+msgstr ""
+
+msgid "Please enter a valid item name."
+msgstr ""
+
+msgid "Please enter a valid value."
+msgstr ""
+
 msgid "Please enter the current password."
 msgstr "Vennligst skriv inn gjeldende passord."
 
@@ -195,6 +502,15 @@ msgstr "Vennligst skriv inn passordfrasen."
 msgid "Please enter your recovery key."
 msgstr "Skriv inn gjenopprettingsnøkkelen din."
 
+msgid "Please select a valid file."
+msgstr ""
+
+msgid "Please wait…"
+msgstr ""
+
+msgid "Press Enter to add a token. Paste a list to add several."
+msgstr ""
+
 msgid "Recover"
 msgstr "Komme seg"
 
@@ -205,8 +521,7 @@ msgid "Recover with key"
 msgstr "Gjenopprett med nøkkel"
 
 msgid "Recovering encryption keys requires confirming your account password."
-msgstr ""
-"Gjenoppretting av krypteringsnøkler krever bekreftelse av kontopassordet."
+msgstr "Gjenoppretting av krypteringsnøkler krever bekreftelse av kontopassordet."
 
 msgid "Recovery key"
 msgstr "Gjenopprettingsnøkkel"
@@ -214,8 +529,59 @@ msgstr "Gjenopprettingsnøkkel"
 msgid "Recovery Key"
 msgstr "Gjenopprettingsnøkkel"
 
+msgid "Refresh"
+msgstr ""
+
+msgid "Refreshing directory…"
+msgstr ""
+
+msgid "Remote option"
+msgstr ""
+
 msgid "Remove"
 msgstr "Fjerne"
+
+msgid "Remove %s"
+msgstr ""
+
+msgid "Removed"
+msgstr "Fjernet\""
+
+msgid "Rename item %s"
+msgstr ""
+
+msgid "Resend code"
+msgstr ""
+
+msgid "Resend in %s seconds"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Resource"
+msgstr ""
+
+msgid "Retry"
+msgstr "Prøv på nytt\""
+
+msgid "Root"
+msgstr ""
+
+msgid "Save"
+msgstr "Lagre\""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Saving..."
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search options"
+msgstr ""
 
 msgid "Search within table"
 msgstr "Søk i tabellen"
@@ -223,24 +589,26 @@ msgstr "Søk i tabellen"
 msgid "Search..."
 msgstr "Søk..."
 
-msgid ""
-"Set a password to encrypt this document. You will need this password to open"
-" the document in the future."
+msgid "Selected"
 msgstr ""
-"Angi et passord for å kryptere dette dokumentet. Du trenger dette passordet "
-"for å åpne dokumentet i fremtiden."
+
+msgid "Selected files"
+msgstr ""
+
+msgid "Selected items"
+msgstr ""
+
+msgid "Selected: %s"
+msgstr ""
+
+msgid "Set a password to encrypt this document. You will need this password to open the document in the future."
+msgstr "Angi et passord for å kryptere dette dokumentet. Du trenger dette passordet for å åpne dokumentet i fremtiden."
 
 msgid "Set Document Password"
 msgstr "Angi dokumentpassord"
 
-msgid ""
-"Set up a personal encryption passphrase. This passphrase will unlock all "
-"your encrypted documents — you will not need separate passwords for each "
-"document."
-msgstr ""
-"Sett opp en personlig krypteringspassord. Denne passordfrasen vil låse opp "
-"alle de krypterte dokumentene dine - du trenger ikke separate passord for "
-"hvert dokument."
+msgid "Set up a personal encryption passphrase. This passphrase will unlock all your encrypted documents — you will not need separate passwords for each document."
+msgstr "Sett opp en personlig krypteringspassord. Denne passordfrasen vil låse opp alle de krypterte dokumentene dine - du trenger ikke separate passord for hvert dokument."
 
 msgid "Set Up Encryption"
 msgstr "Sett opp kryptering"
@@ -248,20 +616,26 @@ msgstr "Sett opp kryptering"
 msgid "Set Up Personal Encryption"
 msgstr "Sett opp personlig kryptering"
 
+msgid "Settings"
+msgstr ""
+
+msgid "Settings could not be saved."
+msgstr ""
+
 msgid "Show passphrase"
 msgstr "Vis passordfrase"
 
 msgid "Show password"
 msgstr "Vis passord"
 
-msgid ""
-"Store it somewhere safe (e.g., a password manager, printed copy). If you "
-"forget your passphrase, this is the ONLY way to recover your encrypted "
-"documents. We cannot recover it for you."
+msgid "Sortable list"
 msgstr ""
-"Oppbevar det et trygt sted (f.eks. en passordbehandler, trykt kopi). Hvis du"
-" glemmer passordfrasen, er dette den ENESTE måten å gjenopprette dine "
-"krypterte dokumenter. Vi kan ikke gjenopprette det for deg."
+
+msgid "Sorting"
+msgstr ""
+
+msgid "Store it somewhere safe (e.g., a password manager, printed copy). If you forget your passphrase, this is the ONLY way to recover your encrypted documents. We cannot recover it for you."
+msgstr "Oppbevar det et trygt sted (f.eks. en passordbehandler, trykt kopi). Hvis du glemmer passordfrasen, er dette den ENESTE måten å gjenopprette dine krypterte dokumenter. Vi kan ikke gjenopprette det for deg."
 
 msgid "Strong"
 msgstr "Sterk"
@@ -272,24 +646,74 @@ msgstr "Send inn"
 msgid "System message"
 msgstr "Systemmelding"
 
-msgid ""
-"This document is end-to-end encrypted. Enter the password to decrypt it."
+msgid "The changes could not be saved. Please try again."
 msgstr ""
-"Dette dokumentet er ende-til-ende-kryptert. Skriv inn passordet for å "
-"dekryptere det."
+
+msgid "The code could not be verified."
+msgstr ""
+
+msgid "The directory could not be loaded."
+msgstr ""
+
+msgid "The directory request failed. Please try again."
+msgstr ""
+
+msgid "The file picker could not be opened."
+msgstr ""
+
+msgid "The form could not be read. Please try again."
+msgstr ""
+
+msgid "The operation was cancelled."
+msgstr ""
+
+msgid "The selected files could not be validated."
+msgstr ""
+
+msgid "The token could not be created."
+msgstr ""
+
+msgid "This action cannot be undone."
+msgstr ""
+
+msgid "This directory is empty."
+msgstr ""
+
+msgid "This document is end-to-end encrypted. Enter the password to decrypt it."
+msgstr "Dette dokumentet er ende-til-ende-kryptert. Skriv inn passordet for å dekryptere det."
+
+msgid "This field could not be validated."
+msgstr ""
+
+msgid "This field is required."
+msgstr "Dette feltet er obligatorisk.\""
 
 msgid "This is your recovery key."
 msgstr "Dette er din gjenopprettingsnøkkel."
 
-msgid ""
-"This passphrase is separate from your login password. If you lose it, your "
-"encrypted documents cannot be recovered."
+msgid "This passphrase is separate from your login password. If you lose it, your encrypted documents cannot be recovered."
+msgstr "Denne passordfrasen er atskilt fra påloggingspassordet ditt. Hvis du mister den, kan ikke de krypterte dokumentene gjenopprettes."
+
+msgid "Tokens"
 msgstr ""
-"Denne passordfrasen er atskilt fra påloggingspassordet ditt. Hvis du mister "
-"den, kan ikke de krypterte dokumentene gjenopprettes."
+
+msgid "Tree"
+msgstr ""
+
+msgid "Type at least %s characters to search."
+msgstr ""
 
 msgid "Type to search"
 msgstr "Skriv for å søke"
+
+msgid "Type to search for options."
+msgstr ""
+
+msgid "Unable to load image"
+msgstr ""
+
+msgid "Unable to load resource"
+msgstr ""
 
 msgid "Unlock"
 msgstr "Låse opp"
@@ -300,14 +724,24 @@ msgstr "Lås opp kryptering"
 msgid "Untitled"
 msgstr "Uten tittel"
 
+msgid "Use no more than %s characters."
+msgstr ""
+
+msgid "Value"
+msgstr "Verdi\""
+
 msgid "Very strong"
 msgstr "Veldig sterk"
 
 msgid "Very weak"
 msgstr "Veldig svak"
 
+msgid "Waiting for the element was cancelled."
+msgstr ""
+
 msgid "Warning! Some data is unsaved"
 msgstr "Advarsel! Noen data er ikke lagret"
 
 msgid "Weak"
 msgstr "Svak"
+

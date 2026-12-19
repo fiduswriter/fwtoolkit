@@ -4,9 +4,53 @@
 #
 msgid ""
 msgstr ""
-"Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "%s (%s)"
+msgstr ""
+
+msgid "%s %s selected"
+msgstr ""
+
+msgid "%s entries."
+msgstr ""
+
+msgid "%s item selected"
+msgstr ""
+
+msgid "%s items selected"
+msgstr ""
+
+msgid "%s moved to position %s of %s."
+msgstr ""
+
+msgid "%s options available."
+msgstr ""
+
+msgid "%s removed. %s items remain."
+msgstr ""
+
+msgid "%s rows by %s columns"
+msgstr ""
+
+msgid "%s rows by 1 column"
+msgstr ""
+
+msgid "%s tokens selected."
+msgstr ""
+
+msgid "1 row by %s columns"
+msgstr ""
+
+msgid "1 row by 1 column"
+msgstr ""
+
+msgid "1 token selected."
+msgstr ""
+
+msgid "A maximum of %s tokens is allowed."
+msgstr ""
 
 msgid "Account password"
 msgstr "アカウントのパスワード"
@@ -14,8 +58,53 @@ msgstr "アカウントのパスワード"
 msgid "Action completed"
 msgstr "アクションが完了しました"
 
+msgid "Actions"
+msgstr ""
+
 msgid "Add"
 msgstr "追加"
+
+msgid "Add a token"
+msgstr ""
+
+msgid "Add attachments"
+msgstr ""
+
+msgid "Add item"
+msgstr ""
+
+msgid "All categories"
+msgstr "すべてのカテゴリ\""
+
+msgid "Alternative text"
+msgstr ""
+
+msgid "Application menu"
+msgstr ""
+
+msgid "Are you sure you want to continue?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected item?"
+msgstr ""
+
+msgid "Are you sure you want to permanently delete the selected items?"
+msgstr ""
+
+msgid "ascending"
+msgstr ""
+
+msgid "Attachments"
+msgstr ""
+
+msgid "Available items"
+msgstr ""
+
+msgid "Avatar"
+msgstr ""
+
+msgid "Back"
+msgstr ""
 
 msgid "Cancel"
 msgstr "キャンセル"
@@ -32,16 +121,44 @@ msgstr "パスフレーズの変更"
 msgid "Change Password"
 msgstr "パスワードを変更"
 
-msgid ""
-"Change the document password. After changing, you must share the new "
-"password with all collaborators."
+msgid "Change the document password. After changing, you must share the new password with all collaborators."
 msgstr "文書のパスワードを変更します。変更後は、新しいパスワードをすべての共同作業者と共有する必要があります。"
 
 msgid "Changing encryption keys requires confirming your account password."
 msgstr "暗号化キーを変更するには、アカウントのパスワードを確認する必要があります。"
 
+msgid "Children loaded."
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Choose an action"
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "Choose image"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Clear selection"
+msgstr ""
+
 msgid "Close"
 msgstr "閉じる"
+
+msgid "Collapse %s"
+msgstr ""
+
+msgid "Confirm action"
+msgstr ""
+
+msgid "Confirm deletion"
+msgstr "削除の確認"
 
 msgid "Confirm new passphrase"
 msgstr "新しいパスフレーズを確認"
@@ -55,6 +172,9 @@ msgstr "パスフレーズの確認"
 msgid "Confirm password"
 msgstr "パスワードを確認"
 
+msgid "Continue"
+msgstr ""
+
 msgid "Copied!"
 msgstr "コピーしました！"
 
@@ -63,6 +183,12 @@ msgstr "コピー"
 
 msgid "Copy it now — it will not be shown again."
 msgstr "今すぐコピーしてください。再度表示されることはありません。"
+
+msgid "Could not load children."
+msgstr ""
+
+msgid "Could not resend the code."
+msgstr ""
 
 msgid "Create Encrypted Document"
 msgstr "暗号化されたドキュメントの作成"
@@ -79,30 +205,86 @@ msgstr "現在のパスワード"
 msgid "Decrypt"
 msgstr "復号化"
 
+msgid "Delete permanently"
+msgstr ""
+
+msgid "descending"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "Directory entries"
+msgstr ""
+
+msgid "Directory navigation is disabled."
+msgstr ""
+
+msgid "Directory path"
+msgstr ""
+
 msgid "Disconnected. Attempting to reconnect..."
 msgstr "切断されました。再接続しようとしています..."
 
 msgid "Dismiss"
 msgstr "却下する"
 
+msgid "Drag to reorder"
+msgstr ""
+
+msgid "Drag to reorder, use the move up and move down buttons, or press Alt plus Arrow Up or Arrow Down on an item."
+msgstr ""
+
+msgid "Duplicate item: %s"
+msgstr ""
+
+msgid "Duplicate token ignored: %s"
+msgstr ""
+
+msgid "Edit"
+msgstr "編集\""
+
+msgid "Edit list"
+msgstr ""
+
+msgid "Enabled"
+msgstr "有効\""
+
 msgid "Encrypted Document"
 msgstr "暗号化された文書"
 
-msgid ""
-"Enter your current passphrase and a new passphrase to change your encryption"
-" password."
+msgid "Enter the %s-digit code."
+msgstr ""
+
+msgid "Enter value"
+msgstr ""
+
+msgid "Enter your current passphrase and a new passphrase to change your encryption password."
 msgstr "現在のパスフレーズと新しいパスフレーズを入力して、暗号化パスワードを変更します。"
 
 msgid "Enter your personal encryption passphrase to unlock your documents."
 msgstr "個人の暗号化パスフレーズを入力してドキュメントのロックを解除"
 
-msgid ""
-"Enter your recovery key and a new passphrase to regain access to your "
-"encrypted documents."
+msgid "Enter your recovery key and a new passphrase to regain access to your encrypted documents."
 msgstr "回復キーと新しいパスフレーズを入力して、暗号化されたドキュメントへのアクセスを回復します。"
+
+msgid "Expand %s"
+msgstr ""
 
 msgid "Fair"
 msgstr "公平"
+
+msgid "File"
+msgstr "ファイル\""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Folders and files"
+msgstr ""
+
+msgid "Grid size"
+msgstr ""
 
 msgid "Help"
 msgstr "ヘルプ"
@@ -116,8 +298,20 @@ msgstr "パスワードを隠す"
 msgid "I have saved it"
 msgstr "保存しました"
 
+msgid "Image"
+msgstr "画像\""
+
+msgid "Image could not be loaded"
+msgstr ""
+
+msgid "Image unavailable"
+msgstr ""
+
 msgid "Important:"
 msgstr "重要："
+
+msgid "In progress"
+msgstr ""
 
 msgid "Insert folder name"
 msgstr "フォルダー名を挿入"
@@ -125,8 +319,62 @@ msgstr "フォルダー名を挿入"
 msgid "Insert path"
 msgstr "パスの挿入"
 
+msgid "item"
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Item %s"
+msgstr ""
+
+msgid "Item name cannot be empty."
+msgstr ""
+
+msgid "items"
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "Loading"
+msgstr ""
+
+msgid "Loading children…"
+msgstr ""
+
+msgid "Loading directory…"
+msgstr ""
+
+msgid "Loading media…"
+msgstr ""
+
+msgid "Loading options…"
+msgstr ""
+
+msgid "Loading…"
+msgstr "読み込み中…\""
+
+msgid "Media"
+msgstr ""
+
+msgid "More actions"
+msgstr ""
+
+msgid "More actions (%s hidden)"
+msgstr ""
+
 msgid "More information"
 msgstr "詳細情報"
+
+msgid "Move %s down"
+msgstr ""
+
+msgid "Move %s up"
+msgstr ""
+
+msgid "Navigation"
+msgstr ""
 
 msgid "New folder"
 msgstr "新しいフォルダー"
@@ -140,14 +388,68 @@ msgstr "新しいパスワード"
 msgid "New password must be different from the current password."
 msgstr "新しいパスワードは現在のパスワードとは異なる必要があります。"
 
+msgid "No actions available"
+msgstr ""
+
+msgid "No attachments"
+msgstr ""
+
 msgid "No entries found"
 msgstr "エントリが見つかりませんでした"
+
+msgid "No file selected"
+msgstr ""
+
+msgid "No image"
+msgstr ""
+
+msgid "No image selected"
+msgstr ""
+
+msgid "No items"
+msgstr ""
+
+msgid "No items to order."
+msgstr ""
+
+msgid "No items yet."
+msgstr ""
+
+msgid "No media items."
+msgstr ""
+
+msgid "No options found."
+msgstr ""
+
+msgid "No resource selected"
+msgstr ""
 
 msgid "No results match your search query"
 msgstr "検索クエリに一致する結果はありません"
 
+msgid "Off"
+msgstr ""
+
 msgid "OK"
 msgstr "OK"
+
+msgid "On"
+msgstr ""
+
+msgid "One-time code"
+msgstr ""
+
+msgid "Opening %s…"
+msgstr ""
+
+msgid "Options could not be loaded."
+msgstr ""
+
+msgid "Options could not be loaded. Retry is available."
+msgstr ""
+
+msgid "Order updated"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "パスフレーズ"
@@ -170,6 +472,18 @@ msgstr "パスワードが一致しません。"
 msgid "Path"
 msgstr "パス"
 
+msgid "Permission"
+msgstr ""
+
+msgid "Please correct the following errors:"
+msgstr ""
+
+msgid "Please enter a valid item name."
+msgstr ""
+
+msgid "Please enter a valid value."
+msgstr ""
+
 msgid "Please enter the current password."
 msgstr "現在のパスワードを入力してください。"
 
@@ -187,6 +501,15 @@ msgstr "パスフレーズを入力してください。"
 
 msgid "Please enter your recovery key."
 msgstr "回復キーを入力してください。"
+
+msgid "Please select a valid file."
+msgstr ""
+
+msgid "Please wait…"
+msgstr ""
+
+msgid "Press Enter to add a token. Paste a list to add several."
+msgstr ""
 
 msgid "Recover"
 msgstr "回復"
@@ -206,8 +529,59 @@ msgstr "回復キー"
 msgid "Recovery Key"
 msgstr "回復キー"
 
+msgid "Refresh"
+msgstr ""
+
+msgid "Refreshing directory…"
+msgstr ""
+
+msgid "Remote option"
+msgstr ""
+
 msgid "Remove"
 msgstr "取り除く"
+
+msgid "Remove %s"
+msgstr ""
+
+msgid "Removed"
+msgstr "削除されました\""
+
+msgid "Rename item %s"
+msgstr ""
+
+msgid "Resend code"
+msgstr ""
+
+msgid "Resend in %s seconds"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Resource"
+msgstr ""
+
+msgid "Retry"
+msgstr "リトライ\""
+
+msgid "Root"
+msgstr ""
+
+msgid "Save"
+msgstr "保存\""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Saving..."
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search options"
+msgstr ""
 
 msgid "Search within table"
 msgstr "表内検索"
@@ -215,20 +589,26 @@ msgstr "表内検索"
 msgid "Search..."
 msgstr "検索..."
 
-msgid ""
-"Set a password to encrypt this document. You will need this password to open"
-" the document in the future."
+msgid "Selected"
+msgstr ""
+
+msgid "Selected files"
+msgstr ""
+
+msgid "Selected items"
+msgstr ""
+
+msgid "Selected: %s"
+msgstr ""
+
+msgid "Set a password to encrypt this document. You will need this password to open the document in the future."
 msgstr "この文書を暗号化するためのパスワードを設定します。今後ドキュメントを開くには、このパスワードが必要になります。"
 
 msgid "Set Document Password"
 msgstr "ドキュメントのパスワードを設定"
 
-msgid ""
-"Set up a personal encryption passphrase. This passphrase will unlock all "
-"your encrypted documents — you will not need separate passwords for each "
-"document."
-msgstr ""
-"個人の暗号化パスフレーズを設定します。このパスフレーズにより、暗号化されたすべてのドキュメントのロックが解除されます。ドキュメントごとに個別のパスワードは必要ありません。"
+msgid "Set up a personal encryption passphrase. This passphrase will unlock all your encrypted documents — you will not need separate passwords for each document."
+msgstr "個人の暗号化パスフレーズを設定します。このパスフレーズにより、暗号化されたすべてのドキュメントのロックが解除されます。ドキュメントごとに個別のパスワードは必要ありません。"
 
 msgid "Set Up Encryption"
 msgstr "暗号化のセットアップ"
@@ -236,19 +616,26 @@ msgstr "暗号化のセットアップ"
 msgid "Set Up Personal Encryption"
 msgstr "個人の暗号化を設定"
 
+msgid "Settings"
+msgstr ""
+
+msgid "Settings could not be saved."
+msgstr ""
+
 msgid "Show passphrase"
 msgstr "パスフレーズを表示"
 
 msgid "Show password"
 msgstr "パスワードを表示"
 
-msgid ""
-"Store it somewhere safe (e.g., a password manager, printed copy). If you "
-"forget your passphrase, this is the ONLY way to recover your encrypted "
-"documents. We cannot recover it for you."
+msgid "Sortable list"
 msgstr ""
-"安全な場所 ​​(パスワード マネージャー、印刷したコピーなど) "
-"に保管してください。パスフレーズを忘れた場合、これが暗号化されたドキュメントを回復する唯一の方法です。私たちはあなたのためにそれを回復することはできません。"
+
+msgid "Sorting"
+msgstr ""
+
+msgid "Store it somewhere safe (e.g., a password manager, printed copy). If you forget your passphrase, this is the ONLY way to recover your encrypted documents. We cannot recover it for you."
+msgstr "安全な場所 ​​(パスワード マネージャー、印刷したコピーなど) に保管してください。パスフレーズを忘れた場合、これが暗号化されたドキュメントを回復する唯一の方法です。私たちはあなたのためにそれを回復することはできません。"
 
 msgid "Strong"
 msgstr "強い"
@@ -259,20 +646,74 @@ msgstr "提出"
 msgid "System message"
 msgstr "システムメッセージ"
 
-msgid ""
-"This document is end-to-end encrypted. Enter the password to decrypt it."
+msgid "The changes could not be saved. Please try again."
+msgstr ""
+
+msgid "The code could not be verified."
+msgstr ""
+
+msgid "The directory could not be loaded."
+msgstr ""
+
+msgid "The directory request failed. Please try again."
+msgstr ""
+
+msgid "The file picker could not be opened."
+msgstr ""
+
+msgid "The form could not be read. Please try again."
+msgstr ""
+
+msgid "The operation was cancelled."
+msgstr ""
+
+msgid "The selected files could not be validated."
+msgstr ""
+
+msgid "The token could not be created."
+msgstr ""
+
+msgid "This action cannot be undone."
+msgstr ""
+
+msgid "This directory is empty."
+msgstr ""
+
+msgid "This document is end-to-end encrypted. Enter the password to decrypt it."
 msgstr "この文書はエンドツーエンドで暗号化されています。パスワードを入力して復号化します。"
+
+msgid "This field could not be validated."
+msgstr ""
+
+msgid "This field is required."
+msgstr "この項目は必須です。\""
 
 msgid "This is your recovery key."
 msgstr "これが回復キーです。"
 
-msgid ""
-"This passphrase is separate from your login password. If you lose it, your "
-"encrypted documents cannot be recovered."
+msgid "This passphrase is separate from your login password. If you lose it, your encrypted documents cannot be recovered."
 msgstr "このパスフレーズはログイン パスワードとは別のものです。紛失した場合、暗号化されたドキュメントを回復することはできません。"
+
+msgid "Tokens"
+msgstr ""
+
+msgid "Tree"
+msgstr ""
+
+msgid "Type at least %s characters to search."
+msgstr ""
 
 msgid "Type to search"
 msgstr "入力して検索してください"
+
+msgid "Type to search for options."
+msgstr ""
+
+msgid "Unable to load image"
+msgstr ""
+
+msgid "Unable to load resource"
+msgstr ""
 
 msgid "Unlock"
 msgstr "ロック解除"
@@ -283,14 +724,24 @@ msgstr "暗号化のロック解除"
 msgid "Untitled"
 msgstr "無題"
 
+msgid "Use no more than %s characters."
+msgstr ""
+
+msgid "Value"
+msgstr "価値\""
+
 msgid "Very strong"
 msgstr "とても強い"
 
 msgid "Very weak"
 msgstr "非常に弱い"
 
+msgid "Waiting for the element was cancelled."
+msgstr ""
+
 msgid "Warning! Some data is unsaved"
 msgstr "警告！一部のデータが保存されていません"
 
 msgid "Weak"
 msgstr "弱い"
+

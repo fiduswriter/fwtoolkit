@@ -484,7 +484,9 @@ export class OverviewMenuView {
                 seekItem = seekItem.previousElementSibling
             }
             const menuItem = this.mainItems()[menuNumber]
-            if (menuItem.type === "dropdown") {
+            // The DOM index can run past mainItems() when a search entry is
+            // present; guard so a stray click cannot throw.
+            if (menuItem && menuItem.type === "dropdown") {
                 const option = menuItem.content[itemNumber]
                 if (!option?.disabled && option?.action) {
                     option.action(this.overview)

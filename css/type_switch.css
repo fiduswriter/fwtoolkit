@@ -79,3 +79,124 @@
     float: left;
     width: calc(100% - 145px);
 }
+
+/* -----------------------------------------------------------------
+ * Icon-thumb switch (Design 5, screen 22 — opt-in variant="icon")
+ *
+ * A white 80x20 pill track with a 40x40 dark circular thumb carrying the
+ * mode icon. Thumb sits on the left in mode 1 and slides to the right in
+ * mode 2. The switch sits on its own row above the content fields.
+ * ----------------------------------------------------------------- */
+.fw-type-switch-input-wrapper.fw-type-switch-icon-wrapper {
+    width: 100%;
+    max-width: none;
+}
+
+.fw-type-switch-input-wrapper.fw-type-switch-icon-wrapper::after {
+    display: none;
+}
+
+.fw-type-switch.fw-type-switch--icon {
+    display: block;
+    position: relative;
+    float: none;
+    box-sizing: border-box;
+    width: 80px;
+    height: 20px;
+    margin: 10px 0 29px 0;
+    padding: 0;
+    font-size: inherit;
+    line-height: normal;
+    border: 0 none;
+    border-radius: 20px;
+    background-color: var(--fw-surface);
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: visible;
+    cursor: pointer;
+}
+
+.fw-type-switch.fw-type-switch--icon:focus-visible {
+    outline: none;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        var(--fw-focus-ring);
+}
+
+.fw-type-switch.fw-type-switch--icon.fw-disabled {
+    background-color: var(--fw-surface);
+    cursor: default;
+}
+
+.fw-type-switch .fw-icon-switch-thumb {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border-radius: 50%;
+    background-color: #464646;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: left 0.2s ease;
+    pointer-events: none;
+}
+
+.fw-type-switch.fw-value2 .fw-icon-switch-thumb {
+    left: 40px;
+}
+
+.fw-type-switch .fw-icon-switch-thumb i {
+    width: 20px;
+    font-size: 18px;
+    line-height: 1;
+    text-align: center;
+    color: #ffffff;
+    pointer-events: none;
+}
+
+.fw-type-switch-icon-wrapper .fw-type-switch-input-inner {
+    position: relative;
+    float: none;
+    clear: both;
+    width: 100%;
+}
+
+/* Compact dark tooltip bubble with top arrow, rendered in document.body. */
+.fw-type-switch-tooltip {
+    position: fixed;
+    padding: 3px 8px;
+    background-color: #464646;
+    color: #ffffff;
+    font-family: var(--fw-font-sans, sans-serif);
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 16px;
+    border-radius: 4px;
+    box-shadow: var(--fw-shadow-1, 0 1px 4px rgba(0, 0, 0, 0.2));
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.1s ease;
+}
+
+.fw-type-switch-tooltip.fw-visible {
+    opacity: 1;
+}
+
+.fw-type-switch-tooltip::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 0 5px 5px 5px;
+    border-style: solid;
+    border-color: transparent transparent #464646 transparent;
+}

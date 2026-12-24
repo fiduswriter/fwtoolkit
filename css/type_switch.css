@@ -4,7 +4,7 @@
     height: 38px;
     float: left;
     margin-right: 5px;
-    font-size: 14px;
+    font-size: var(--fw-font-size-base);
     color: var(--cs-6-text);
     background-color: var(--cs-6-background);
     border: 0 none;
@@ -159,7 +159,7 @@
 
 .fw-type-switch .fw-icon-switch-thumb i {
     width: 20px;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
     line-height: 1;
     text-align: center;
     color: #ffffff;
@@ -180,7 +180,7 @@
     background-color: #464646;
     color: #ffffff;
     font-family: var(--fw-font-sans, sans-serif);
-    font-size: 12px;
+    font-size: var(--fw-font-size-sm);
     font-weight: normal;
     line-height: 16px;
     border-radius: 4px;

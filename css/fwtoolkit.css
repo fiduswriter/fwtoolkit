@@ -434,7 +434,7 @@ table .fw-inline {
 .fw-avatar-card .fw-avatar-card-avatar .fw-string-avatar {
     width: 56px;
     height: 56px;
-    font-size: 23px;
+    font-size: var(--fw-font-size-3xl);
 }
 
 .fw-avatar-card-avatar {
@@ -446,7 +446,7 @@ table .fw-inline {
     display: inline-block;
     vertical-align: middle;
     padding-left: 8px;
-    font-size: 17px;
+    font-size: var(--fw-font-size-xl);
 }
 
 .fw-avatar-card-email {
@@ -591,7 +591,7 @@ div.fw-input {
 }
 
 .fw-action-chooser-detail {
-    font-size: 0.875rem;
+    font-size: var(--fw-font-size-base);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -797,7 +797,7 @@ div.fw-input {
     position: absolute;
     left: 20px;
     top: 18px;
-    font-size: 20px;
+    font-size: var(--fw-font-size-2xl);
     display: inline-block;
     font-family:
         "Font Awesome 7 Free", "Font Awesome 6 Free", "FontAwesome", monospace;
@@ -1072,7 +1072,7 @@ a.fw-attachment-name {
     place-items: center;
     background: var(--fw-surface-inverse);
     color: var(--fw-text-inverse);
-    font-size: var(--fw-avatar-label-font-size, 17px);
+    font-size: var(--fw-avatar-label-font-size, var(--fw-font-size-xl));
     font-weight: var(--fw-font-weight-medium);
     line-height: 1;
     overflow: hidden;
@@ -1497,7 +1497,7 @@ a.fw-attachment-name {
     height: 44px;
     min-height: 44px;
     border-radius: var(--fw-radius-pill);
-    font-size: 15px;
+    font-size: var(--fw-font-size-lg);
     vertical-align: top;
     line-height: 1.2;
     /* Left gutter reserved for the icon segment; the label follows it. */
@@ -1525,7 +1525,7 @@ a.fw-attachment-name {
     width: 44px;
     height: 100%;
     text-align: center;
-    font-size: 16px;
+    font-size: var(--fw-font-size-xl);
     margin-right: 16px;
     line-height: 1;
     border-right: 1px solid var(--cs-2-border);
@@ -1583,7 +1583,7 @@ a.fw-attachment-name {
 .fw-button.fw-facebook > span {
     border-right-color: #0557a1;
     box-shadow: 1px 0 0 0 #3c9fdf;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-twitter {
@@ -1616,7 +1616,7 @@ a.fw-attachment-name {
 .fw-button.fw-google > span {
     border-right-color: #6578bb;
     box-shadow: 1px 0 0 0 #b1c0f2;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-soundcloud {
@@ -1632,7 +1632,7 @@ a.fw-attachment-name {
 .fw-button.fw-soundcloud > span {
     border-right-color: #c53421;
     box-shadow: 1px 0 0 0 #f79955;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-openid {
@@ -1650,7 +1650,7 @@ a.fw-attachment-name {
 .fw-button.fw-openid > span {
     border-right-color: #faad19;
     box-shadow: 1px 0 0 0 #fad819;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-persona {
@@ -1668,7 +1668,7 @@ a.fw-attachment-name {
 .fw-button.fw-persona > span {
     border-right-color: #168e40;
     box-shadow: 1px 0 0 0 #29e76c;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-linkedin {
@@ -1684,7 +1684,7 @@ a.fw-attachment-name {
 .fw-button.fw-linkedin > span {
     border-right-color: #841c9a;
     box-shadow: 1px 0 0 0 #d648f4;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-github {
@@ -1700,7 +1700,7 @@ a.fw-attachment-name {
 .fw-button.fw-github > span {
     border-right-color: #d20e3c;
     box-shadow: 1px 0 0 0 #f87795;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-stackexchange {
@@ -1717,7 +1717,7 @@ a.fw-attachment-name {
 .fw-button.fw-stackexchange > span {
     border-right-color: #ced03f;
     box-shadow: 1px 0 0 0 #fdff91;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-add-button::after {
@@ -2292,7 +2292,7 @@ table.fw-data-table-title i.fas {
 
 table.fw-data-table .icon-trash,
 table.fw-data-table .fw-icon-trash {
-    font-size: 15px;
+    font-size: var(--fw-font-size-lg);
 }
 
 /* Row-action icons: >=3:1 stroke colour (--fw-text-primary), with a 44px
@@ -2534,6 +2534,18 @@ table.fw-data-table th:has(> .dt-bulk):first-child {
     padding-left: 0;
 }
 
+/*
+ * Touch devices: the search input and sorting select are styled with class
+ * selectors that outrank the generic touch-device floor in forms.css, so
+ * they need their own 16px bump to keep iOS Safari from zooming on focus.
+ */
+@media (pointer: coarse) {
+    .datatable-search .datatable-input.datatable-input,
+    .fw-dt-sort-select {
+        font-size: max(16px, 1em);
+    }
+}
+
 /* === datatable_bulk.css === */
 /* Bulk-action bar for overview/selection data tables. */
 
@@ -2667,7 +2679,7 @@ th:has(> .dt-bulk) {
 .fw-settings-field-description,
 .fw-settings-field-error {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: var(--fw-font-size-base);
 }
 
 .fw-settings-field-description {
@@ -2927,7 +2939,7 @@ th:has(> .dt-bulk) {
     height: 14px;
     box-sizing: border-box;
     border-radius: var(--fw-radius-circle);
-    font-size: 10px;
+    font-size: var(--fw-font-size-xs);
     margin-left: 5px;
     text-align: center;
     padding-top: 2px;
@@ -3289,7 +3301,7 @@ th:has(> .dt-bulk) {
 /* Rules migrated from the old ui_dialogs.css so that dialogs render correctly
    without loading a separate stylesheet. */
 .fw-dialog-titlebar .fw-dialog-titlebar-button {
-    font-size: 14px;
+    font-size: var(--fw-font-size-base);
     line-height: 1em;
     border: none;
     background: none;
@@ -4983,6 +4995,30 @@ tr.fw-checkable.fw-checked > td:last-child::after {
     }
 }
 
+/*
+ * Touch devices: iOS Safari zooms the page whenever a focused text field's
+ * computed font-size is below 16px. Raise text entry controls to at least
+ * 16px on coarse-pointer (touch-primary) devices only, so mouse/keyboard
+ * layouts keep their Design 5 density. `max(16px, 1em)` still grows when
+ * the surrounding context sets larger text. Fields styled with single-class
+ * selectors (token input, one-time code, …) are covered too: these attribute
+ * selectors are more specific than a bare class.
+ */
+@media (pointer: coarse) {
+    input:not([type]),
+    input[type="text"],
+    input[type="password"],
+    input[type="search"],
+    input[type="email"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+        font-size: max(16px, 1em);
+    }
+}
+
 /* === grid_size_picker.css === */
 .fw-grid-size-picker {
     display: grid;
@@ -4992,7 +5028,7 @@ tr.fw-checkable.fw-checked > td:last-child::after {
 }
 
 .fw-grid-size-picker-label {
-    font-size: 0.875rem;
+    font-size: var(--fw-font-size-base);
     font-weight: 600;
     line-height: 1.4;
 }
@@ -5026,7 +5062,7 @@ tr.fw-checkable.fw-checked > td:last-child::after {
     box-shadow: var(--fw-focus-ring-inset);
     color: var(--fw-text-primary);
     font: inherit;
-    font-size: 0.8125rem;
+    font-size: var(--fw-font-size-md);
     font-variant-numeric: tabular-nums;
     line-height: 1;
     cursor: pointer;
@@ -5654,7 +5690,7 @@ tr.fw-checkable.fw-checked > td:last-child::after {
     position: fixed;
     top: 50%;
     left: 50%;
-    font-size: 32px;
+    font-size: var(--fw-font-size-display);
     color: var(--fw-brand-active);
     margin-top: -0.5em;
     margin-left: -0.5em;
@@ -6917,7 +6953,7 @@ span.select-action-dropdown {
 }
 
 .fw-progress-icon {
-    font-size: 16px;
+    font-size: var(--fw-font-size-xl);
     width: 18px;
     text-align: center;
     flex-shrink: 0;
@@ -7272,7 +7308,7 @@ span.select-action-dropdown {
 }
 
 .fw-remote-options-field-label {
-    font-size: 0.875rem;
+    font-size: var(--fw-font-size-base);
     font-weight: 600;
     line-height: 1.4;
 }
@@ -7313,7 +7349,7 @@ span.select-action-dropdown {
     box-shadow: none;
     color: var(--fw-text-primary);
     font: inherit;
-    font-size: 0.9375rem;
+    font-size: var(--fw-font-size-lg);
 }
 
 .fw-remote-options-field-input::placeholder {
@@ -7332,7 +7368,7 @@ span.select-action-dropdown {
     border-radius: var(--fw-radius-circle);
     background: transparent;
     color: var(--fw-text-secondary);
-    font-size: 1.25rem;
+    font-size: var(--fw-font-size-2xl);
     line-height: 1;
     cursor: pointer;
 }
@@ -7382,7 +7418,7 @@ span.select-action-dropdown {
     margin: 0;
     padding: var(--fw-space-2);
     color: var(--fw-text-secondary);
-    font-size: 0.8125rem;
+    font-size: var(--fw-font-size-md);
     line-height: 1.4;
 }
 
@@ -7443,7 +7479,7 @@ span.select-action-dropdown {
 
 .fw-remote-options-field-option-description {
     color: var(--fw-text-secondary);
-    font-size: 0.75rem;
+    font-size: var(--fw-font-size-sm);
     font-weight: 400;
     line-height: 1.4;
 }
@@ -7460,7 +7496,7 @@ span.select-action-dropdown {
     background: var(--fw-surface-1);
     color: var(--fw-text-primary);
     font: inherit;
-    font-size: 0.8125rem;
+    font-size: var(--fw-font-size-md);
     cursor: pointer;
 }
 
@@ -7486,7 +7522,7 @@ span.select-action-dropdown {
 .fw-remote-options-field-hint {
     margin: 0;
     color: var(--fw-text-secondary);
-    font-size: 0.8125rem;
+    font-size: var(--fw-font-size-md);
     line-height: 1.4;
 }
 
@@ -7939,7 +7975,7 @@ a:focus-visible,
 }
 
 .fw-token-input-label {
-    font-size: 0.875rem;
+    font-size: var(--fw-font-size-base);
     font-weight: 600;
     line-height: 1.4;
 }
@@ -8009,7 +8045,7 @@ a:focus-visible,
     border-radius: var(--fw-radius-circle);
     background: transparent;
     color: var(--fw-text-secondary);
-    font-size: 1.25rem;
+    font-size: var(--fw-font-size-2xl);
     line-height: 1;
     cursor: pointer;
 }
@@ -8044,7 +8080,7 @@ a:focus-visible,
     box-shadow: none;
     color: var(--fw-text-primary);
     font: inherit;
-    font-size: 0.9375rem;
+    font-size: var(--fw-font-size-lg);
 }
 
 .fw-token-input-input::placeholder {
@@ -8054,7 +8090,7 @@ a:focus-visible,
 .fw-token-input-hint,
 .fw-token-input-error {
     margin: 0;
-    font-size: 0.8125rem;
+    font-size: var(--fw-font-size-md);
     line-height: 1.4;
 }
 
@@ -8483,7 +8519,7 @@ a:focus-visible,
     height: 38px;
     float: left;
     margin-right: 5px;
-    font-size: 14px;
+    font-size: var(--fw-font-size-base);
     color: var(--cs-6-text);
     background-color: var(--cs-6-background);
     border: 0 none;
@@ -8638,7 +8674,7 @@ a:focus-visible,
 
 .fw-type-switch .fw-icon-switch-thumb i {
     width: 20px;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
     line-height: 1;
     text-align: center;
     color: #ffffff;
@@ -8659,7 +8695,7 @@ a:focus-visible,
     background-color: #464646;
     color: #ffffff;
     font-family: var(--fw-font-sans, sans-serif);
-    font-size: 12px;
+    font-size: var(--fw-font-size-sm);
     font-weight: normal;
     line-height: 16px;
     border-radius: 4px;

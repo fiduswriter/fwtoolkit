@@ -56,7 +56,7 @@
 }
 
 .fw-action-chooser-detail {
-    font-size: 0.875rem;
+    font-size: var(--fw-font-size-base);
 }
 
 @media (prefers-reduced-motion: reduce) {

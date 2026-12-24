@@ -22,7 +22,7 @@
 .fw-settings-field-description,
 .fw-settings-field-error {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: var(--fw-font-size-base);
 }
 
 .fw-settings-field-description {

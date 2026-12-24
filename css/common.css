@@ -139,7 +139,7 @@ table .fw-inline {
 .fw-avatar-card .fw-avatar-card-avatar .fw-string-avatar {
     width: 56px;
     height: 56px;
-    font-size: 23px;
+    font-size: var(--fw-font-size-3xl);
 }
 
 .fw-avatar-card-avatar {
@@ -151,7 +151,7 @@ table .fw-inline {
     display: inline-block;
     vertical-align: middle;
     padding-left: 8px;
-    font-size: 17px;
+    font-size: var(--fw-font-size-xl);
 }
 
 .fw-avatar-card-email {

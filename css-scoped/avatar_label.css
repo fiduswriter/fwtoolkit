@@ -32,7 +32,7 @@
     place-items: center;
     background: var(--fw-surface-inverse);
     color: var(--fw-text-inverse);
-    font-size: var(--fw-avatar-label-font-size, 17px);
+    font-size: var(--fw-avatar-label-font-size, var(--fw-font-size-xl));
     font-weight: var(--fw-font-weight-medium);
     line-height: 1;
     overflow: hidden;

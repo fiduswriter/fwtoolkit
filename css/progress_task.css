@@ -60,7 +60,7 @@
 }
 
 .fw-progress-icon {
-    font-size: 16px;
+    font-size: var(--fw-font-size-xl);
     width: 18px;
     text-align: center;
     flex-shrink: 0;

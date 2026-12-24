@@ -6,7 +6,7 @@
 }
 
 .fw-token-input-label {
-    font-size: 0.875rem;
+    font-size: var(--fw-font-size-base);
     font-weight: 600;
     line-height: 1.4;
 }
@@ -76,7 +76,7 @@
     border-radius: var(--fw-radius-circle);
     background: transparent;
     color: var(--fw-text-secondary);
-    font-size: 1.25rem;
+    font-size: var(--fw-font-size-2xl);
     line-height: 1;
     cursor: pointer;
 }
@@ -111,7 +111,7 @@
     box-shadow: none;
     color: var(--fw-text-primary);
     font: inherit;
-    font-size: 0.9375rem;
+    font-size: var(--fw-font-size-lg);
 }
 
 .fw-token-input-input::placeholder {
@@ -121,7 +121,7 @@
 .fw-token-input-hint,
 .fw-token-input-error {
     margin: 0;
-    font-size: 0.8125rem;
+    font-size: var(--fw-font-size-md);
     line-height: 1.4;
 }
 

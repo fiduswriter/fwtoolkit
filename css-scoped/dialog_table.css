@@ -47,7 +47,7 @@
     height: 14px;
     box-sizing: border-box;
     border-radius: var(--fw-radius-circle);
-    font-size: 10px;
+    font-size: var(--fw-font-size-xs);
     margin-left: 5px;
     text-align: center;
     padding-top: 2px;

@@ -347,7 +347,7 @@ table.fw-data-table-title i.fas {
 
 table.fw-data-table .icon-trash,
 table.fw-data-table .fw-icon-trash {
-    font-size: 15px;
+    font-size: var(--fw-font-size-lg);
 }
 
 /* Row-action icons: >=3:1 stroke colour (--fw-text-primary), with a 44px
@@ -587,4 +587,16 @@ table.datatable-table td:last-child {
    starting the pill at the table edge (see datatable_bulk.css). */
 table.fw-data-table th:has(> .dt-bulk):first-child {
     padding-left: 0;
+}
+
+/*
+ * Touch devices: the search input and sorting select are styled with class
+ * selectors that outrank the generic touch-device floor in forms.css, so
+ * they need their own 16px bump to keep iOS Safari from zooming on focus.
+ */
+@media (pointer: coarse) {
+    .datatable-search .datatable-input.datatable-input,
+    .fw-dt-sort-select {
+        font-size: max(16px, 1em);
+    }
 }

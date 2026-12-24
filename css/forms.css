@@ -642,3 +642,27 @@ tr.fw-checkable.fw-checked > td:last-child::after {
         transition: none;
     }
 }
+
+/*
+ * Touch devices: iOS Safari zooms the page whenever a focused text field's
+ * computed font-size is below 16px. Raise text entry controls to at least
+ * 16px on coarse-pointer (touch-primary) devices only, so mouse/keyboard
+ * layouts keep their Design 5 density. `max(16px, 1em)` still grows when
+ * the surrounding context sets larger text. Fields styled with single-class
+ * selectors (token input, one-time code, …) are covered too: these attribute
+ * selectors are more specific than a bare class.
+ */
+@media (pointer: coarse) {
+    input:not([type]),
+    input[type="text"],
+    input[type="password"],
+    input[type="search"],
+    input[type="email"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+        font-size: max(16px, 1em);
+    }
+}

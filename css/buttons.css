@@ -249,7 +249,7 @@
     height: 44px;
     min-height: 44px;
     border-radius: var(--fw-radius-pill);
-    font-size: 15px;
+    font-size: var(--fw-font-size-lg);
     vertical-align: top;
     line-height: 1.2;
     /* Left gutter reserved for the icon segment; the label follows it. */
@@ -277,7 +277,7 @@
     width: 44px;
     height: 100%;
     text-align: center;
-    font-size: 16px;
+    font-size: var(--fw-font-size-xl);
     margin-right: 16px;
     line-height: 1;
     border-right: 1px solid var(--cs-2-border);
@@ -335,7 +335,7 @@
 .fw-button.fw-facebook > span {
     border-right-color: #0557a1;
     box-shadow: 1px 0 0 0 #3c9fdf;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-twitter {
@@ -368,7 +368,7 @@
 .fw-button.fw-google > span {
     border-right-color: #6578bb;
     box-shadow: 1px 0 0 0 #b1c0f2;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-soundcloud {
@@ -384,7 +384,7 @@
 .fw-button.fw-soundcloud > span {
     border-right-color: #c53421;
     box-shadow: 1px 0 0 0 #f79955;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-openid {
@@ -402,7 +402,7 @@
 .fw-button.fw-openid > span {
     border-right-color: #faad19;
     box-shadow: 1px 0 0 0 #fad819;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-persona {
@@ -420,7 +420,7 @@
 .fw-button.fw-persona > span {
     border-right-color: #168e40;
     box-shadow: 1px 0 0 0 #29e76c;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-linkedin {
@@ -436,7 +436,7 @@
 .fw-button.fw-linkedin > span {
     border-right-color: #841c9a;
     box-shadow: 1px 0 0 0 #d648f4;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-github {
@@ -452,7 +452,7 @@
 .fw-button.fw-github > span {
     border-right-color: #d20e3c;
     box-shadow: 1px 0 0 0 #f87795;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-button.fw-stackexchange {
@@ -469,7 +469,7 @@
 .fw-button.fw-stackexchange > span {
     border-right-color: #ced03f;
     box-shadow: 1px 0 0 0 #fdff91;
-    font-size: 18px;
+    font-size: var(--fw-font-size-2xl);
 }
 
 .fw-add-button::after {

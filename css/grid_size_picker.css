@@ -6,7 +6,7 @@
 }
 
 .fw-grid-size-picker-label {
-    font-size: 0.875rem;
+    font-size: var(--fw-font-size-base);
     font-weight: 600;
     line-height: 1.4;
 }
@@ -40,7 +40,7 @@
     box-shadow: var(--fw-focus-ring-inset);
     color: var(--fw-text-primary);
     font: inherit;
-    font-size: 0.8125rem;
+    font-size: var(--fw-font-size-md);
     font-variant-numeric: tabular-nums;
     line-height: 1;
     cursor: pointer;

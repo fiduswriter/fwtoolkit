@@ -201,7 +201,7 @@
 /* Rules migrated from the old ui_dialogs.css so that dialogs render correctly
    without loading a separate stylesheet. */
 .fw-dialog-titlebar .fw-dialog-titlebar-button {
-    font-size: 14px;
+    font-size: var(--fw-font-size-base);
     line-height: 1em;
     border: none;
     background: none;

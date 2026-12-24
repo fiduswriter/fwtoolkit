@@ -38,7 +38,7 @@
 .fw-inline-status[data-variant="success"] {
     color: var(--fw-inline-status-success-text);
     background: var(--fw-brand-tint, #edfaef);
-    border-color: var(--fw-brand, #50c95f);
+    border-color: var(--fw-brand-text, #256f2f);
 }
 .fw-inline-status[data-variant="warning"] {
     color: var(--fw-inline-status-warning-text);

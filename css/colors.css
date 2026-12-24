@@ -28,13 +28,13 @@
     --pulldown-header-background-color: var(--fw-surface);
     --pulldown-separator-color: var(--fw-border-subtle);
     --pulldown-box-shadow-color: 0 0 0 / 0.2;
-    --menu-cursor-border-color: var(--fw-brand);
+    --menu-cursor-border-color: var(--fw-brand-text);
 
     /* tabs */
     --tabs-border-color: var(--fw-border-subtle);
     --tabs-text-inactive: var(--fw-text-secondary);
     --tabs-text-active: var(--fw-text-primary);
-    --tabs-indicator-color: var(--fw-brand);
+    --tabs-indicator-color: var(--fw-brand-text);
 
     /* Color Schemes (CS) */
 
@@ -72,7 +72,7 @@
     /* dark on brand green */
     --cs-6-text: var(--fw-text-on-brand);
     --cs-6-background: var(--fw-brand);
-    --cs-6-border: var(--fw-brand-hover);
+    --cs-6-border: var(--fw-brand-active);
     --cs-6-background-focus: var(--fw-brand-hover);
     --cs-6-background-hover: var(--fw-brand-hover);
 

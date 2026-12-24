@@ -100,6 +100,40 @@ describe("Design 5 palette contrast (WCAG 2.2 AA)", () => {
         expect(
             contrast(token("fw-text-on-brand"), token("fw-brand-hover"))
         ).toBeGreaterThanOrEqual(AA_TEXT)
+        expect(
+            contrast("ffffff", token("fw-brand-active"))
+        ).toBeGreaterThanOrEqual(AA_TEXT)
+    })
+
+    test("brand text token passes AA on every light surface and tint", () => {
+        for (const background of [
+            token("fw-surface"),
+            token("fw-surface-2"),
+            token("fw-brand-tint"),
+            token("fw-brand-tint-2"),
+            "edfaef"
+        ]) {
+            expect(
+                contrast(token("fw-brand-text"), background)
+            ).toBeGreaterThanOrEqual(AA_TEXT)
+            expect(
+                contrast(token("fw-brand-text-hover"), background)
+            ).toBeGreaterThanOrEqual(AA_TEXT)
+        }
+        // The accessible green text token also passes on the 10% selected
+        // row tint / hover surfaces used by the overview tables.
+        expect(
+            contrast(token("fw-brand-text"), token("fw-surface-2"))
+        ).toBeGreaterThanOrEqual(AA_TEXT)
+    })
+
+    test("orange danger fill uses accessible dark orange with white text", () => {
+        expect(
+            contrast(token("fw-text-inverse"), token("fw-danger-text"))
+        ).toBeGreaterThanOrEqual(AA_TEXT)
+        expect(
+            contrast(token("fw-text-inverse"), token("fw-danger-hover"))
+        ).toBeGreaterThanOrEqual(AA_TEXT)
     })
 
     test("decorative tertiary grey is large-text only", () => {

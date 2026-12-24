@@ -20,7 +20,8 @@
     box-shadow: var(--fw-shadow-2);
 }
 
-.ProseMirror-focused + .inline-tools {
+.ProseMirror-focused + .inline-tools,
+.inline-tools:focus-within {
     display: inline-flex;
 }
 

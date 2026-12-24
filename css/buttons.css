@@ -153,7 +153,7 @@
 
 .fw-button.fw-white.fw-state-active {
     background-color: var(--fw-brand-tint);
-    border-color: var(--fw-brand);
+    border-color: var(--fw-brand-text);
     color: var(--fw-text-on-brand);
 }
 
@@ -169,23 +169,22 @@
 
 .fw-button.fw-light.fw-state-active {
     background-color: var(--fw-brand-tint);
-    border-color: var(--fw-brand);
+    border-color: var(--fw-brand-text);
     color: var(--fw-text-on-brand);
 }
 
-/* Brand green: FILL with white text, per the design-5 screens (the toolbar
-   block-style pill, "Add author", confirm buttons). Note this is below the
-   AA text-contrast bar for small text; the green fill is used with short,
-   large-ish labels only. */
+/* Brand green fill: dark on-brand text keeps the bright design fill while
+   passing WCAG AA (6.8:1 on --fw-brand, 5.1:1 on --fw-brand-hover). The
+   pressed state is a darker green with white text. */
 .fw-button.fw-green {
-    color: var(--fw-text-inverse);
+    color: var(--fw-text-on-brand);
     border-color: transparent;
     background-color: var(--fw-brand);
 }
 
 .fw-button.fw-green:not(.fw-disabled):hover {
     background-color: var(--fw-brand-hover);
-    color: var(--fw-text-inverse);
+    color: var(--fw-text-on-brand);
 }
 
 .fw-button.fw-green:not(.fw-disabled):active {
@@ -193,14 +192,16 @@
     color: var(--fw-text-inverse);
 }
 
+/* The bright orange fill cannot carry white text at AA, so the button uses
+   the darker danger colour (#c22c00, 5.8:1 with white). */
 .fw-button.fw-orange {
     color: var(--fw-text-inverse);
-    background-color: var(--fw-danger);
+    background-color: var(--fw-danger-text);
     border-color: transparent;
 }
 
 .fw-button.fw-orange:not(.fw-disabled):hover {
-    background-color: var(--fw-danger-text);
+    background-color: var(--fw-danger-hover);
     color: var(--fw-text-inverse);
 }
 
@@ -341,10 +342,12 @@
     background: linear-gradient(to bottom left, #3ccfff, #17addf);
     box-shadow: 0 0 1px 1px #3dcfff inset;
     border-color: #2498be;
+    color: var(--fw-text-on-brand);
 }
 
 .fw-button.fw-twitter:hover {
     background: #17addf;
+    color: var(--fw-text-on-brand);
 }
 
 .fw-button.fw-twitter > span {
@@ -353,13 +356,13 @@
 }
 
 .fw-button.fw-google {
-    background: linear-gradient(to bottom left, #879ded, #6d84d8);
-    box-shadow: 0 0 1px 1px #93a6e6 inset;
-    border-color: #6578bb;
+    background: linear-gradient(to bottom left, #3f55a8, #354a9a);
+    box-shadow: 0 0 1px 1px #6b7fc4 inset;
+    border-color: #354a9a;
 }
 
 .fw-button.fw-google:hover {
-    background: #6d84d8;
+    background: #354a9a;
 }
 
 .fw-button.fw-google > span {
@@ -369,13 +372,13 @@
 }
 
 .fw-button.fw-soundcloud {
-    background: linear-gradient(to bottom left, #f76700, #fa3219);
-    box-shadow: 0 0 1px 1px #f79955 inset;
-    border-color: #c53421;
+    background: linear-gradient(to bottom left, #c43b00, #b83200);
+    box-shadow: 0 0 1px 1px #e06f38 inset;
+    border-color: #8f2700;
 }
 
 .fw-button.fw-soundcloud:hover {
-    background: #fa1b19;
+    background: #b83200;
 }
 
 .fw-button.fw-soundcloud > span {
@@ -387,11 +390,13 @@
 .fw-button.fw-openid {
     background: linear-gradient(to bottom left, #fae719, #fac219);
     box-shadow: 0 0 1px 1px #fad819 inset;
-    border-color: #faad19;
+    border-color: #c99d12;
+    color: var(--fw-text-on-brand);
 }
 
 .fw-button.fw-openid:hover {
     background: #e8c817;
+    color: var(--fw-text-on-brand);
 }
 
 .fw-button.fw-openid > span {
@@ -404,10 +409,12 @@
     background: linear-gradient(to bottom left, #17e861, #1bbd54);
     box-shadow: 0 0 1px 1px #29e76c inset;
     border-color: #168e40;
+    color: var(--fw-text-on-brand);
 }
 
 .fw-button.fw-persona:hover {
     background: #17a74a;
+    color: var(--fw-text-on-brand);
 }
 
 .fw-button.fw-persona > span {
@@ -417,7 +424,7 @@
 }
 
 .fw-button.fw-linkedin {
-    background: linear-gradient(to bottom left, #c529e7, #ad22cb);
+    background: linear-gradient(to bottom left, #b01fd0, #a31dc0);
     box-shadow: 0 0 1px 1px #d648f4 inset;
     border-color: #841c9a;
 }
@@ -433,13 +440,13 @@
 }
 
 .fw-button.fw-github {
-    background: linear-gradient(to bottom left, #f95858, #f92958);
-    box-shadow: 0 0 1px 1px #f87795 inset;
-    border-color: #d20e3c;
+    background: linear-gradient(to bottom left, #b51d3c, #a51635);
+    box-shadow: 0 0 1px 1px #e06f86 inset;
+    border-color: #85132d;
 }
 
 .fw-button.fw-github:hover {
-    background: #e32653;
+    background: #a51635;
 }
 
 .fw-button.fw-github > span {

@@ -19,6 +19,9 @@ export const icon = (text: string, name: string): HTMLElement => {
     span.title = name
     span.textContent = text
     span.setAttribute("data-type", text)
+    span.setAttribute("role", "button")
+    span.setAttribute("aria-label", name)
+    span.tabIndex = 0
     return span
 }
 
@@ -35,14 +38,24 @@ class MenuView {
         this.dom.className = "inline-tools"
         items.forEach(({dom}) => this.dom.appendChild(dom))
 
-        this.dom.addEventListener("mousedown", e => {
-            e.preventDefault()
+        const activate = (target: EventTarget | null): void => {
             view.focus()
             items.forEach(({command, dom}) => {
-                if (dom.contains(e.target as Node)) {
+                if (dom.contains(target as Node)) {
                     command(view.state, view.dispatch, view)
                 }
             })
+        }
+        this.dom.addEventListener("mousedown", e => {
+            e.preventDefault()
+            activate(e.target)
+        })
+        this.dom.addEventListener("keydown", e => {
+            if (e.key !== "Enter" && e.key !== " ") {
+                return
+            }
+            e.preventDefault()
+            activate(e.target)
         })
 
         this.update(view)

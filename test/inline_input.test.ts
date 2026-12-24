@@ -1,3 +1,4 @@
+import {jest} from "@jest/globals"
 import {Schema} from "prosemirror-model"
 import {toggleMark} from "prosemirror-commands"
 
@@ -94,5 +95,51 @@ describe("InlineTools", () => {
         expect(el.classList.contains("menuicon")).toBe(true)
         expect(el.classList.contains("strong")).toBe(true)
         expect(el.getAttribute("data-type")).toBe("strong")
+    })
+})
+
+describe("InlineTools keyboard accessibility", () => {
+    const schema = new Schema({
+        nodes: {
+            doc: {content: "field"},
+            field: {
+                content: "inline*",
+                parseDOM: [{tag: "p"}],
+                toDOM: () => ["p", 0]
+            },
+            text: {},
+            hard_break: {
+                inline: true,
+                group: "inline",
+                selectable: false,
+                parseDOM: [{tag: "br"}],
+                toDOM: () => ["br"]
+            }
+        },
+        marks: {
+            strong: {parseDOM: [{tag: "strong"}], toDOM: () => ["strong", 0]}
+        }
+    })
+
+    test("toolbar icons are focusable buttons activated by Enter and Space", () => {
+        const dom = document.createElement("div")
+        const command = jest.fn(() => true)
+        new InlineInput(dom, {
+            schema,
+            nodeType: "field",
+            tools: [{command, dom: icon("strong", "Strong")}]
+        })
+        const tool = dom.querySelector(".menuicon") as HTMLElement
+        expect(tool.getAttribute("role")).toBe("button")
+        expect(tool.getAttribute("aria-label")).toBe("Strong")
+        expect(tool.tabIndex).toBe(0)
+
+        tool.dispatchEvent(
+            new KeyboardEvent("keydown", {key: "Enter", bubbles: true})
+        )
+        tool.dispatchEvent(
+            new KeyboardEvent("keydown", {key: " ", bubbles: true})
+        )
+        expect(command).toHaveBeenCalledTimes(2)
     })
 })

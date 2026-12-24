@@ -95,14 +95,24 @@ export class TypeSwitch {
 
         this.updateView(false)
 
+        const activate = (): void => {
+            if (this.options.disabled) {
+                return
+            }
+            this.hideTooltip()
+            this.switchMode()
+        }
+        this.switcher.addEventListener("click", activate, {
+            signal: this.abort.signal
+        })
         this.switcher.addEventListener(
-            "click",
-            () => {
-                if (this.options.disabled) {
+            "keydown",
+            event => {
+                if (event.key !== "Enter" && event.key !== " ") {
                     return
                 }
-                this.hideTooltip()
-                this.switchMode()
+                event.preventDefault()
+                activate()
             },
             {signal: this.abort.signal}
         )
@@ -175,10 +185,14 @@ export class TypeSwitch {
         this.dom.innerHTML = `<div class="fw-type-switch-input-wrapper${
             iconVariant ? " fw-type-switch-icon-wrapper" : ""
         }">
-            <button type="button" class="${buttonClasses}"${
+            <button type="button" role="switch" aria-checked="${
+                this.currentMode === 2 ? "true" : "false"
+            }" class="${buttonClasses}"${
                 iconVariant
                     ? ` aria-label="${escapeText(
-                          this.currentTooltipText()
+                          this.options.label1
+                      )} / ${escapeText(
+                          this.options.label2
                       )}" aria-describedby="${this.tooltipId}"`
                     : ""
             }${this.options.disabled ? ' aria-disabled="true"' : ""}>
@@ -192,14 +206,14 @@ export class TypeSwitch {
         this.switcher.classList.remove("fw-value1", "fw-value2")
         this.switcher.classList.add(`fw-value${this.currentMode}`)
 
+        this.switcher.setAttribute(
+            "aria-checked",
+            String(this.currentMode === 2)
+        )
         if (this.options.variant === "icon") {
             if (this.thumbIcon) {
                 this.thumbIcon.className = `${this.currentIcon()} fw-icon-switch-icon`
             }
-            this.switcher.setAttribute(
-                "aria-label",
-                escapeText(this.currentTooltipText())
-            )
             // Keep open tooltip text in sync if visible (e.g. keyboard focus).
             if (this.tooltipEl) {
                 this.tooltipEl.textContent = this.currentTooltipText()

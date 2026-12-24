@@ -45,7 +45,7 @@
 }
 
 .fw-directory-separator {
-    color: var(--fw-text-tertiary);
+    color: var(--fw-text-secondary);
 }
 
 .fw-directory-crumb-control {

@@ -242,7 +242,7 @@
 }
 .fw-dialog-buttonset .fw-button.fw-dialog-button-primary {
     background-color: var(--fw-brand-tint-2);
-    border-color: var(--fw-brand);
+    border-color: var(--fw-brand-text);
     color: var(--fw-text-on-brand);
 }
 .fw-dialog-buttonset .fw-button.fw-dialog-button-primary:hover {
@@ -287,11 +287,11 @@
 .fw-dialog-buttonset .fw-button.fw-dialog-button-link {
     background: none;
     border-color: transparent;
-    color: var(--fw-brand);
+    color: var(--fw-brand-text);
 }
 .fw-dialog-buttonset .fw-button.fw-dialog-button-link:hover {
     background-color: transparent;
-    color: var(--fw-brand-tint-2);
+    color: var(--fw-brand-text-hover);
     text-decoration: underline;
 }
 

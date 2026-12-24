@@ -17,6 +17,10 @@ export interface CheckableListOptions {
 
 /**
  * A list of checkable labels for single or multiple selection.
+ *
+ * Each option wraps a real checkbox so the list is fully keyboard usable
+ * (Tab to focus, Space to toggle). The visible label box handles pointer
+ * clicks and keeps the checked class and selected set in sync.
  */
 export class CheckableList {
     dom: HTMLElement
@@ -37,40 +41,69 @@ export class CheckableList {
 
     private render(): void {
         this.dom.innerHTML = this.options.options
-            .map(
-                option =>
-                    `<div class="fw-checkable fw-checkable-label${
-                        this.selected.has(option.id) ? " fw-checked" : ""
-                    }" data-id="${option.id}">${escapeText(option.label)}</div>`
-            )
+            .map(option => {
+                const checked = this.selected.has(option.id)
+                return `<div class="fw-checkable fw-checkable-label${
+                    checked ? " fw-checked" : ""
+                }" data-id="${escapeText(String(option.id))}">
+                    <input type="checkbox" class="fw-checkable-input" aria-label="${escapeText(option.label)}"${checked ? " checked" : ""}>
+                    ${escapeText(option.label)}
+                </div>`
+            })
             .join("")
 
-        this.dom.querySelectorAll(".fw-checkable-label").forEach(el => {
-            el.addEventListener("click", event => this.handleClick(event))
-        })
+        this.dom
+            .querySelectorAll<HTMLElement>(".fw-checkable-label")
+            .forEach(el => {
+                const input = el.querySelector<HTMLInputElement>(
+                    ".fw-checkable-input"
+                )
+                if (!input) {
+                    return
+                }
+                input.addEventListener("change", () =>
+                    this.updateSelection(el, input.checked)
+                )
+                el.addEventListener("click", event => {
+                    if (event.target === input) {
+                        return
+                    }
+                    input.checked = !input.checked
+                    input.dispatchEvent(new Event("change", {bubbles: true}))
+                })
+            })
     }
 
-    private handleClick(event: Event): void {
-        const target = event.currentTarget as HTMLElement
-        const id = this.readId(target)
+    private updateSelection(el: HTMLElement, checked: boolean): void {
+        const id = this.readId(el)
         if (id === null) {
             return
         }
-        const isChecked = target.classList.contains("fw-checked")
 
-        if (!this.options.multiple) {
+        if (!this.options.multiple && checked) {
             this.dom
-                .querySelectorAll(".fw-checkable-label.fw-checked")
-                .forEach(el => el.classList.remove("fw-checked"))
+                .querySelectorAll<HTMLElement>(".fw-checkable-label.fw-checked")
+                .forEach(other => {
+                    if (other === el) {
+                        return
+                    }
+                    other.classList.remove("fw-checked")
+                    const input = other.querySelector<HTMLInputElement>(
+                        ".fw-checkable-input"
+                    )
+                    if (input) {
+                        input.checked = false
+                    }
+                })
             this.selected.clear()
         }
 
-        if (isChecked) {
-            target.classList.remove("fw-checked")
-            this.selected.delete(id)
-        } else {
-            target.classList.add("fw-checked")
+        if (checked) {
+            el.classList.add("fw-checked")
             this.selected.add(id)
+        } else {
+            el.classList.remove("fw-checked")
+            this.selected.delete(id)
         }
 
         if (this.options.onChange) {

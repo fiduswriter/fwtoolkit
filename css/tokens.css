@@ -10,6 +10,9 @@
  * Contrast rules (WCAG 2.2 AA) enforced by the palette:
  * - --fw-brand (#50c95f) is a FILL only, never text on white (2.1:1).
  *   Text on brand fills must use --fw-text-on-brand (#292929, ~6.8:1).
+ * - --fw-brand-text (#256f2f) is the accessible green for text/icons on
+ *   white, grey and green-tinted surfaces (>=4.8:1 everywhere, 6.2:1 on
+ *   white); --fw-brand-text-hover (#1b5e20) is its darker hover state.
  * - --fw-accent (#1b57ff) may be used for text/links on white (5.4:1) and
  *   with white text on top (5.4:1).
  * - Non-text UI (icons, control borders) must reach 3:1 on white, hence
@@ -70,10 +73,12 @@
     --fw-border-subtle: #e5e5e5;
     --fw-border-control: #8c8c8c;
 
-    /* Brand (green) — fills only */
+    /* Brand (green): bright fills, with separate text-safe greens */
     --fw-brand: #50c95f;
     --fw-brand-hover: #46ad53;
-    --fw-brand-active: #35883f;
+    --fw-brand-active: #2e7a37;
+    --fw-brand-text: #256f2f;
+    --fw-brand-text-hover: #1b5e20;
     --fw-brand-tint: #edfaef;
     --fw-brand-tint-2: #ceead2;
     --fw-brand-tint-3: rgb(80 201 95 / 10%);
@@ -93,6 +98,7 @@
     /* Status */
     --fw-danger: #fc6310;
     --fw-danger-text: #c22c00;
+    --fw-danger-hover: #a02600;
     --fw-warning: #f5c518;
     /* Success fill takes white text at 4.5:1+ (the mock's lighter green
        only reached ~4.4:1). */

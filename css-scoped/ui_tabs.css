@@ -30,10 +30,18 @@
 .fw-tabs-nav > li:hover {
     color: var(--fw-text-primary);
 }
-.fw-tabs-nav > li:focus-visible {
+.fw-tabs-nav > li:focus-within {
     outline: 2px solid var(--fw-focus);
     outline-offset: -2px;
     border-radius: var(--fw-radius-sm);
+}
+.fw-tabs-nav > li:has(.fw-tab-link-inner:focus-visible) {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: -2px;
+    border-radius: var(--fw-radius-sm);
+}
+.fw-tabs-nav .fw-tab-link-inner:focus-visible {
+    outline: none;
 }
 .fw-tabs-nav .fw-button {
     color: inherit;
@@ -53,7 +61,7 @@
 .fw-tabs-nav .fw-tabs-active,
 .fw-tabs-nav .fw-current-tab {
     color: var(--fw-text-primary);
-    border-bottom-color: var(--fw-brand);
+    border-bottom-color: var(--tabs-indicator-color, var(--fw-brand-text));
 }
 .fw-tabs-nav .fw-tabs-active .fw-button,
 .fw-tabs-nav .fw-current-tab .fw-button {

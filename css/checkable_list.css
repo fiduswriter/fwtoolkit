@@ -28,7 +28,7 @@
 
 .fw-checkable-label.fw-checked {
     background-color: var(--fw-brand-tint-3);
-    border-color: var(--fw-brand);
+    border-color: var(--fw-brand-text);
 }
 
 /* Kept visually hidden for backwards compatibility, but focusable and

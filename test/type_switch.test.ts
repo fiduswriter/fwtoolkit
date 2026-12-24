@@ -75,7 +75,11 @@ describe("TypeSwitch", () => {
             expect(button).not.toBeNull()
             expect(button.type).toBe("button")
             expect(button.classList.contains("fw-value1")).toBe(true)
-            expect(button.getAttribute("aria-label")).toBe("Person")
+            expect(button.getAttribute("aria-label")).toBe(
+                "Person / Organization"
+            )
+            expect(button.getAttribute("role")).toBe("switch")
+            expect(button.getAttribute("aria-checked")).toBe("false")
             expect(icon.classList.contains("fa-user")).toBe(true)
             expect(dom.querySelector(".fw-type-switch-label")).toBeNull()
             expect(
@@ -116,7 +120,10 @@ describe("TypeSwitch", () => {
             expect(calls).toEqual([2])
             expect(button.classList.contains("fw-value2")).toBe(true)
             expect(button.classList.contains("fw-value1")).toBe(false)
-            expect(button.getAttribute("aria-label")).toBe("Organization")
+            expect(button.getAttribute("aria-label")).toBe(
+                "Person / Organization"
+            )
+            expect(button.getAttribute("aria-checked")).toBe("true")
             expect(
                 dom.querySelector(".fw-icon-switch-thumb i")?.className
             ).toContain("fa-building")
@@ -125,7 +132,21 @@ describe("TypeSwitch", () => {
             button.click()
             expect(ts.mode).toBe(1)
             expect(calls).toEqual([2, 1])
-            expect(button.getAttribute("aria-label")).toBe("Person")
+            expect(button.getAttribute("aria-label")).toBe(
+                "Person / Organization"
+            )
+            expect(button.getAttribute("aria-checked")).toBe("false")
+
+            // Enter and Space toggle the switch without relying on a click.
+            button.dispatchEvent(
+                new KeyboardEvent("keydown", {key: "Enter", bubbles: true})
+            )
+            expect(ts.mode).toBe(2)
+            expect(button.getAttribute("aria-checked")).toBe("true")
+            button.dispatchEvent(
+                new KeyboardEvent("keydown", {key: " ", bubbles: true})
+            )
+            expect(ts.mode).toBe(1)
 
             ts.destroy()
         })

@@ -77,7 +77,7 @@
 }
 
 .fw-action-toolbar__button[aria-pressed="true"] {
-    border-color: var(--fw-brand);
+    border-color: var(--fw-brand-text);
     background: var(--fw-brand-tint);
     color: var(--fw-text-on-brand);
 }

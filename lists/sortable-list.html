@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — SortableList demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <style>
+            body[data-theme="dark"] {
+                --fw-accent: #8cabff;
+                --fw-accent-active: #8cabff;
+                --fw-brand-active: #50c95f;
+                --fw-text-on-brand: #f5f5f5;
+                --fw-danger-text: #ff9b88;
+                --fw-highlight: #4a4014;
+                --fw-surface-inverse: #f5f5f5;
+            }
+
+            .demo-list-card {
+                padding: 24px;
+                border: 1px solid var(--fw-border);
+                border-radius: var(--fw-radius-lg);
+                background: var(--fw-surface);
+            }
+
+            .demo-list-card[hidden] {
+                display: none;
+            }
+
+            .demo-state-buttons {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-top: 20px;
+            }
+        </style>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>SortableList demo</h1>
+            <p>
+                Reorder with a pointer, the native desktop drag handle, the move
+                up/down buttons, or Alt plus Arrow Up/Down on a focused item.
+                The host owns additions, removals, and persisted order.
+            </p>
+
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-list-card" aria-labelledby="list-heading">
+                <h2 id="list-heading">Chapter order</h2>
+                <p id="list-description">
+                    Each row keeps its DOM identity and keyboard focus when it
+                    moves. Disabled rows cannot be moved or removed.
+                </p>
+                <div id="sortable-host"></div>
+                <div
+                    class="demo-state-buttons"
+                    aria-label="List state examples"
+                >
+                    <button
+                        id="empty-toggle"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Show empty state
+                    </button>
+                    <button
+                        id="disabled-toggle"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Disable list
+                    </button>
+                    <button
+                        id="reset-list"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Reset example
+                    </button>
+                </div>
+            </section>
+
+            <h2>Demo status</h2>
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready for pointer and keyboard testing.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {SortableList} from "../dist/sortable_list.js"
+            import {initDemoSettings} from "../demo-settings.js"
+
+            const scoped = initDemoSettings()
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const host = document.getElementById("sortable-host")
+            const emptyToggle = document.getElementById("empty-toggle")
+            const disabledToggle = document.getElementById("disabled-toggle")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const initialItems = [
+                {id: "introduction", label: "Introduction"},
+                {id: "methods", label: "Methods"},
+                {id: "results", label: "Results"},
+                {
+                    id: "discussion",
+                    label: "Discussion",
+                    disabled: true
+                }
+            ]
+            let nextItem = 0
+            let empty = false
+            let disabled = false
+
+            const announce = message => {
+                status.textContent = message
+            }
+
+            const list = new SortableList({
+                dom: host,
+                items: initialItems,
+                label: "Chapter order",
+                onAdd: () => {
+                    const item = {
+                        id: `added-${++nextItem}`,
+                        label: `Added chapter ${nextItem}`
+                    }
+                    list.setValue([...list.getValue(), item])
+                    announce("A host-owned chapter was added.")
+                },
+                onRemove: item => {
+                    announce(`${item.label} was removed by the host hook.`)
+                },
+                onChange: () => {
+                    announce(
+                        "Chapter order updated. Focus stayed on its control."
+                    )
+                }
+            })
+
+            emptyToggle.addEventListener("click", () => {
+                empty = !empty
+                list.setValue(empty ? [] : initialItems)
+                emptyToggle.setAttribute("aria-pressed", String(empty))
+                emptyToggle.textContent = empty
+                    ? "Restore chapters"
+                    : "Show empty state"
+                announce(
+                    empty ? "Empty list state shown." : "Chapters restored."
+                )
+            })
+
+            disabledToggle.addEventListener("click", () => {
+                disabled = !disabled
+                list.setDisabled(disabled)
+                disabledToggle.setAttribute("aria-pressed", String(disabled))
+                disabledToggle.textContent = disabled
+                    ? "Enable list"
+                    : "Disable list"
+                announce(
+                    disabled
+                        ? "List controls disabled."
+                        : "List controls enabled."
+                )
+            })
+
+            document
+                .getElementById("reset-list")
+                .addEventListener("click", () => {
+                    empty = false
+                    disabled = false
+                    nextItem = 0
+                    list.setValue(initialItems)
+                    list.setDisabled(false)
+                    emptyToggle.setAttribute("aria-pressed", "false")
+                    emptyToggle.textContent = "Show empty state"
+                    disabledToggle.setAttribute("aria-pressed", "false")
+                    disabledToggle.textContent = "Disable list"
+                    announce(
+                        "Example reset. The Discussion row remains individually disabled."
+                    )
+                })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                announce(`${dark ? "Dark" : "Light"} theme enabled.`)
+            })
+
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                announce(`${narrow ? "Narrow" : "Wide"} layout enabled.`)
+            })
+
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

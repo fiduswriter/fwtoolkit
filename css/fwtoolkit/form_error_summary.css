@@ -1,0 +1,53 @@
+.fw-form-error-summary {
+    box-sizing: border-box;
+    min-width: 0;
+    margin-top: 16px;
+}
+
+.fw-form-error-summary[hidden] {
+    display: none;
+}
+
+.fw-form-error-summary .fw-inline-status {
+    width: 100%;
+}
+
+.fw-form-error-list {
+    display: grid;
+    gap: 2px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fw-form-error-list li {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.fw-form-error-list a {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--fw-hit-area, 44px);
+    max-width: 100%;
+    padding: 8px 4px;
+    color: var(--fw-danger-text, #c22c00);
+    font-weight: var(--fw-font-weight-medium, 500);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.fw-form-error-list a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.fw-form-error-list a:focus-visible {
+    outline: 2px solid var(--fw-focus, #1b57ff);
+    outline-offset: 2px;
+    border-radius: var(--fw-radius-sm, 4px);
+}
+
+:where([data-theme="dark"], [data-color-scheme="dark"]) .fw-form-error-list a {
+    color: #ff9b7d;
+}

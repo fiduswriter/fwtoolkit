@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — File Selector</title>
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="stylesheet" href="../css/fwtoolkit.css" />
+        <link rel="stylesheet" href="../demo.css" />
+        <style>
+            #selector {
+                margin-top: 20px;
+            }
+        </style>
+        <script type="importmap">
+            {
+                "imports": {
+                    "diff-dom": "../vendor/diff-dom/module.js",
+                    "fwtoolkit": "../dist/index.js",
+                    "orderedmap": "../vendor/orderedmap/index.js",
+                    "prosemirror-commands": "../vendor/prosemirror-commands/dist/index.js",
+                    "prosemirror-gapcursor": "../vendor/prosemirror-gapcursor/dist/index.js",
+                    "prosemirror-history": "../vendor/prosemirror-history/dist/index.js",
+                    "prosemirror-keymap": "../vendor/prosemirror-keymap/dist/index.js",
+                    "prosemirror-model": "../vendor/prosemirror-model/dist/index.js",
+                    "prosemirror-state": "../vendor/prosemirror-state/dist/index.js",
+                    "prosemirror-transform": "../vendor/prosemirror-transform/dist/index.js",
+                    "prosemirror-view": "../vendor/prosemirror-view/dist/index.js",
+                    "rope-sequence": "../vendor/rope-sequence/index.js",
+                    "simple-datatables": "../vendor/simple-datatables/module.js",
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+
+        <link rel="icon" type="image/png" href="../favicon.png" />
+    </head>
+    <body>
+        <main class="demo-container">
+            <p><a href="../index.html">&larr; Back to demos</a></p>
+            <h1>File Selector</h1>
+            <div class="demo-actions">
+                <button class="fw-button" id="render">
+                    Render file selector
+                </button>
+            </div>
+            <div id="selector"></div>
+            <p id="selection" aria-live="polite"></p>
+            <p>
+                <small
+                    >Finder-style column browser: click a folder to open it in
+                    the next column, use the breadcrumb to jump back, or
+                    navigate with the arrow keys (Right opens, Left returns,
+                    Enter/Space selects, typing jumps to a name).</small
+                >
+            </p>
+        </main>
+        <script type="module">
+            import {initSettings, FileSelector} from "fwtoolkit"
+
+            initSettings({
+                apiUrl: url => url,
+                getCsrfToken: () => "",
+                gettext: s => s,
+                staticUrl: s => "../" + s,
+                interpolate: (fmt, arr) => fmt.replace(/%s/g, () => arr.shift())
+            })
+
+            const files = [
+                {title: "Readme.md", path: "/"},
+                {title: "Chapter 1.md", path: "/book/"},
+                {title: "Chapter 2.md", path: "/book/"},
+                {title: "Notes.txt", path: "/misc/"},
+                {title: "Appendix.md", path: "/book/drafts/"},
+                {title: "Cover.png", path: "/book/drafts/"}
+            ]
+
+            document.getElementById("render").addEventListener("click", () => {
+                const dom = document.getElementById("selector")
+                dom.innerHTML = ""
+                const selector = new FileSelector({
+                    dom,
+                    files,
+                    showFiles: true,
+                    selectFolders: true,
+                    multiSelect: false,
+                    selectFile: path => {
+                        document.getElementById("selection").textContent =
+                            `Selected: ${path}`
+                    }
+                })
+                selector.init()
+            })
+        </script>
+    </body>
+</html>

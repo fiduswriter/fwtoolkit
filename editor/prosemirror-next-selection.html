@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — nextSelection demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link
+            rel="stylesheet"
+            href="../vendor/prosemirror-gapcursor/style/gapcursor.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "orderedmap": "../vendor/orderedmap/index.js",
+                    "prosemirror-gapcursor": "../vendor/prosemirror-gapcursor/dist/index.js",
+                    "prosemirror-keymap": "../vendor/prosemirror-keymap/dist/index.js",
+                    "prosemirror-model": "../vendor/prosemirror-model/dist/index.js",
+                    "prosemirror-state": "../vendor/prosemirror-state/dist/index.js",
+                    "prosemirror-transform": "../vendor/prosemirror-transform/dist/index.js",
+                    "prosemirror-view": "../vendor/prosemirror-view/dist/index.js",
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>nextSelection</h1>
+            <p>
+                A ProseMirror-only subpath helper shared by contributor and tag
+                inputs. It finds the next text selection or valid gap cursor;
+                document traversal policy remains with the caller.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+            <section class="demo-scope-card" aria-labelledby="editor-heading">
+                <h2 id="editor-heading">Boundary navigation</h2>
+                <p>
+                    Click in the editor, then use the buttons or Alt+Left/Right.
+                    The two adjacent rules create a real gap-cursor boundary.
+                </p>
+                <div
+                    class="demo-component-toolbar"
+                    aria-label="Selection controls"
+                >
+                    <button
+                        id="previous"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Previous boundary
+                    </button>
+                    <button id="next" class="fw-button fw-green" type="button">
+                        Next boundary
+                    </button>
+                    <button id="reset" class="fw-button fw-light" type="button">
+                        Reset
+                    </button>
+                </div>
+                <div id="editor-host" class="demo-prosemirror-editor"></div>
+            </section>
+            <output id="selection-value" class="demo-value"
+                >TextSelection at 1.</output
+            >
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {initDemoSettings} from "../demo-settings.js"
+            import {nextSelection} from "../dist/prosemirror/next_selection.js"
+            import {gapCursor} from "prosemirror-gapcursor"
+            import {Schema} from "prosemirror-model"
+            import {EditorState, TextSelection} from "prosemirror-state"
+            import {EditorView} from "prosemirror-view"
+            const scoped = initDemoSettings()
+            const schema = new Schema({
+                nodes: {
+                    doc: {content: "block+"},
+                    paragraph: {
+                        content: "inline*",
+                        group: "block",
+                        toDOM: node => ["p", 0]
+                    },
+                    rule: {group: "block", atom: true, toDOM: () => ["hr"]},
+                    text: {group: "inline"}
+                }
+            })
+            const paragraph = text =>
+                schema.node("paragraph", null, schema.text(text))
+            const doc = schema.node("doc", null, [
+                paragraph("Move through this paragraph to the adjacent rules."),
+                schema.node("rule"),
+                schema.node("rule"),
+                paragraph("Then continue into the second paragraph.")
+            ])
+            const state = EditorState.create({
+                doc,
+                selection: TextSelection.create(doc, 1),
+                plugins: [gapCursor()]
+            })
+            const output = document.getElementById("selection-value")
+            const status = document.getElementById("demo-status")
+            const describe = current => {
+                const kind = current.constructor.name
+                output.textContent = `${kind} at ${current.from}.`
+                status.textContent =
+                    kind === "GapCursor"
+                        ? "A valid gap-cursor boundary was selected."
+                        : "A text caret position was selected."
+            }
+            const move = (view, direction) => {
+                const selection = nextSelection(
+                    view.state,
+                    view.state.selection.from,
+                    direction
+                )
+                if (selection) {
+                    view.dispatch(view.state.tr.setSelection(selection))
+                    describe(selection)
+                } else {
+                    status.textContent =
+                        "No further selection exists in this direction."
+                }
+                return Boolean(selection)
+            }
+            const view = new EditorView(
+                document.getElementById("editor-host"),
+                {
+                    state,
+                    dispatchTransaction(transaction) {
+                        view.updateState(view.state.apply(transaction))
+                        describe(view.state.selection)
+                    },
+                    handleKeyDown(current, event) {
+                        if (
+                            event.altKey &&
+                            (event.key === "ArrowLeft" ||
+                                event.key === "ArrowRight")
+                        ) {
+                            event.preventDefault()
+                            move(current, event.key === "ArrowLeft" ? -1 : 1)
+                            return true
+                        }
+                        return false
+                    }
+                }
+            )
+            document
+                .getElementById("previous")
+                .addEventListener("click", () => move(view, -1))
+            document
+                .getElementById("next")
+                .addEventListener("click", () => move(view, 1))
+            document.getElementById("reset").addEventListener("click", () => {
+                view.updateState(
+                    EditorState.create({
+                        doc,
+                        selection: TextSelection.create(doc, 1),
+                        plugins: [gapCursor()]
+                    })
+                )
+                describe(view.state.selection)
+            })
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+            window.initComponentChecks(document.getElementById("demo-checks"))
+            window.nextSelectionDemo = {view, nextSelection}
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

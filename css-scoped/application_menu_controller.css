@@ -1,0 +1,23 @@
+.fw-content-menu.fw-application-menu {
+    min-width: min(240px, calc(100vw - 32px));
+    max-width: min(420px, calc(100vw - 32px));
+}
+.fw-application-menu .fw-content-menu-list {
+    padding: var(--fw-space-2) 0;
+}
+.fw-application-menu .fw-content-menu-item {
+    min-width: 0;
+    min-height: var(--fw-hit-area);
+    overflow-wrap: anywhere;
+}
+.fw-application-menu .fw-content-menu-item[aria-disabled="true"] {
+    cursor: default;
+}
+.fw-application-menu .fw-content-menu-item[aria-checked="true"] {
+    color: var(--fw-text-on-brand);
+    background: var(--fw-brand-tint);
+}
+.fw-application-menu .fw-content-menu-item:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: -2px;
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — Alerts</title>
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="stylesheet" href="../css/fwtoolkit.css" />
+        <link rel="stylesheet" href="../demo.css" />
+        <script type="importmap">
+            {
+                "imports": {
+                    "diff-dom": "../vendor/diff-dom/module.js",
+                    "fwtoolkit": "../dist/index.js",
+                    "orderedmap": "../vendor/orderedmap/index.js",
+                    "prosemirror-commands": "../vendor/prosemirror-commands/dist/index.js",
+                    "prosemirror-gapcursor": "../vendor/prosemirror-gapcursor/dist/index.js",
+                    "prosemirror-history": "../vendor/prosemirror-history/dist/index.js",
+                    "prosemirror-keymap": "../vendor/prosemirror-keymap/dist/index.js",
+                    "prosemirror-model": "../vendor/prosemirror-model/dist/index.js",
+                    "prosemirror-state": "../vendor/prosemirror-state/dist/index.js",
+                    "prosemirror-transform": "../vendor/prosemirror-transform/dist/index.js",
+                    "prosemirror-view": "../vendor/prosemirror-view/dist/index.js",
+                    "rope-sequence": "../vendor/rope-sequence/index.js",
+                    "simple-datatables": "../vendor/simple-datatables/module.js",
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+
+        <link rel="icon" type="image/png" href="../favicon.png" />
+    </head>
+    <body>
+        <main class="demo-container">
+            <p><a href="../index.html">&larr; Back to demos</a></p>
+            <h1>Alerts</h1>
+            <div class="demo-actions">
+                <button class="fw-button" id="info">Info alert</button>
+                <button class="fw-button" id="success">Success alert</button>
+                <button class="fw-button" id="warning">Warning alert</button>
+                <button class="fw-button" id="error">Error alert</button>
+            </div>
+        </main>
+        <script type="module">
+            import {initSettings} from "fwtoolkit"
+            import {addAlert} from "../dist/index.js"
+
+            initSettings({
+                apiUrl: url => url,
+                getCsrfToken: () => "",
+                gettext: s => s,
+                staticUrl: s => "../" + s,
+                interpolate: (fmt, arr) => fmt.replace(/%s/g, () => arr.shift())
+            })
+
+            document
+                .getElementById("info")
+                .addEventListener("click", () =>
+                    addAlert("info", "This is an informational message.")
+                )
+            document
+                .getElementById("success")
+                .addEventListener("click", () =>
+                    addAlert("success", "Operation completed successfully.")
+                )
+            document
+                .getElementById("warning")
+                .addEventListener("click", () =>
+                    addAlert("warning", "Please review your input.")
+                )
+            document
+                .getElementById("error")
+                .addEventListener("click", () =>
+                    addAlert("error", "Something went wrong.")
+                )
+        </script>
+    </body>
+</html>

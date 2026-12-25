@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — TwoPaneSelector demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>TwoPaneSelector</h1>
+            <p>
+                Select available items with Enter or Space, then use Add. The
+                selected pane supports removal, keyboard ordering, and pointer
+                drag/drop. Clone mode keeps available items in place.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <button
+                    id="mode-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Clone mode
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="selector-heading">
+                <h2 id="selector-heading">Document collaborators</h2>
+                <div id="selector-host"></div>
+                <output id="selector-value" class="demo-value">[]</output>
+            </section>
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {initDemoSettings} from "../demo-settings.js"
+            import {TwoPaneSelector} from "../dist/two_pane_selector.js"
+
+            initDemoSettings()
+            const people = [
+                {id: "alice", name: "Alice"},
+                {id: "bob", name: "Bob"},
+                {id: "carol", name: "Carol"},
+                {id: "david", name: "David"}
+            ]
+            const value = document.getElementById("selector-value")
+            let transferMode = "move"
+            const selector = new TwoPaneSelector({
+                dom: document.getElementById("selector-host"),
+                availableItems: people.filter(person => person.id !== "carol"),
+                selectedItems: people.filter(person => person.id === "carol"),
+                transferMode,
+                sortable: true,
+                renderItem: person =>
+                    `<span class="fw-avatar">${person.name[0]}</span><span>${person.name}</span>`,
+                getItemId: person => person.id,
+                getItemLabel: person => person.name,
+                addButtonTitle: "Add selected collaborators",
+                removeButtonTitle: "Remove selected collaborators",
+                leftTitle: "Available",
+                rightTitle: "Selected",
+                onChange: selected => {
+                    value.textContent = JSON.stringify(
+                        selected.map(person => person.name)
+                    )
+                    document.getElementById("demo-status").textContent =
+                        `${selected.length} collaborator(s) selected.`
+                },
+                onReorder: selected => {
+                    document.getElementById("demo-status").textContent =
+                        `Order: ${selected.map(person => person.name).join(", ")}.`
+                }
+            })
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const modeToggle = document.getElementById("mode-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+            })
+            modeToggle.addEventListener("click", () => {
+                transferMode = transferMode === "move" ? "clone" : "move"
+                selector.options.transferMode = transferMode
+                modeToggle.setAttribute(
+                    "aria-pressed",
+                    String(transferMode === "clone")
+                )
+                modeToggle.textContent =
+                    transferMode === "clone" ? "Move mode" : "Clone mode"
+                document.getElementById("demo-status").textContent =
+                    `${transferMode === "clone" ? "Clone" : "Move"} mode enabled.`
+            })
+            const scoped = new URLSearchParams(location.search).has("scoped")
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+            window.initComponentChecks(document.getElementById("demo-checks"))
+            window.selectorDemo = selector
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

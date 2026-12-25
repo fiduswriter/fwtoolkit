@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — AttachmentList demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>AttachmentList</h1>
+            <p>
+                Host-owned attachment metadata with safe links, keyboard
+                removal, empty and disabled states.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section
+                class="demo-scope-card"
+                aria-labelledby="attachments-title"
+            >
+                <h2 id="attachments-title">Selected files</h2>
+                <div id="attachment-host"></div>
+                <div class="demo-actions">
+                    <button
+                        id="add-file"
+                        class="fw-button fw-dark"
+                        type="button"
+                    >
+                        Add example
+                    </button>
+                    <button
+                        id="clear-files"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Clear all
+                    </button>
+                    <button
+                        id="disable-files"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Disable removal
+                    </button>
+                </div>
+            </section>
+
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {initDemoSettings} from "../demo-settings.js"
+            import {AttachmentList} from "../dist/attachment_list.js"
+
+            const scoped = initDemoSettings()
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const disableButton = document.getElementById("disable-files")
+            let nextId = 0
+            let disabled = false
+            let items = [
+                {
+                    id: "initial",
+                    name: "Research notes.txt",
+                    type: "text/plain",
+                    size: 2048
+                }
+            ]
+            const list = new AttachmentList({
+                dom: document.getElementById("attachment-host"),
+                items,
+                onChange: next => {
+                    items = next
+                    status.textContent = `${items.length} attachment(s) selected.`
+                },
+                onOpen: item => {
+                    status.textContent = `Open requested for ${item.name}.`
+                }
+            })
+
+            document
+                .getElementById("add-file")
+                .addEventListener("click", () => {
+                    items = [
+                        ...items,
+                        {
+                            id: `added-${++nextId}`,
+                            name: `Example ${nextId}.bin`,
+                            type: "application/octet-stream",
+                            size: 1024 * (nextId + 1)
+                        }
+                    ]
+                    list.setItems(items)
+                    status.textContent = "Example attachment added."
+                })
+            document
+                .getElementById("clear-files")
+                .addEventListener("click", () => {
+                    items = []
+                    list.setItems(items)
+                    status.textContent = "Attachment list is empty."
+                })
+            disableButton.addEventListener("click", () => {
+                disabled = !disabled
+                list.setDisabled(disabled)
+                disableButton.setAttribute("aria-pressed", String(disabled))
+                disableButton.textContent = disabled
+                    ? "Enable removal"
+                    : "Disable removal"
+                status.textContent = disabled
+                    ? "Removal disabled."
+                    : "Removal enabled."
+            })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — MediaCardGrid</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <style>
+            .demo-component {
+                max-width: 1120px;
+            }
+
+            .demo-media-host {
+                min-height: 240px;
+            }
+
+            .demo-selection {
+                min-height: 44px;
+                margin-top: 16px;
+                padding: 12px 16px;
+                border: 1px solid var(--fw-border-subtle);
+                border-radius: var(--fw-radius-md);
+                background: var(--fw-surface-1);
+            }
+
+            .demo-inline-field {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px;
+                margin: 16px 0;
+            }
+
+            .demo-keyboard-help {
+                color: var(--fw-text-secondary);
+            }
+        </style>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>MediaCardGrid</h1>
+            <p>
+                A responsive, host-data-driven card grid with single or multiple
+                selection, independent item actions, safe image URLs, fallbacks
+                and stable focus across refreshes.
+            </p>
+
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="media-heading">
+                <h2 id="media-heading">Media library</h2>
+                <p class="demo-keyboard-help">
+                    Tab to a card and press Enter or Space to select. Tab to a
+                    card action and press Enter or Space to run it without
+                    changing selection. The sample includes loading, error,
+                    disabled, missing-image and unsafe-URL states.
+                </p>
+                <label class="demo-inline-field">
+                    Selection mode
+                    <select id="selection-mode">
+                        <option value="single">Single</option>
+                        <option value="multiple" selected>Multiple</option>
+                    </select>
+                </label>
+                <div id="media-host" class="demo-media-host"></div>
+                <div
+                    id="selection-output"
+                    class="demo-selection"
+                    role="status"
+                    aria-live="polite"
+                >
+                    No items selected.
+                </div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="states-heading">
+                <h2 id="states-heading">Refresh and state controls</h2>
+                <div class="demo-actions">
+                    <button
+                        id="show-loading"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Show loading
+                    </button>
+                    <button
+                        id="show-error"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Show error
+                    </button>
+                    <button
+                        id="show-empty"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Show empty
+                    </button>
+                    <button
+                        id="restore-media"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Restore media
+                    </button>
+                </div>
+                <div class="demo-actions">
+                    <button
+                        id="add-media"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Add item
+                    </button>
+                    <button
+                        id="fail-image"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Simulate image failure
+                    </button>
+                    <button
+                        id="toggle-disabled"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Disable first item
+                    </button>
+                    <button
+                        id="select-first"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Select first programmatically
+                    </button>
+                    <button
+                        id="clear-selection"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Clear selection
+                    </button>
+                </div>
+            </section>
+
+            <h2>Demo status</h2>
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready for keyboard testing.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {MediaCardGrid} from "../dist/media_card_grid.js"
+            import {initDemoSettings} from "../demo-settings.js"
+
+            const scoped = initDemoSettings()
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const host = document.getElementById("media-host")
+            const selectionOutput = document.getElementById("selection-output")
+            const selectionMode = document.getElementById("selection-mode")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const clearButton = document.getElementById("clear-selection")
+            const disabledButton = document.getElementById("toggle-disabled")
+            const objectUrls = []
+            let addedCount = 0
+            let firstDisabled = false
+
+            const announce = message => {
+                status.textContent = message
+            }
+
+            const artwork = (label, start, end) => {
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+                    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${start}"/><stop offset="1" stop-color="${end}"/></linearGradient></defs>
+                    <rect width="640" height="480" fill="url(#g)"/>
+                    <circle cx="510" cy="105" r="150" fill="white" opacity=".14"/>
+                    <path d="M0 390 L180 220 L320 350 L470 190 L640 390 Z" fill="white" opacity=".18"/>
+                    <text x="42" y="420" fill="white" font-family="sans-serif" font-size="42">${label}</text>
+                </svg>`
+                const url = URL.createObjectURL(
+                    new Blob([svg], {type: "image/svg+xml"})
+                )
+                objectUrls.push(url)
+                return url
+            }
+
+            const makeItems = () => [
+                {
+                    id: "field-notes",
+                    title: "Field notes",
+                    image: artwork("Field notes", "#245a73", "#68a7a0"),
+                    imageAlt: "Stylized teal hills",
+                    metadata: {Type: "Photograph", Size: "2.4 MB"},
+                    disabled: firstDisabled,
+                    action: {
+                        label: "View details",
+                        onAction: item =>
+                            announce(
+                                `${item.title} action activated; selection unchanged.`
+                            )
+                    }
+                },
+                {
+                    id: "cover-study",
+                    title: "Cover study",
+                    image: artwork("Cover study", "#614269", "#c47b83"),
+                    imageAlt: "Stylized purple cover artwork",
+                    metadata: [
+                        {label: "Type", value: "Illustration"},
+                        {label: "Size", value: "1.1 MB"}
+                    ],
+                    action: {
+                        label: "View details",
+                        onAction: item =>
+                            announce(
+                                `${item.title} action activated; selection unchanged.`
+                            )
+                    }
+                },
+                {
+                    id: "coastline",
+                    title: "Coastline",
+                    image: artwork("Coastline", "#175c80", "#efaa68"),
+                    imageAlt: "Stylized orange coastline",
+                    metadata: {Type: "Photograph", Size: "3.0 MB"}
+                },
+                {
+                    id: "processing",
+                    title: "Processing scan",
+                    image: artwork("Processing", "#45556d", "#94a3b8"),
+                    imageAlt: "Placeholder scan artwork",
+                    loading: true,
+                    metadata: {Status: "Processing"}
+                },
+                {
+                    id: "unavailable",
+                    title: "Unavailable preview",
+                    error: "The preview could not be generated.",
+                    metadata: {Status: "Error"}
+                },
+                {
+                    id: "restricted",
+                    title: "Restricted asset",
+                    image: artwork("Restricted", "#4d4d4d", "#777777"),
+                    imageAlt: "Placeholder restricted artwork",
+                    disabled: true,
+                    metadata: {Status: "Restricted"}
+                },
+                {
+                    id: "blocked-url",
+                    title: "Blocked URL preview",
+                    image: "javascript:alert(1)",
+                    metadata: {Status: "Unsafe URL rejected"}
+                }
+            ]
+
+            let items = makeItems()
+            let grid = null
+
+            const updateSelection = selectedIds => {
+                selectionOutput.textContent = selectedIds.length
+                    ? `Selected: ${selectedIds.join(", ")}`
+                    : "No items selected."
+                clearButton.disabled = selectedIds.length === 0
+                disabledButton.textContent = firstDisabled
+                    ? "Enable first item"
+                    : "Disable first item"
+            }
+
+            const mountGrid = (selected = grid?.getSelected() ?? []) => {
+                grid?.destroy()
+                host.replaceChildren()
+                grid = new MediaCardGrid({
+                    id: "demo-media-grid",
+                    label: "Media library items",
+                    items,
+                    selected,
+                    multiple: selectionMode.value === "multiple",
+                    onSelect: selectedIds => {
+                        updateSelection(selectedIds)
+                        announce(
+                            `Media selection changed: ${selectedIds.join(", ") || "none"}.`
+                        )
+                    }
+                })
+                host.append(grid.element)
+                updateSelection(grid.getSelected())
+            }
+
+            selectionMode.addEventListener("change", () => {
+                mountGrid()
+                announce(
+                    `${selectionMode.selectedOptions[0].textContent} selection enabled.`
+                )
+            })
+
+            document
+                .getElementById("show-loading")
+                .addEventListener("click", () => {
+                    grid.refresh({loading: true})
+                    announce(
+                        "Global loading state shown; selection and pending focus are retained."
+                    )
+                })
+
+            document
+                .getElementById("show-error")
+                .addEventListener("click", () => {
+                    grid.refresh({
+                        loading: false,
+                        error: "The media service could not be reached."
+                    })
+                    announce(
+                        "Global error state shown with an assertive announcement."
+                    )
+                })
+
+            document
+                .getElementById("show-empty")
+                .addEventListener("click", () => {
+                    grid.setItems([])
+                    updateSelection([])
+                    announce("Empty media state shown.")
+                })
+
+            document
+                .getElementById("restore-media")
+                .addEventListener("click", () => {
+                    items = makeItems()
+                    grid.refresh({items, loading: false, error: null})
+                    updateSelection(grid.getSelected())
+                    announce(
+                        "Media restored; a focused card is restored after temporary states."
+                    )
+                })
+
+            document
+                .getElementById("add-media")
+                .addEventListener("click", () => {
+                    addedCount += 1
+                    const id = `added-${addedCount}`
+                    items = [
+                        ...items,
+                        {
+                            id,
+                            title: `Added item ${addedCount}`,
+                            image: artwork(
+                                `Added ${addedCount}`,
+                                "#305f56",
+                                "#8bbd78"
+                            ),
+                            imageAlt: `Artwork for added item ${addedCount}`,
+                            metadata: {Type: "Generated", Size: "SVG"}
+                        }
+                    ]
+                    grid.refresh({items})
+                    announce(
+                        `${id} added without changing the current selection.`
+                    )
+                })
+
+            document
+                .getElementById("fail-image")
+                .addEventListener("click", () => {
+                    grid.refresh({loading: false, error: null, items})
+                    const image = grid.element.querySelector("img")
+                    if (image) {
+                        image.dispatchEvent(new Event("error"))
+                        announce(
+                            "Image error fallback shown without a network request."
+                        )
+                    } else {
+                        announce(
+                            "No image is available to fail in the current state."
+                        )
+                    }
+                })
+
+            disabledButton.addEventListener("click", () => {
+                firstDisabled = !firstDisabled
+                items = items.map(item =>
+                    item.id === "field-notes"
+                        ? {...item, disabled: firstDisabled}
+                        : item
+                )
+                grid.refresh({items, loading: false, error: null})
+                updateSelection(grid.getSelected())
+                announce(
+                    `First item ${firstDisabled ? "disabled" : "enabled"}.`
+                )
+            })
+
+            document
+                .getElementById("select-first")
+                .addEventListener("click", () => {
+                    grid.refresh({loading: false, error: null, items})
+                    grid.setSelected("field-notes")
+                    updateSelection(grid.getSelected())
+                    announce(
+                        "First item selected programmatically; onSelect was not invoked."
+                    )
+                })
+
+            clearButton.addEventListener("click", () => {
+                grid.setSelected(null)
+                updateSelection([])
+                announce("Media selection cleared.")
+            })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                announce(`${dark ? "Dark" : "Light"} theme enabled.`)
+            })
+
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                announce(`${narrow ? "Narrow" : "Wide"} layout enabled.`)
+            })
+
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            mountGrid()
+            window.addEventListener(
+                "beforeunload",
+                () => {
+                    grid?.destroy()
+                    objectUrls.forEach(url => URL.revokeObjectURL(url))
+                },
+                {once: true}
+            )
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

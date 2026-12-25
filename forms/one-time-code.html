@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — OneTimeCodeField demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>OneTimeCodeField</h1>
+            <p>
+                Enter or paste a six-digit code. Completion is announced without
+                retaining, displaying, or logging the code. Leading zeroes are
+                preserved, and resend requests clear partial input.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="code-heading">
+                <h2 id="code-heading">Verification</h2>
+                <p>
+                    Any six digits complete this demo. Verification takes a
+                    moment so the busy state remains observable.
+                </p>
+                <div id="code-host"></div>
+                <div class="demo-actions">
+                    <button
+                        id="reject-next"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Reject next code
+                    </button>
+                    <button
+                        id="disable-code"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Disable field
+                    </button>
+                    <button
+                        id="busy-code"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Show busy state
+                    </button>
+                </div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="states-heading">
+                <h2 id="states-heading">Empty, error, disabled and busy</h2>
+                <div>
+                    <h3>Empty</h3>
+                    <div id="empty-code-host"></div>
+                </div>
+                <div>
+                    <h3>Verification error</h3>
+                    <div id="error-code-host"></div>
+                </div>
+                <div>
+                    <h3>Disabled</h3>
+                    <div id="disabled-code-host"></div>
+                </div>
+                <div>
+                    <h3>Busy</h3>
+                    <div id="busy-code-host"></div>
+                </div>
+            </section>
+
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready. No code has been entered.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {ensureCSS} from "../dist/network.js"
+            import {staticUrl} from "../dist/settings.js"
+            import {initDemoSettings} from "../demo-settings.js"
+            import {OneTimeCodeField} from "../dist/one_time_code_field.js"
+
+            const scoped = initDemoSettings()
+            ensureCSS(staticUrl("css/fwtoolkit/one_time_code_field.css"))
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const rejectNext = document.getElementById("reject-next")
+            const disableCode = document.getElementById("disable-code")
+            const busyCode = document.getElementById("busy-code")
+            let rejectCode = false
+            let disabled = false
+            let busy = false
+
+            const codeField = new OneTimeCodeField({
+                id: "demo-verification-code",
+                label: "Verification code",
+                description: "Use the six digits from your authenticator.",
+                length: 6,
+                resendAfter: 5,
+                onComplete: async () => {
+                    status.textContent = "Code submitted for verification."
+                    await new Promise(resolve =>
+                        window.setTimeout(resolve, 800)
+                    )
+                    if (rejectCode) {
+                        rejectCode = false
+                        rejectNext.setAttribute("aria-pressed", "false")
+                        rejectNext.textContent = "Reject next code"
+                        throw new Error("Demo verification rejected the code.")
+                    }
+                    status.textContent =
+                        "Verification complete. The entered code has been discarded."
+                },
+                onResend: async () => {
+                    status.textContent = "Requesting a replacement code."
+                    await new Promise(resolve =>
+                        window.setTimeout(resolve, 400)
+                    )
+                    status.textContent =
+                        "Replacement code requested. No code is shown in this demo."
+                }
+            })
+            document.getElementById("code-host").appendChild(codeField.element)
+
+            const emptyField = new OneTimeCodeField({label: "No code entered"})
+            document
+                .getElementById("empty-code-host")
+                .appendChild(emptyField.element)
+
+            const errorField = new OneTimeCodeField({label: "Incorrect code"})
+            errorField.setError("The code is incorrect. Try again.")
+            document
+                .getElementById("error-code-host")
+                .appendChild(errorField.element)
+
+            const disabledField = new OneTimeCodeField({
+                label: "Unavailable verification",
+                disabled: true
+            })
+            document
+                .getElementById("disabled-code-host")
+                .appendChild(disabledField.element)
+
+            const busyField = new OneTimeCodeField({
+                label: "Verification in progress",
+                busy: true
+            })
+            document
+                .getElementById("busy-code-host")
+                .appendChild(busyField.element)
+
+            const updateState = () => {
+                codeField.setDisabled(disabled)
+                codeField.setBusy(busy)
+                disableCode.setAttribute("aria-pressed", String(disabled))
+                disableCode.textContent = disabled
+                    ? "Enable field"
+                    : "Disable field"
+                busyCode.setAttribute("aria-pressed", String(busy))
+                busyCode.textContent = busy
+                    ? "End busy state"
+                    : "Show busy state"
+            }
+            rejectNext.addEventListener("click", () => {
+                rejectCode = !rejectCode
+                rejectNext.setAttribute("aria-pressed", String(rejectCode))
+                rejectNext.textContent = rejectCode
+                    ? "Next code will be rejected"
+                    : "Reject next code"
+                status.textContent = rejectCode
+                    ? "The next completed code will produce a safe error."
+                    : "The next completed code will be accepted."
+            })
+            disableCode.addEventListener("click", () => {
+                disabled = !disabled
+                updateState()
+                status.textContent = disabled
+                    ? "Verification field disabled."
+                    : "Verification field enabled."
+            })
+            busyCode.addEventListener("click", () => {
+                busy = !busy
+                updateState()
+                status.textContent = busy
+                    ? "Verification field is busy."
+                    : "Verification field is ready."
+            })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                status.textContent = `${dark ? "Dark" : "Light"} theme enabled.`
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                status.textContent = `${narrow ? "Narrow" : "Wide"} layout enabled.`
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.oneTimeCodeDemo = {
+                codeField,
+                emptyField,
+                errorField,
+                disabledField,
+                busyField
+            }
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

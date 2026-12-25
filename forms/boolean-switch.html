@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — BooleanSwitch demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>BooleanSwitch</h1>
+            <p>
+                One real checkbox backs each accessible switch. Use Tab and
+                Space to operate it; the visible track shows keyboard focus.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="switch-heading">
+                <h2 id="switch-heading">Editor preference</h2>
+                <div id="switch-host"></div>
+                <div class="demo-actions">
+                    <button
+                        id="checked-toggle"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="true"
+                    >
+                        Set unchecked
+                    </button>
+                    <button
+                        id="disable-switch"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Disable switch
+                    </button>
+                </div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="states-heading">
+                <h2 id="states-heading">
+                    Checked, unchecked and disabled states
+                </h2>
+                <div>
+                    <h3>On</h3>
+                    <div id="checked-switch-host"></div>
+                </div>
+                <div>
+                    <h3>Off / empty value</h3>
+                    <div id="unchecked-switch-host"></div>
+                </div>
+                <div>
+                    <h3>Disabled</h3>
+                    <div id="disabled-switch-host"></div>
+                </div>
+            </section>
+
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready for keyboard testing.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {ensureCSS} from "../dist/network.js"
+            import {staticUrl} from "../dist/settings.js"
+            import {initDemoSettings} from "../demo-settings.js"
+            import {BooleanSwitch} from "../dist/boolean_switch.js"
+
+            const scoped = initDemoSettings()
+            ensureCSS(staticUrl("css/fwtoolkit/boolean_switch.css"))
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const checkedToggle = document.getElementById("checked-toggle")
+            const disableSwitch = document.getElementById("disable-switch")
+            let disabled = false
+
+            const preference = new BooleanSwitch({
+                id: "demo-preference",
+                name: "preference",
+                label: "Show revision margins",
+                description: "Keep tracked changes visible beside the text.",
+                checked: true,
+                onLabel: "Shown",
+                offLabel: "Hidden",
+                onChange: checked => {
+                    status.textContent = checked
+                        ? "Revision margins are shown."
+                        : "Revision margins are hidden."
+                }
+            })
+            document
+                .getElementById("switch-host")
+                .appendChild(preference.element)
+
+            const checked = new BooleanSwitch({
+                label: "Enabled preference",
+                checked: true,
+                disabled: true
+            })
+            document
+                .getElementById("checked-switch-host")
+                .appendChild(checked.element)
+
+            const unchecked = new BooleanSwitch({
+                label: "Optional preference",
+                checked: false
+            })
+            document
+                .getElementById("unchecked-switch-host")
+                .appendChild(unchecked.element)
+
+            const unavailable = new BooleanSwitch({
+                label: "Unavailable preference",
+                description: "This setting cannot be changed.",
+                checked: true,
+                disabled: true
+            })
+            document
+                .getElementById("disabled-switch-host")
+                .appendChild(unavailable.element)
+
+            const updateControls = () => {
+                preference.setDisabled(disabled)
+                checkedToggle.setAttribute(
+                    "aria-pressed",
+                    String(preference.checked)
+                )
+                checkedToggle.textContent = preference.checked
+                    ? "Set unchecked"
+                    : "Set checked"
+                disableSwitch.setAttribute("aria-pressed", String(disabled))
+                disableSwitch.textContent = disabled
+                    ? "Enable switch"
+                    : "Disable switch"
+            }
+            checkedToggle.addEventListener("click", () => {
+                preference.setChecked(!preference.checked)
+                updateControls()
+                status.textContent = preference.checked
+                    ? "Programmatically set to checked."
+                    : "Programmatically set to unchecked."
+            })
+            disableSwitch.addEventListener("click", () => {
+                disabled = !disabled
+                updateControls()
+                status.textContent = disabled
+                    ? "Switch disabled."
+                    : "Switch enabled."
+            })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                status.textContent = `${dark ? "Dark" : "Light"} theme enabled.`
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                status.textContent = `${narrow ? "Narrow" : "Wide"} layout enabled.`
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.booleanSwitchDemo = {
+                preference,
+                checked,
+                unchecked,
+                unavailable
+            }
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

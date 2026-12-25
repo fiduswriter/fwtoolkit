@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — Dialog presets</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>Dialog presets</h1>
+            <p>
+                Thin presets over the shared modal Dialog: safe text, localized
+                defaults, validation, keyboard operation, focus restoration and
+                settled promise results. Async work belongs to the host.
+            </p>
+
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="prompt-heading">
+                <h2 id="prompt-heading">Prompt and validation</h2>
+                <p>
+                    Submit an empty or two-character name to see inline
+                    validation. Enter submits; Escape cancels. The count and
+                    detail remain optional.
+                </p>
+                <div class="demo-actions">
+                    <button
+                        id="open-prompt"
+                        class="fw-button fw-dark"
+                        type="button"
+                    >
+                        Open prompt
+                    </button>
+                </div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="confirm-heading">
+                <h2 id="confirm-heading">Destructive confirmation</h2>
+                <p>
+                    Confirmation uses explicit permanent-deletion wording and an
+                    irreversible warning. Cancel receives initial focus.
+                </p>
+                <div class="demo-actions">
+                    <button
+                        id="open-confirm"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Confirm deletion
+                    </button>
+                </div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="action-heading">
+                <h2 id="action-heading">Generic async action</h2>
+                <p>
+                    The host renders and reads the name field. Submission waits
+                    briefly, showing the disabled busy state and preventing
+                    duplicate submits. Leave it empty for a field error, or use
+                    <code>reject</code> for a server error. Cancel is available
+                    while work is pending; a late result is ignored.
+                </p>
+                <div class="demo-actions">
+                    <button
+                        id="open-action"
+                        class="fw-button fw-dark"
+                        type="button"
+                    >
+                        Run async action
+                    </button>
+                </div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="list-heading">
+                <h2 id="list-heading">Editable list</h2>
+                <p>
+                    Add, rename or remove chapters with pointer or keyboard
+                    controls. IDs are preserved, generated for additions, and
+                    duplicate labels are rejected case-insensitively.
+                </p>
+                <div class="demo-actions">
+                    <button
+                        id="open-list"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Edit chapter list
+                    </button>
+                </div>
+            </section>
+
+            <h2>Demo status</h2>
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready for keyboard testing.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {PromptDialog} from "../dist/prompt_dialog.js"
+            import {ConfirmActionDialog} from "../dist/confirm_action_dialog.js"
+            import {ActionDialog} from "../dist/action_dialog.js"
+            import {EditableListDialog} from "../dist/editable_list_dialog.js"
+            import {ensureCSS} from "../dist/network.js"
+            import {staticUrl} from "../dist/settings.js"
+            import {initDemoSettings} from "../demo-settings.js"
+
+            const scoped = initDemoSettings()
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const announce = message => {
+                status.textContent = message
+            }
+
+            ensureCSS(staticUrl("css/fwtoolkit/dialog_presets.css"))
+            ensureCSS(staticUrl("css/fwtoolkit/inline_status.css"))
+            ensureCSS(staticUrl("css/fwtoolkit/form_error_summary.css"))
+
+            document
+                .getElementById("open-prompt")
+                .addEventListener("click", async () => {
+                    const dialog = new PromptDialog({
+                        title: "Rename chapter",
+                        label: "Chapter name",
+                        description:
+                            "Choose a name containing at least three characters.",
+                        detail: "You can rename it again later.",
+                        value: "Draft",
+                        itemCount: 1,
+                        required: true,
+                        maxLength: 80,
+                        validate: value =>
+                            value.length >= 3 ||
+                            "Use at least three characters."
+                    })
+                    announce("Prompt opened.")
+                    const result = await dialog.init()
+                    dialog.destroy()
+                    announce(
+                        result.status === "submitted"
+                            ? `Prompt submitted: ${result.value}`
+                            : `Prompt ${result.reason}.`
+                    )
+                })
+
+            document
+                .getElementById("open-confirm")
+                .addEventListener("click", async () => {
+                    const dialog = new ConfirmActionDialog({
+                        title: "Delete selected chapters?",
+                        message:
+                            "The selected chapters and their comments will be removed.",
+                        detail: "Export a backup first if you may need them later.",
+                        itemCount: 3,
+                        itemName: "chapter",
+                        itemNamePlural: "chapters",
+                        destructive: true,
+                        irreversible: true
+                    })
+                    announce("Deletion confirmation opened.")
+                    const result = await dialog.init()
+                    dialog.destroy()
+                    announce(
+                        result.confirmed
+                            ? "Deletion confirmed by the demo host."
+                            : `Deletion ${result.reason}.`
+                    )
+                })
+
+            document
+                .getElementById("open-action")
+                .addEventListener("click", async () => {
+                    const dialog = new ActionDialog({
+                        title: "Publish chapter",
+                        description:
+                            "The host validates and submits this field asynchronously.",
+                        submitText: "Publish",
+                        render: body => {
+                            const field = document.createElement("div")
+                            field.className = "fw-floating-field"
+                            const label = document.createElement("label")
+                            label.htmlFor = "demo-action-name"
+                            label.textContent = "Chapter name"
+                            const input = document.createElement("input")
+                            input.id = "demo-action-name"
+                            input.type = "text"
+                            input.placeholder = " "
+                            input.autocomplete = "off"
+                            field.append(label, input)
+                            body.append(field)
+                        },
+                        read: body =>
+                            body
+                                .querySelector("#demo-action-name")
+                                .value.trim(),
+                        onSubmit: async value => {
+                            await new Promise(resolve =>
+                                setTimeout(resolve, 900)
+                            )
+                            if (!value) {
+                                return {
+                                    ok: false,
+                                    errors: [
+                                        {
+                                            fieldId: "demo-action-name",
+                                            message: "Enter a chapter name."
+                                        }
+                                    ]
+                                }
+                            }
+                            if (value.toLowerCase() === "reject") {
+                                return {
+                                    ok: false,
+                                    message:
+                                        "The demo server rejected this name."
+                                }
+                            }
+                            return {ok: true, value}
+                        }
+                    })
+                    announce("Async action opened.")
+                    const result = await dialog.init()
+                    dialog.destroy()
+                    announce(
+                        result.status === "submitted"
+                            ? `Action submitted: ${result.value}`
+                            : `Action ${result.status}.`
+                    )
+                })
+
+            document
+                .getElementById("open-list")
+                .addEventListener("click", async () => {
+                    const dialog = new EditableListDialog({
+                        title: "Edit chapter list",
+                        description:
+                            "Changes are returned as one promise result.",
+                        itemLabel: "chapter",
+                        initialItems: [
+                            {id: "introduction", label: "Introduction"},
+                            {id: "methods", label: "Methods"}
+                        ],
+                        addText: "Add chapter"
+                    })
+                    announce("Editable list opened.")
+                    const result = await dialog.init()
+                    dialog.destroy()
+                    announce(
+                        result.status === "submitted"
+                            ? `List saved with ${result.value.length} chapters.`
+                            : `List ${result.status}.`
+                    )
+                })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                announce(`${dark ? "Dark" : "Light"} theme enabled.`)
+            })
+
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                announce(`${narrow ? "Narrow" : "Wide"} layout enabled.`)
+            })
+
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — NavigationDrawer</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <style>
+            .demo-component {
+                max-width: 920px;
+            }
+
+            .demo-drawer-description {
+                max-width: 62ch;
+            }
+
+            .demo-responsive-layout {
+                display: flex;
+                align-items: stretch;
+                gap: 24px;
+                min-width: 0;
+            }
+
+            #responsive-drawer-mount {
+                flex: 0 0 auto;
+                min-width: 0;
+            }
+
+            #responsive-drawer-mount:empty {
+                display: none;
+            }
+
+            #responsive-drawer-mount .fw-navigation-drawer[data-layout="side"] {
+                border: 1px solid var(--fw-border-subtle);
+                border-radius: var(--fw-radius-lg);
+                box-shadow: var(--fw-shadow-1);
+            }
+
+            .demo-responsive-main {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            body.demo-narrow .demo-responsive-layout {
+                flex-direction: column;
+            }
+
+            .demo-drawer-nav {
+                display: grid;
+                gap: 8px;
+            }
+
+            .demo-drawer-link {
+                min-height: var(--fw-hit-area);
+                padding: 10px 12px;
+                border: 1px solid var(--fw-border-subtle);
+                border-radius: var(--fw-radius-md);
+                color: var(--fw-text-primary);
+                background: var(--fw-surface-1);
+                text-decoration: none;
+            }
+
+            .demo-drawer-link:hover {
+                background: var(--fw-brand-tint-3);
+            }
+
+            .demo-selection {
+                min-height: 44px;
+                padding: 12px 16px;
+                border: 1px solid var(--fw-border-subtle);
+                border-radius: var(--fw-radius-md);
+                background: var(--fw-surface-1);
+            }
+
+            .demo-inline-field {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px;
+                margin: 16px 0;
+            }
+
+            .demo-keyboard-help {
+                color: var(--fw-text-secondary);
+            }
+        </style>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>NavigationDrawer</h1>
+            <p class="demo-drawer-description">
+                A stable side/overlay panel with responsive modality, focus
+                restoration and shared FocusScope stacking. Modal mode makes the
+                background inert; non-modal mode leaves focus free.
+            </p>
+
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="drawer-heading">
+                <h2 id="drawer-heading">Responsive navigation</h2>
+                <p class="demo-keyboard-help">
+                    Open the drawer, then use Tab and Shift-Tab. Escape or a
+                    backdrop click closes a blocking drawer. A nested dialog
+                    uses the same focus stack: its Escape closes only the nested
+                    dialog. Resize the browser below 900px to exercise automatic
+                    overlay modality; the narrow button previews this page’s
+                    layout only.
+                </p>
+                <div class="demo-responsive-layout">
+                    <div id="responsive-drawer-mount"></div>
+                    <div class="demo-responsive-main">
+                        <div class="demo-actions">
+                            <button
+                                id="open-drawer"
+                                class="fw-button fw-dark"
+                                type="button"
+                                aria-controls="demo-navigation-drawer"
+                                aria-expanded="false"
+                            >
+                                Open responsive drawer
+                            </button>
+                            <button
+                                id="open-modal"
+                                class="fw-button fw-light"
+                                type="button"
+                                aria-controls="demo-modal-drawer"
+                                aria-expanded="false"
+                            >
+                                Open always-modal drawer
+                            </button>
+                            <button
+                                id="open-nonmodal"
+                                class="fw-button fw-light"
+                                type="button"
+                                aria-controls="demo-nonmodal-drawer"
+                                aria-expanded="false"
+                            >
+                                Open non-modal drawer
+                            </button>
+                        </div>
+                        <label class="demo-inline-field">
+                            Responsive modality
+                            <select id="modality-select">
+                                <option value="auto">Automatic at 900px</option>
+                                <option value="true">Always modal</option>
+                                <option value="false">Never modal</option>
+                            </select>
+                        </label>
+                        <label class="demo-inline-field">
+                            <input id="hide-drawer-body" type="checkbox" />
+                            Hide responsive drawer body and footer
+                        </label>
+                        <p
+                            id="drawer-state"
+                            class="demo-selection"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            All drawers are closed.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                class="demo-scope-card"
+                aria-labelledby="background-heading"
+            >
+                <h2 id="background-heading">Background focus check</h2>
+                <p>
+                    While an always-modal drawer is open, this control is inert.
+                    In non-modal mode, you can still reach it without closing
+                    the drawer.
+                </p>
+                <button
+                    id="background-action"
+                    class="fw-button fw-light"
+                    type="button"
+                >
+                    Background action
+                </button>
+            </section>
+
+            <h2>Demo status</h2>
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready for keyboard testing.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {Dialog} from "../dist/dialog.js"
+            import {NavigationDrawer} from "../dist/navigation_drawer.js"
+            import {initDemoSettings} from "../demo-settings.js"
+
+            const scoped = initDemoSettings()
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const openButton = document.getElementById("open-drawer")
+            const openModalButton = document.getElementById("open-modal")
+            const openNonmodalButton = document.getElementById("open-nonmodal")
+            const modalitySelect = document.getElementById("modality-select")
+            const hideBody = document.getElementById("hide-drawer-body")
+            const drawerState = document.getElementById("drawer-state")
+
+            const announce = message => {
+                status.textContent = message
+            }
+
+            const makeNavigationContent = () => {
+                const wrapper = document.createElement("div")
+                wrapper.className = "demo-drawer-nav"
+                for (const [id, label] of [
+                    ["overview", "Project overview"],
+                    ["documents", "Documents"],
+                    ["members", "Members"],
+                    ["settings", "Settings"]
+                ]) {
+                    const link = document.createElement("button")
+                    link.type = "button"
+                    link.className = "demo-drawer-link"
+                    link.textContent = label
+                    link.addEventListener("click", () =>
+                        announce(`${label} selected.`)
+                    )
+                    wrapper.append(link)
+                }
+                return wrapper
+            }
+
+            const makeFooter = text => {
+                const footer = document.createElement("span")
+                footer.textContent = text
+                return footer
+            }
+
+            const responsiveDrawer = new NavigationDrawer({
+                id: "demo-navigation-drawer",
+                container: document.getElementById("responsive-drawer-mount"),
+                header: "Workspace",
+                side: "left",
+                modal: "auto",
+                breakpoint: 900,
+                content: makeNavigationContent(),
+                footer: makeFooter("Changes are saved automatically."),
+                initialFocus: ".demo-drawer-link",
+                onOpenChange: state => {
+                    openButton.setAttribute("aria-expanded", String(state.open))
+                    openButton.textContent = state.open
+                        ? "Close responsive drawer"
+                        : "Open responsive drawer"
+                    drawerState.textContent = state.open
+                        ? `Responsive drawer open in ${state.modal ? "modal" : "non-modal"} mode.`
+                        : "Responsive drawer closed; focus returned to its invoker."
+                }
+            })
+
+            const modalContent = document.createElement("div")
+            const modalDescription = document.createElement("p")
+            modalDescription.textContent =
+                "The page behind this drawer is inert and hidden from assistive technology."
+            const nestedButton = document.createElement("button")
+            nestedButton.type = "button"
+            nestedButton.className = "fw-button fw-light"
+            nestedButton.textContent = "Open nested dialog"
+            let nestedDialog = null
+            nestedButton.addEventListener("click", () => {
+                if (nestedDialog) {
+                    return
+                }
+                nestedDialog = new Dialog({
+                    title: "Nested dialog",
+                    body: "<p>Escape closes this dialog without closing the drawer.</p>",
+                    buttons: [{type: "close"}],
+                    onClose: () => {
+                        nestedDialog = null
+                    }
+                })
+                nestedDialog.open()
+                announce(
+                    "Nested dialog opened. Escape closes only the top dialog."
+                )
+            })
+            modalContent.append(modalDescription, nestedButton)
+
+            const modalDrawer = new NavigationDrawer({
+                id: "demo-modal-drawer",
+                header: "Modal navigation",
+                side: "right",
+                modal: true,
+                content: modalContent,
+                footer: makeFooter("Escape and backdrop close this drawer."),
+                onOpenChange: state => {
+                    openModalButton.setAttribute(
+                        "aria-expanded",
+                        String(state.open)
+                    )
+                    announce(
+                        state.open
+                            ? "Always-modal drawer opened; background controls are inert."
+                            : "Always-modal drawer closed; focus restored."
+                    )
+                }
+            })
+
+            const nonmodalContent = document.createElement("div")
+            const nonmodalDescription = document.createElement("p")
+            nonmodalDescription.textContent =
+                "Focus can leave this panel. No background inertness or focus trap is applied."
+            const searchLabel = document.createElement("label")
+            searchLabel.htmlFor = "nonmodal-search"
+            searchLabel.textContent = "Filter navigation"
+            const search = document.createElement("input")
+            search.id = "nonmodal-search"
+            search.type = "search"
+            search.autocomplete = "off"
+            nonmodalContent.append(nonmodalDescription, searchLabel, search)
+
+            const nonmodalDrawer = new NavigationDrawer({
+                id: "demo-nonmodal-drawer",
+                header: "Non-modal navigation",
+                side: "left",
+                modal: false,
+                content: nonmodalContent,
+                initialFocus: "#nonmodal-search",
+                onOpenChange: state => {
+                    openNonmodalButton.setAttribute(
+                        "aria-expanded",
+                        String(state.open)
+                    )
+                    announce(
+                        state.open
+                            ? "Non-modal drawer opened; focus may move to the background."
+                            : "Non-modal drawer closed; focus restored."
+                    )
+                }
+            })
+
+            openButton.addEventListener("click", () => {
+                if (responsiveDrawer.isOpen()) {
+                    responsiveDrawer.close()
+                } else {
+                    responsiveDrawer.open()
+                }
+            })
+            openModalButton.addEventListener("click", () => modalDrawer.open())
+            openNonmodalButton.addEventListener("click", () =>
+                nonmodalDrawer.open()
+            )
+
+            modalitySelect.addEventListener("change", () => {
+                const value = modalitySelect.value
+                responsiveDrawer.setModalBehavior(
+                    value === "auto" ? "auto" : value === "true"
+                )
+                announce(
+                    `Responsive modality set to ${modalitySelect.selectedOptions[0].textContent.toLowerCase()}.`
+                )
+            })
+
+            hideBody.addEventListener("change", () => {
+                responsiveDrawer.contentElement.hidden = hideBody.checked
+                responsiveDrawer.footerElement.hidden = hideBody.checked
+                announce(
+                    hideBody.checked
+                        ? "Responsive drawer body and footer hidden; the header close control remains available."
+                        : "Responsive drawer body and footer restored."
+                )
+            })
+
+            document
+                .getElementById("background-action")
+                .addEventListener("click", () => {
+                    announce("Background action activated.")
+                })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                announce(`${dark ? "Dark" : "Light"} theme enabled.`)
+            })
+
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                announce(`${narrow ? "Narrow" : "Wide"} page layout enabled.`)
+            })
+
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.addEventListener(
+                "beforeunload",
+                () => {
+                    nestedDialog?.close()
+                    responsiveDrawer.destroy()
+                    modalDrawer.destroy()
+                    nonmodalDrawer.destroy()
+                },
+                {once: true}
+            )
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

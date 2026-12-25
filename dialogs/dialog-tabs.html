@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — DialogTabs demo</title>
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="stylesheet" href="../css/fwtoolkit.css" />
+        <link rel="stylesheet" href="../demo.css" />
+        <style>
+            body {
+                padding: 2rem;
+            }
+            .demo-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1rem;
+                margin: 1rem 0;
+            }
+            #tab-container {
+                max-width: 600px;
+            }
+        </style>
+        <script type="importmap">
+            {
+                "imports": {
+                    "diff-dom": "../vendor/diff-dom/module.js",
+                    "fwtoolkit": "../dist/index.js",
+                    "orderedmap": "../vendor/orderedmap/index.js",
+                    "prosemirror-commands": "../vendor/prosemirror-commands/dist/index.js",
+                    "prosemirror-gapcursor": "../vendor/prosemirror-gapcursor/dist/index.js",
+                    "prosemirror-history": "../vendor/prosemirror-history/dist/index.js",
+                    "prosemirror-keymap": "../vendor/prosemirror-keymap/dist/index.js",
+                    "prosemirror-model": "../vendor/prosemirror-model/dist/index.js",
+                    "prosemirror-state": "../vendor/prosemirror-state/dist/index.js",
+                    "prosemirror-transform": "../vendor/prosemirror-transform/dist/index.js",
+                    "prosemirror-view": "../vendor/prosemirror-view/dist/index.js",
+                    "rope-sequence": "../vendor/rope-sequence/index.js",
+                    "simple-datatables": "../vendor/simple-datatables/module.js",
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+
+        <link rel="icon" type="image/png" href="../favicon.png" />
+    </head>
+    <body>
+        <h1>DialogTabs demo</h1>
+        <p>Tab switching rendered by <code>fwtoolkit/DialogTabs</code>.</p>
+        <div class="demo-actions">
+            <button id="show-tab-0" class="fw-button fw-light">
+                Show first tab
+            </button>
+            <button id="show-tab-1" class="fw-button fw-light">
+                Show second tab
+            </button>
+            <button id="open-tab-dialog" class="fw-button fw-dark">
+                Open tab dialog (buttons at top)
+            </button>
+        </div>
+        <div id="tab-container"></div>
+
+        <script type="module">
+            import {initSettings} from "fwtoolkit"
+            import {Dialog, DialogTabs} from "../dist/index.js"
+
+            initSettings({
+                apiUrl: url => url,
+                getCsrfToken: () => "",
+                gettext: s => s,
+                staticUrl: s => "../" + s,
+                interpolate: (fmt, arr) => fmt.replace(/%s/g, () => arr.shift())
+            })
+
+            const tabs = new DialogTabs([
+                {
+                    title: "General",
+                    description: "General settings",
+                    template: () => "<p>This is the general settings tab.</p>"
+                },
+                {
+                    title: "Advanced",
+                    description: "Advanced settings",
+                    template: () => "<p>This is the advanced settings tab.</p>"
+                }
+            ])
+
+            const container = document.getElementById("tab-container")
+            container.innerHTML = tabs.render()
+            tabs.bind(container)
+
+            document
+                .getElementById("show-tab-0")
+                .addEventListener("click", () => tabs.showTab(0))
+            document
+                .getElementById("show-tab-1")
+                .addEventListener("click", () => tabs.showTab(1))
+
+            // Design 5: dialogs with tabs keep their action buttons in the
+            // title bar row rather than at the bottom (buttonsTop).
+            document
+                .getElementById("open-tab-dialog")
+                .addEventListener("click", () => {
+                    const dialogTabs = new DialogTabs([
+                        {
+                            title: "General",
+                            description: "General settings",
+                            template: () =>
+                                "<p>This dialog demonstrates a tab dialog with its action buttons at the top.</p>"
+                        },
+                        {
+                            title: "Advanced",
+                            description: "Advanced settings",
+                            template: () =>
+                                "<p>Switching tabs keeps the buttons in the title bar.</p>"
+                        }
+                    ])
+                    const dialog = new Dialog({
+                        title: "Tab dialog",
+                        width: 640,
+                        buttonsTop: true,
+                        body: dialogTabs.render(),
+                        buttons: [
+                            {
+                                text: "Delete account",
+                                classes: "fw-dialog-button-link",
+                                click: () => window.alert("Delete account")
+                            },
+                            {type: "cancel"},
+                            {
+                                id: "demo-tab-confirm",
+                                text: "Confirm",
+                                classes: "fw-green fw-dialog-button-primary",
+                                disabled: true,
+                                click: () => dialog.close()
+                            }
+                        ]
+                    })
+                    dialog.open()
+                    const containerEl =
+                        dialog.dialogEl.querySelector(".fw-dialog-content")
+                    dialogTabs.bind(containerEl)
+                    // Enable the primary button once the content is touched,
+                    // mirroring the profile dialog's dirty tracking.
+                    containerEl.addEventListener("input", () => {
+                        dialog.buttons[2].disabled = false
+                        dialog.refreshButtons()
+                    })
+                    containerEl.addEventListener("change", () => {
+                        dialog.buttons[2].disabled = false
+                        dialog.refreshButtons()
+                    })
+                })
+        </script>
+    </body>
+</html>

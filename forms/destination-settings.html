@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — DestinationSettingsForm demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>DestinationSettingsForm</h1>
+            <p>
+                One reusable form can host different settings schemas. The host
+                chooses fields, visibility, validation, and persistence; the
+                toolkit never sends requests or interprets credentials.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <button
+                    id="disabled-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Disable form
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+            <div class="demo-grid demo-grid-two">
+                <section
+                    class="demo-scope-card"
+                    aria-labelledby="settings-heading"
+                >
+                    <h2 id="settings-heading">Host-defined settings</h2>
+                    <p>
+                        Switch between two host schemas. Hidden credentials stay
+                        in the control but are omitted from submitted values.
+                        Nothing in this demo uses the network.
+                    </p>
+                    <div id="settings-host"></div>
+                </section>
+                <section
+                    class="demo-scope-card"
+                    aria-labelledby="boundary-heading"
+                >
+                    <h2 id="boundary-heading">Provider boundary</h2>
+                    <dl class="demo-key-values">
+                        <dt>Visible values submitted</dt>
+                        <dd id="submitted-keys">None yet</dd>
+                        <dt>Secret values displayed</dt>
+                        <dd id="secret-display">Never</dd>
+                        <dt>Authentication behavior</dt>
+                        <dd>Host-owned</dd>
+                        <dt>Provider response parsing</dt>
+                        <dd>Host-owned</dd>
+                    </dl>
+                    <p>
+                        Set the endpoint to
+                        <code>https://reject.invalid</code> to exercise a
+                        sanitized host error. Enter an invalid URL to exercise
+                        field-level validation.
+                    </p>
+                </section>
+            </div>
+            <output id="demo-value" class="demo-value"
+                >No submission yet.</output
+            >
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {initDemoSettings} from "../demo-settings.js"
+            import {DestinationSettingsForm} from "../dist/destination_settings_form.js"
+            const scoped = initDemoSettings()
+            const host = document.getElementById("settings-host")
+            const status = document.getElementById("demo-status")
+            const submittedKeys = document.getElementById("submitted-keys")
+            const value = document.getElementById("demo-value")
+            const form = new DestinationSettingsForm({
+                dom: host,
+                label: "Destination settings",
+                values: {
+                    kind: "git",
+                    endpoint: "https://example.invalid/repository",
+                    credential: "demo-secret",
+                    model: "local-model"
+                },
+                fields: [
+                    {
+                        id: "kind",
+                        type: "select",
+                        label: "Host schema",
+                        description:
+                            "These are demo host choices, not toolkit provider types.",
+                        options: [
+                            {value: "git", label: "Repository destination"},
+                            {value: "llm", label: "Text-service destination"}
+                        ]
+                    },
+                    {
+                        id: "endpoint",
+                        type: "url",
+                        label: "Endpoint",
+                        placeholder: "https://example.invalid",
+                        visible: values => values.kind === "git",
+                        required: values => values.kind === "git",
+                        validate: value => {
+                            if (!value) return null
+                            try {
+                                new URL(String(value))
+                                return null
+                            } catch {
+                                return "Enter a valid URL."
+                            }
+                        }
+                    },
+                    {
+                        id: "credential",
+                        type: "password",
+                        label: "Host credential",
+                        description:
+                            "Cleared when the form is destroyed; never included in demo output.",
+                        placeholder: "Demo credential",
+                        required: true
+                    },
+                    {
+                        id: "model",
+                        type: "text",
+                        label: "Model identifier",
+                        description: "Visible only for the second host schema.",
+                        visible: values => values.kind === "llm",
+                        required: values => values.kind === "llm"
+                    }
+                ],
+                onChange: values => {
+                    status.textContent = `Visible fields: ${Object.keys(values).join(", ")}.`
+                },
+                onSubmit: async values => {
+                    status.textContent = "Host is saving…"
+                    await new Promise(resolve => setTimeout(resolve, 350))
+                    submittedKeys.textContent = Object.keys(values).join(", ")
+                    value.textContent = JSON.stringify({
+                        keys: Object.keys(values),
+                        kind: values.kind
+                    })
+                    if (
+                        values.kind === "git" &&
+                        values.endpoint === "https://reject.invalid"
+                    ) {
+                        return {
+                            ok: false,
+                            message: "The host rejected these settings."
+                        }
+                    }
+                    status.textContent = "Host accepted the visible values."
+                    return undefined
+                }
+            })
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const disabledToggle = document.getElementById("disabled-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+            })
+            disabledToggle.addEventListener("click", () => {
+                const disabled =
+                    disabledToggle.getAttribute("aria-pressed") !== "true"
+                form.setDisabled(disabled)
+                disabledToggle.setAttribute("aria-pressed", String(disabled))
+                disabledToggle.textContent = disabled
+                    ? "Enable form"
+                    : "Disable form"
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+            window.initComponentChecks(document.getElementById("demo-checks"))
+            window.destinationSettingsDemo = form
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

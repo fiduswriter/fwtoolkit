@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — DirectoryNavigator demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <style>
+            body[data-theme="dark"] {
+                --fw-accent: #8cabff;
+                --fw-accent-active: #8cabff;
+                --fw-brand-active: #50c95f;
+                --fw-text-on-brand: #f5f5f5;
+                --fw-danger-text: #ff9b88;
+                --fw-highlight: #4a4014;
+                --fw-surface-inverse: #f5f5f5;
+            }
+
+            .demo-directory-card {
+                padding: 24px;
+                border: 1px solid var(--fw-border);
+                border-radius: var(--fw-radius-lg);
+                background: var(--fw-surface);
+            }
+
+            .demo-state-buttons {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-top: 20px;
+            }
+        </style>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>DirectoryNavigator demo</h1>
+            <p>
+                The component renders host-owned breadcrumbs and entries. It
+                never parses provider paths, calls an API, or stores
+                credentials. Folder activation asks the host to navigate; this
+                demo supplies the next state after a short delay.
+            </p>
+
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section
+                class="demo-directory-card"
+                aria-labelledby="directory-heading"
+            >
+                <h2 id="directory-heading">Project files</h2>
+                <p>
+                    Use Tab, Enter/Space, arrow keys, Home, and End. Breadcrumbs
+                    request a path prefix; files request an open action.
+                </p>
+                <div id="directory-host"></div>
+                <div
+                    class="demo-state-buttons"
+                    aria-label="Directory state examples"
+                >
+                    <button
+                        id="empty-directory"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Show empty directory
+                    </button>
+                    <button
+                        id="error-directory"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Show error and retry
+                    </button>
+                    <button
+                        id="slow-refresh"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Refresh with delay
+                    </button>
+                    <button
+                        id="disabled-toggle"
+                        class="fw-button fw-light"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Disable navigation
+                    </button>
+                </div>
+            </section>
+
+            <h2>Demo status</h2>
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready for keyboard navigation.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {DirectoryNavigator} from "../dist/directory_navigator.js"
+            import {initDemoSettings} from "../demo-settings.js"
+
+            const scoped = initDemoSettings()
+
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const host = document.getElementById("directory-host")
+            const disabledToggle = document.getElementById("disabled-toggle")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const rootPath = [{id: "host-root", label: "Project files"}]
+            const rootEntries = [
+                {
+                    id: "folder:chapters",
+                    label: "Chapters",
+                    kind: "folder",
+                    metadata: {providerReference: "opaque:chapters"}
+                },
+                {
+                    id: "folder:figures",
+                    label: "Figures",
+                    kind: "folder"
+                },
+                {
+                    id: "file:readme",
+                    label: "Readme.md",
+                    kind: "file"
+                },
+                {
+                    id: "other:shortcut",
+                    label: "Shared shortcut",
+                    kind: "other"
+                },
+                {
+                    id: "folder:locked",
+                    label: "Locked folder",
+                    kind: "folder",
+                    disabled: true
+                }
+            ]
+            const chapterEntries = [
+                {
+                    id: "folder:introduction",
+                    label: "Introduction",
+                    kind: "folder"
+                },
+                {id: "file:methods", label: "Methods.docx", kind: "file"},
+                {id: "file:results", label: "Results.csv", kind: "file"}
+            ]
+            const figureEntries = [
+                {id: "file:figure-1", label: "Figure 1.png", kind: "file"},
+                {id: "file:figure-2", label: "Figure 2.svg", kind: "file"}
+            ]
+            const introductionEntries = [
+                {
+                    id: "file:introduction",
+                    label: "Introduction.fidus",
+                    kind: "file"
+                }
+            ]
+            let disabled = false
+
+            const announce = message => {
+                status.textContent = message
+            }
+
+            const entriesFor = id => {
+                if (id === "folder:chapters") {
+                    return chapterEntries
+                }
+                if (id === "folder:figures") {
+                    return figureEntries
+                }
+                if (id === "folder:introduction") {
+                    return introductionEntries
+                }
+                return rootEntries
+            }
+
+            const delay = () =>
+                new Promise(resolve => {
+                    window.setTimeout(resolve, 300)
+                })
+
+            const navigator = new DirectoryNavigator({
+                dom: host,
+                path: rootPath,
+                entries: rootEntries,
+                emptyMessage: "This demo directory has no entries.",
+                onNavigate: requestedPath => {
+                    navigator.setPath(requestedPath)
+                    navigator.setLoading(true)
+                    const targetId = requestedPath[requestedPath.length - 1].id
+                    return delay().then(() => {
+                        navigator.setEntries(entriesFor(targetId))
+                        navigator.setLoading(false)
+                        announce("Host supplied the requested directory state.")
+                    })
+                },
+                onOpen: entry => {
+                    announce(`${entry.label}: open request sent to the host.`)
+                },
+                onRefresh: () => {
+                    navigator.setError(null)
+                    navigator.setPath(rootPath)
+                    navigator.setLoading(true)
+                    return delay().then(() => {
+                        navigator.setEntries(rootEntries)
+                        navigator.setLoading(false)
+                        announce("Directory refreshed by the host.")
+                    })
+                }
+            })
+
+            document
+                .getElementById("empty-directory")
+                .addEventListener("click", () => {
+                    navigator.setError(null)
+                    navigator.setEntries([])
+                    announce("Empty directory state shown.")
+                })
+
+            document
+                .getElementById("error-directory")
+                .addEventListener("click", () => {
+                    navigator.setError("The demo folder could not be loaded.")
+                    announce(
+                        "Error state shown. Use Retry to request a host refresh."
+                    )
+                })
+
+            document
+                .getElementById("slow-refresh")
+                .addEventListener("click", () => {
+                    navigator.refresh()
+                    announce(
+                        "Refresh requested. Busy and loading states are active."
+                    )
+                })
+
+            disabledToggle.addEventListener("click", () => {
+                disabled = !disabled
+                navigator.setDisabled(disabled)
+                disabledToggle.setAttribute("aria-pressed", String(disabled))
+                disabledToggle.textContent = disabled
+                    ? "Enable navigation"
+                    : "Disable navigation"
+                announce(
+                    disabled ? "Navigation disabled." : "Navigation enabled."
+                )
+            })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                announce(`${dark ? "Dark" : "Light"} theme enabled.`)
+            })
+
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                announce(`${narrow ? "Narrow" : "Wide"} layout enabled.`)
+            })
+
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

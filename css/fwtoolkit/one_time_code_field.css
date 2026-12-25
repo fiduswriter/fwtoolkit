@@ -1,0 +1,135 @@
+.fw-one-time-code-field {
+    display: grid;
+    min-width: 0;
+    gap: 8px;
+    color: var(--fw-text-primary, #3a3a3a);
+    font-family: var(--fw-font-sans, sans-serif);
+    font-size: var(--fw-font-size-base, 14px);
+    line-height: var(--fw-line-height-base, 1.4);
+}
+
+.fw-one-time-code-label {
+    width: fit-content;
+    max-width: 100%;
+    color: var(--fw-text-primary, #3a3a3a);
+    font-weight: var(--fw-font-weight-semibold, 600);
+    overflow-wrap: anywhere;
+}
+
+.fw-one-time-code-controls {
+    display: flex;
+    align-items: flex-end;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.fw-one-time-code-input {
+    box-sizing: border-box;
+    width: min(100%, 24ch);
+    min-width: 0;
+    min-height: var(--fw-control-height-sm, 44px);
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--fw-border-control, #8c8c8c);
+    border-radius: var(--fw-radius-md, 8px);
+    color: var(--fw-text-primary, #3a3a3a);
+    background: var(--fw-surface, #fff);
+    font-family: var(--fw-font-mono, monospace);
+    font-size: var(--fw-font-size-xl, 16px);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.35em;
+    text-align: center;
+    transition:
+        border-color var(--fw-motion-fast, 120ms) var(--fw-motion-ease, ease),
+        background-color var(--fw-motion-fast, 120ms)
+            var(--fw-motion-ease, ease);
+}
+
+.fw-one-time-code-input::placeholder {
+    color: var(--fw-text-secondary, #656565);
+    letter-spacing: normal;
+}
+
+.fw-one-time-code-input:hover:not(:disabled) {
+    border-color: var(--fw-text-primary, #3a3a3a);
+}
+
+.fw-one-time-code-input:focus {
+    border-color: var(--fw-focus, #1b57ff);
+    background: var(--fw-surface, #fff);
+}
+
+.fw-one-time-code-input:focus-visible {
+    outline: 2px solid var(--fw-focus, #1b57ff);
+    outline-offset: 2px;
+}
+
+.fw-one-time-code-input[aria-invalid="true"] {
+    border-color: var(--fw-danger-text, #c22c00);
+}
+
+.fw-one-time-code-input:disabled {
+    border-color: var(--fw-border, #c4c4c4);
+    color: var(--fw-text-secondary, #656565);
+    background: var(--fw-surface-2, #f0f0f0);
+    cursor: not-allowed;
+}
+
+.fw-one-time-code-resend {
+    display: inline-flex;
+    min-width: 0;
+}
+
+.fw-one-time-code-resend-button {
+    min-height: var(--fw-hit-area, 44px);
+    white-space: normal;
+}
+
+.fw-one-time-code-resend-button:focus-visible {
+    outline: 2px solid var(--fw-focus, #1b57ff);
+    outline-offset: 2px;
+}
+
+.fw-one-time-code-description,
+.fw-one-time-code-error {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.fw-one-time-code-description {
+    color: var(--fw-text-muted, #515151);
+}
+
+.fw-one-time-code-error {
+    color: var(--fw-danger-text, #c22c00);
+    font-weight: var(--fw-font-weight-medium, 500);
+}
+
+.fw-one-time-code-field.fw-busy .fw-one-time-code-input {
+    cursor: progress;
+    opacity: 0.75;
+}
+
+.fw-one-time-code-field.fw-disabled {
+    color: var(--fw-text-secondary, #656565);
+}
+
+@media (max-width: 480px) {
+    .fw-one-time-code-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .fw-one-time-code-input,
+    .fw-one-time-code-resend,
+    .fw-one-time-code-resend-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fw-one-time-code-input {
+        transition: none;
+    }
+}

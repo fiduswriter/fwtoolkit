@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — TreeView</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <style>
+            .demo-component {
+                max-width: 920px;
+            }
+
+            .demo-tree-shell {
+                min-height: 360px;
+                max-height: 560px;
+                overflow: auto;
+                padding: 12px;
+                border: 1px solid var(--fw-border);
+                border-radius: var(--fw-radius-lg);
+                background: var(--fw-surface);
+            }
+
+            .demo-tree-empty {
+                min-height: 220px;
+            }
+
+            .demo-inline-field {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px;
+                margin: 16px 0;
+            }
+
+            .demo-selection {
+                min-height: 44px;
+                margin-top: 16px;
+                padding: 12px 16px;
+                border: 1px solid var(--fw-border-subtle);
+                border-radius: var(--fw-radius-md);
+                background: var(--fw-surface-1);
+            }
+
+            .demo-keyboard-help {
+                color: var(--fw-text-secondary);
+            }
+        </style>
+        <script type="importmap">
+            {
+                "imports": {
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>TreeView</h1>
+            <p>
+                A hierarchical, roving-focus tree with selection, disabled
+                nodes, reload preservation and cancellable asynchronous
+                children. This page uses only jsdom-tested behavior; it does not
+                represent browser verification.
+            </p>
+
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+
+            <section class="demo-scope-card" aria-labelledby="tree-heading">
+                <h2 id="tree-heading">Project navigation</h2>
+                <p class="demo-keyboard-help">
+                    Use Up/Down to move, Right to expand or enter, Left to
+                    collapse or go to a parent, Home/End for the first/last
+                    visible item, and Enter/Space to select. Disabled items
+                    remain focusable. “Cloud files” loads its children after a
+                    short delay.
+                </p>
+                <div id="tree-host" class="demo-tree-shell"></div>
+                <div
+                    id="selection-output"
+                    class="demo-selection"
+                    role="status"
+                    aria-live="polite"
+                >
+                    No items selected.
+                </div>
+            </section>
+
+            <section class="demo-scope-card" aria-labelledby="states-heading">
+                <h2 id="states-heading">State controls</h2>
+                <div class="demo-actions">
+                    <button
+                        id="reload-tree"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Reload data
+                    </button>
+                    <button
+                        id="expand-all"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Expand all
+                    </button>
+                    <button
+                        id="collapse-all"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Collapse all
+                    </button>
+                    <button
+                        id="clear-selection"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Clear selection
+                    </button>
+                </div>
+                <div class="demo-actions">
+                    <button
+                        id="empty-tree"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Show empty tree
+                    </button>
+                    <button
+                        id="restore-tree"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Restore sample
+                    </button>
+                    <button
+                        id="retry-cloud"
+                        class="fw-button fw-light"
+                        type="button"
+                    >
+                        Retry cloud children
+                    </button>
+                </div>
+                <label class="demo-inline-field">
+                    <input id="fail-cloud" type="checkbox" />
+                    Make the next cloud load fail
+                </label>
+            </section>
+
+            <h2>Demo status</h2>
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready for keyboard testing.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {TreeView} from "../dist/tree_view.js"
+            import {initDemoSettings} from "../demo-settings.js"
+
+            const scoped = initDemoSettings()
+            const status = document.getElementById("demo-status")
+            const checks = document.getElementById("demo-checks")
+            const host = document.getElementById("tree-host")
+            const selectionOutput = document.getElementById("selection-output")
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            const failCloud = document.getElementById("fail-cloud")
+            const reloadButton = document.getElementById("reload-tree")
+            const expandButton = document.getElementById("expand-all")
+            const collapseButton = document.getElementById("collapse-all")
+            const clearButton = document.getElementById("clear-selection")
+            const emptyButton = document.getElementById("empty-tree")
+            const restoreButton = document.getElementById("restore-tree")
+            const retryButton = document.getElementById("retry-cloud")
+
+            const announce = message => {
+                status.textContent = message
+            }
+
+            const sampleItems = () => [
+                {
+                    id: "documentation",
+                    label: "Documentation",
+                    expanded: true,
+                    children: [
+                        {id: "getting-started", label: "Getting started"},
+                        {
+                            id: "editor-guide",
+                            label: "Editor guide",
+                            expanded: true,
+                            children: [
+                                {
+                                    id: "writing",
+                                    label: "Writing and formatting"
+                                },
+                                {
+                                    id: "citations",
+                                    label: "Citations and bibliography"
+                                },
+                                {
+                                    id: "admin-settings",
+                                    label: "Administrator settings",
+                                    disabled: true,
+                                    children: [
+                                        {
+                                            id: "access-control",
+                                            label: "Access control"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "export-guide",
+                            label: "Export guide",
+                            children: [
+                                {id: "docx", label: "Word documents"},
+                                {id: "pdf", label: "PDF previews"},
+                                {id: "latex", label: "LaTeX projects"}
+                            ]
+                        },
+                        {
+                            id: "cloud-files",
+                            label: "Cloud files",
+                            hasChildren: true
+                        }
+                    ]
+                },
+                {id: "release-notes", label: "Release notes"}
+            ]
+
+            const loadChildren = (item, signal) =>
+                new Promise((resolve, reject) => {
+                    const timer = setTimeout(() => {
+                        if (failCloud.checked) {
+                            reject(new Error("Simulated cloud load failure"))
+                            return
+                        }
+                        resolve([
+                            {
+                                id: "cloud-projects",
+                                label: "Projects",
+                                expanded: true,
+                                children: [
+                                    {
+                                        id: "cloud-research",
+                                        label: "Research paper"
+                                    },
+                                    {id: "cloud-archive", label: "Archive"}
+                                ]
+                            },
+                            {id: "cloud-shared", label: "Shared with me"}
+                        ])
+                    }, 650)
+                    signal.addEventListener(
+                        "abort",
+                        () => {
+                            clearTimeout(timer)
+                            reject(
+                                new DOMException(
+                                    "Loading cancelled",
+                                    "AbortError"
+                                )
+                            )
+                        },
+                        {once: true}
+                    )
+                })
+
+            const updateSelection = selectedIds => {
+                selectionOutput.textContent = selectedIds.length
+                    ? `Selected: ${selectedIds.join(", ")}`
+                    : "No items selected."
+                clearButton.disabled = selectedIds.length === 0
+            }
+
+            const tree = new TreeView({
+                dom: host,
+                id: "demo-tree",
+                label: "Project navigation",
+                items: sampleItems(),
+                selected: "writing",
+                selectionMode: "multiple",
+                loadChildren,
+                onSelect: selectedIds => {
+                    updateSelection(selectedIds)
+                    announce(
+                        `Tree selection changed: ${selectedIds.join(", ") || "none"}.`
+                    )
+                }
+            })
+
+            const hasItems = () =>
+                host.querySelector("[data-tree-item-id]") !== null
+            const updateControls = () => {
+                const empty = !hasItems()
+                host.classList.toggle("demo-tree-empty", empty)
+                reloadButton.disabled = empty
+                expandButton.disabled = empty
+                collapseButton.disabled = empty
+                retryButton.disabled = empty
+                clearButton.disabled = tree.getSelected().length === 0
+            }
+
+            reloadButton.addEventListener("click", () => {
+                tree.setItems(sampleItems())
+                updateControls()
+                announce(
+                    "Tree data reloaded; focus, expansion and selection were preserved."
+                )
+            })
+
+            expandButton.addEventListener("click", () => {
+                for (const id of [
+                    "documentation",
+                    "editor-guide",
+                    "export-guide",
+                    "cloud-files"
+                ]) {
+                    tree.expand(id)
+                }
+                updateControls()
+                announce("Expandable sample branches opened.")
+            })
+
+            collapseButton.addEventListener("click", () => {
+                for (const id of [
+                    "documentation",
+                    "editor-guide",
+                    "export-guide",
+                    "cloud-files",
+                    "admin-settings"
+                ]) {
+                    tree.collapse(id)
+                }
+                updateControls()
+                announce(
+                    "Sample branches collapsed; any pending child load was cancelled."
+                )
+            })
+
+            clearButton.addEventListener("click", () => {
+                tree.setSelected(null)
+                updateSelection([])
+                announce("Tree selection cleared.")
+            })
+
+            emptyButton.addEventListener("click", () => {
+                tree.setItems([])
+                updateControls()
+                updateSelection([])
+                announce("Tree is empty. Restore the sample to continue.")
+            })
+
+            restoreButton.addEventListener("click", () => {
+                tree.setItems(sampleItems())
+                updateControls()
+                updateSelection(tree.getSelected())
+                announce("Sample tree restored.")
+            })
+
+            retryButton.addEventListener("click", () => {
+                tree.collapse("cloud-files")
+                tree.expand("cloud-files")
+                updateControls()
+                announce(
+                    failCloud.checked
+                        ? "Cloud load retry started with failure simulation enabled."
+                        : "Cloud load retry started."
+                )
+            })
+
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+                announce(`${dark ? "Dark" : "Light"} theme enabled.`)
+            })
+
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+                announce(`${narrow ? "Narrow" : "Wide"} layout enabled.`)
+            })
+
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+
+            updateSelection(tree.getSelected())
+            updateControls()
+            window.addEventListener("beforeunload", () => tree.destroy(), {
+                once: true
+            })
+            window.initComponentChecks(checks)
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>

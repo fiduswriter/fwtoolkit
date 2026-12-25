@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>fwtoolkit — Export registry demo</title>
+        <link
+            id="fwtoolkit-styles"
+            rel="stylesheet"
+            href="../css/fwtoolkit.css"
+        />
+        <link rel="stylesheet" href="../demo.css" />
+        <link rel="stylesheet" href="../component-template.css" />
+        <link rel="stylesheet" href="../fontawesome/css/all.min.css" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <script>
+            if (new URLSearchParams(location.search).has("scoped")) {
+                document.getElementById("fwtoolkit-styles").href =
+                    "../css-scoped/fwtoolkit.css"
+            }
+        </script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "diff-dom": "../vendor/diff-dom/module.js",
+                    "w3c-keyname": "../vendor/w3c-keyname/index.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main id="app-root" class="demo-component">
+            <h1>ExportFormatRegistry / ExportMenuBuilder</h1>
+            <p>
+                The registry stores host actions and metadata. Host predicates
+                decide visibility and eligibility; the toolkit neither exports
+                documents nor duplicates format rules.
+            </p>
+            <div class="demo-component-toolbar" aria-label="Demo options">
+                <button
+                    id="theme-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Dark theme
+                </button>
+                <button
+                    id="narrow-toggle"
+                    class="fw-button fw-light"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Narrow viewport
+                </button>
+                <a id="scope-toggle" href="?scoped=1">Try scoped CSS</a>
+            </div>
+            <section class="demo-scope-card" aria-labelledby="menu-heading">
+                <h2 id="menu-heading">Host export menu</h2>
+                <p>
+                    Open with Enter or Space. Arrow keys skip the disabled
+                    format; pointer activation is blocked too.
+                </p>
+                <ul id="fw-overview-menu"></ul>
+            </section>
+            <section class="demo-scope-card" aria-labelledby="context-heading">
+                <h2 id="context-heading">Host context</h2>
+                <label class="fw-checkbox"
+                    ><input id="allow-pdf" type="checkbox" /> PDF conversion is
+                    available</label
+                >
+                <label class="fw-checkbox"
+                    ><input id="show-internal" type="checkbox" /> Show internal
+                    diagnostic format</label
+                >
+                <label class="fw-checkbox"
+                    ><input id="clear-registry" type="checkbox" /> Remove every
+                    registered format</label
+                >
+                <p>
+                    These controls mimic a host context update. The menu
+                    rebuilds without putting eligibility logic in the registry.
+                </p>
+            </section>
+            <output id="export-value" class="demo-value"
+                >No export dispatched.</output
+            >
+            <div
+                id="demo-status"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                Ready.
+            </div>
+            <div
+                id="demo-checks"
+                class="demo-component-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                No console or resource errors detected.
+            </div>
+        </main>
+        <script src="../component-checks.js"></script>
+        <script type="module">
+            import {initDemoSettings} from "../demo-settings.js"
+            import {
+                ExportFormatRegistry,
+                ExportMenuBuilder
+            } from "../dist/export_registry.js"
+            import {OverviewMenuView} from "../dist/overview_menu.js"
+            const scoped = initDemoSettings()
+            const status = document.getElementById("demo-status")
+            const value = document.getElementById("export-value")
+            const context = {
+                allowPdf: false,
+                showInternal: false,
+                cleared: false,
+                documentTitle: "Demo document"
+            }
+            const dispatch = id => {
+                value.textContent = id
+                status.textContent = `Host dispatched ${id}; the registry did not convert anything.`
+            }
+            const formats = [
+                {
+                    id: "html",
+                    label: "HTML",
+                    description: "Always available.",
+                    action: current => dispatch("html")
+                },
+                {
+                    id: "pdf",
+                    label: "PDF",
+                    description: "Requires a host converter.",
+                    disabled: current => !current.allowPdf,
+                    action: current => dispatch("pdf")
+                },
+                {
+                    id: "internal",
+                    label: "Internal diagnostic",
+                    description: "Hidden unless the host allows it.",
+                    hidden: current => !current.showInternal,
+                    action: current => dispatch("internal")
+                }
+            ]
+            const registry = new ExportFormatRegistry(formats)
+            const builder = new ExportMenuBuilder(registry)
+            const model = {
+                content: [
+                    {
+                        id: "export",
+                        type: "dropdown",
+                        title: "Export",
+                        content: []
+                    }
+                ]
+            }
+            const view = new OverviewMenuView({}, () => model)
+            const updateMenu = () => {
+                model.content[0].content = context.cleared
+                    ? []
+                    : builder.build(context)
+                view.update()
+                status.textContent = context.cleared
+                    ? "Host registry cleared."
+                    : "Host context applied."
+            }
+            view.init()
+            updateMenu()
+            document
+                .getElementById("allow-pdf")
+                .addEventListener("change", event => {
+                    context.allowPdf = event.currentTarget.checked
+                    updateMenu()
+                })
+            document
+                .getElementById("show-internal")
+                .addEventListener("change", event => {
+                    context.showInternal = event.currentTarget.checked
+                    updateMenu()
+                })
+            document
+                .getElementById("clear-registry")
+                .addEventListener("change", event => {
+                    context.cleared = event.currentTarget.checked
+                    if (context.cleared) {
+                        formats.forEach(format =>
+                            registry.unregister(format.id)
+                        )
+                    } else {
+                        formats.forEach(format => registry.register(format))
+                    }
+                    updateMenu()
+                })
+            const themeToggle = document.getElementById("theme-toggle")
+            const narrowToggle = document.getElementById("narrow-toggle")
+            const scopeToggle = document.getElementById("scope-toggle")
+            themeToggle.addEventListener("click", () => {
+                const dark = document.body.dataset.theme !== "dark"
+                document.body.dataset.theme = dark ? "dark" : "light"
+                themeToggle.setAttribute("aria-pressed", String(dark))
+                themeToggle.textContent = dark ? "Light theme" : "Dark theme"
+            })
+            narrowToggle.addEventListener("click", () => {
+                const narrow = !document.body.classList.contains("demo-narrow")
+                document.body.classList.toggle("demo-narrow", narrow)
+                narrowToggle.setAttribute("aria-pressed", String(narrow))
+                narrowToggle.textContent = narrow
+                    ? "Wide viewport"
+                    : "Narrow viewport"
+            })
+            scopeToggle.href = scoped ? location.pathname : "?scoped=1"
+            scopeToggle.textContent = scoped
+                ? "Try bundled CSS"
+                : "Try scoped CSS"
+            window.initComponentChecks(document.getElementById("demo-checks"))
+            window.exportRegistryDemo = {registry, builder, view, context}
+            document.documentElement.dataset.demoReady = "true"
+        </script>
+    </body>
+</html>
